@@ -2,6 +2,11 @@
 
 ## 前提
 下記のバージョンを用いる  
+| ソフトウェア名 | バージョン |
+|------------------|---------|
+| Node.js          | 24.11.0  | 
+| Angular CLI      | 20.3.8（ltsではない） | 
+| Angular Material | 内容     |
 
 ![image](https://github.com/user-attachments/assets/b2b89f99-9021-4301-aa93-a9af19340aa4)  
 
