@@ -8,8 +8,6 @@
 | Angular CLI      | 20.3.8（ltsではない） | 
 | Angular Material | 内容     |
 
-![image](https://github.com/user-attachments/assets/b2b89f99-9021-4301-aa93-a9af19340aa4)  
-
 npmのインストールは現在選択しているnodeにインストールされる。  
 つまり、nvmを用いてnodeのバージョンによって異なったangular/cliのバージョンをグローバルインストールすることでバージョンの切り替えが可能となる。  
 例）
