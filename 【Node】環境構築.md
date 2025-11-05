@@ -34,8 +34,7 @@ nvm uninstall <version> | 指定したバージョンをアンインストール
 nvm use <version> | 指定したバージョンに切り替える例: nvm use 18
 nvm current | 現在使用中の Node.js バージョンを表示
 nvm ls または nvm list | インストール済みの Node.js バージョン一覧を表示
-nvm ls-remote | インストール可能なすべての Node.js バージョンを表示
-nvm ls-remote --lts | インストール可能な LTS 版のみ表示
+nvm ls available | インストール可能なすべての Node.js バージョンを表示（--ltsオプションはwindows版には無い）
 
 🪄 よく使う組み合わせ例
 <pre class="overflow-visible!" data-start="1310" data-end="1484"><div class="contain-inline-size rounded-2xl relative bg-token-sidebar-surface-primary"><div class="sticky top-9"><div class="absolute end-0 bottom-0 flex h-9 items-center pe-2"><div class="bg-token-bg-elevated-secondary text-token-text-secondary flex items-center gap-4 rounded-sm px-2 font-sans text-xs"></div></div></div><div class="overflow-y-auto p-4" dir="ltr"><code class="whitespace-pre! language-bash"><span><span><span class="hljs-comment"># 最新の LTS をインストールして使う</span></span><span>
