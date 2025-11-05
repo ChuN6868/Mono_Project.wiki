@@ -51,6 +51,7 @@ ng new <プロジェクト名> --standalone
 // この構成はAngular v17以降の推奨構成
 // 今回はプロジェクト名は「FE-Angular」
 // スタイルシートはCSS、Server-Side RenderingはNoを選択
+// angularのバージョンが20系だとその他になんとかzoneや使用するAIを聞かれたが一旦No
 
 cd <プロジェクト名>
 ng serve
