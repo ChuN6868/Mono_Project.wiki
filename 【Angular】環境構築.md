@@ -35,6 +35,8 @@ npm install -g @angular/cli
 ng version
 // 最新のangular/cliが表示される
 ```
+また、angularとnodeのバージョンの互換性は下記ホームページにて確認できる  
+https://angular.jp/reference/versions
 
 ## Angularプロジェクト作成
 ```cmd
