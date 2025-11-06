@@ -67,6 +67,7 @@ ng generate component pages/home --standalone
 ng generate component pages/K01 --standalone
 // 画面を作成する際は"pages/"配下に配置
 // 複数画面で再利用するパーツは"components/"配下に配置
+// 今回のnodeやangularのバージョンでは、生成されるファイル名にcomponentがデフォルトでは付かなくなった
 ```
 
 
