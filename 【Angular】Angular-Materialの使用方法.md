@@ -1,6 +1,12 @@
 # 環境構築
 下記のコマンドでインストールする
 ```
+// パターン１
+ng add @angular/material
+// angular/materialとcdkが同一バージョンに揃ったものがpackage.jsonにインストールされる
+// その他必要とされる設定も自動で設定されるため、下記のangular.jsonも不要
+
+// パターン２
 npm install @angular/material@18.2.14 @angular/cdk@18.2.14
 // angular/materialとcdkのバージョンはマイナーバージョンを含めて揃える必要がある
 // angular/materialとcdkのメジャーバージョンはangularのメジャーバージョンと揃える必要がある（今回の場合はv18）
