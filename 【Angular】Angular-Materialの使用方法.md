@@ -5,6 +5,7 @@
 ng add @angular/material
 // angular/materialとcdkが同一バージョンに揃ったものがpackage.jsonにインストールされる
 // その他必要とされる設定も自動で設定されるため、下記のangular.jsonも不要
+// ⇒と思っていたが、この方法で生成されるcustom-theme.scssではcolor="primary"等の機能が動かないため削除して、angular.jsonを修正した
 
 // パターン２
 npm install @angular/material@18.2.14 @angular/cdk@18.2.14
