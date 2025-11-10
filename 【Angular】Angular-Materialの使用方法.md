@@ -56,6 +56,168 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 ],
 ```
 
+## サイドバー
+最低限、component.tsに下記の記載が必要。
+```
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatListModule } from '@angular/material/list';
+
+@Component({
+  imports: [
+    MatSidenavModule,
+    MatListModule,
+  ],
+})
+export class App {
+  /** サイドバーの開閉状態 */
+  public isSidebarOpen = true;
+
+  /** メニュー項目の定義 */
+  public menuItems = [
+    { label: 'ホーム', route: '/home', icon: 'home' },
+    { label: '決済権限管理', route: '/authority', icon: 'security' },
+    { label: 'ユーザー管理', route: '/users', icon: 'people' },
+    { label: '設定', route: '/settings', icon: 'settings' },
+  ]
+
+  /**
+   * サイドバーの開閉を切り替える
+   */
+  public toggleSidebar(): void {
+    this.isSidebarOpen = !this.isSidebarOpen;
+    console.log('Sidebar toggled:', this.isSidebarOpen ? 'Open' : 'Closed');
+  }
+}
+```
+
+その後、component.htmlに下記のように記載
+```
+<!-- Angular Materialを用いたヘッダー作成 -->
+<div class="custom-app-wrapper">
+  <!-- ヘッダー -->
+  <mat-toolbar color="primary" class="custom-header">
+    <button mat-icon-button (click)="toggleSidebar()" class="menu-button">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <span class="header-title">ほげほげシステム</span>
+    <span class="spacer"></span>
+    <div class="user-info">
+      <mat-icon class="user-icon">account_circle</mat-icon>
+      <span class="user-name">山田太郎</span>
+      <span class="user-role">(管理者)</span>
+    </div>
+  </mat-toolbar>
+
+  <!-- サイドバー及びメインコンテンツ -->
+  <div class="custom-main-container">
+    <mat-sidenav-container class="sidenav-container">
+      <mat-sidenav [opened]="isSidebarOpen" [mode]="'side'" class="custom-sidebar">
+        <mat-nav-list>
+          @for (item of menuItems; track item.route) {
+          <mat-list-item [routerLink]="item.route" routerLinkActive="active-link">
+            <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
+            <span matListItemTitle>{{ item.label }}</span>
+          </mat-list-item>
+          }
+        </mat-nav-list>
+      </mat-sidenav>
+      <mat-sidenav-content class="custom-content">
+        <router-outlet></router-outlet>
+      </mat-sidenav-content>
+    </mat-sidenav-container>
+  </div>
+</div>
+```
+
+app.cssに下記のように記述
+```
+/* アプリ全体のラッパー */
+.custom-app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* ヘッダー */
+.custom-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.menu-button {
+  margin-right: 16px;
+}
+
+.header-title {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.user-role {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* メインコンテナ */
+.custom-main-container {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.sidenav-container {
+  flex: 1;
+  width: 100%;
+}
+
+/* サイドバー */
+.custom-sidebar {
+  width: 280px;
+  border-right: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+/* メニューアイテムのアクティブ状態 */
+.custom-sidebar ::ng-deep .active-link {
+  background-color: rgba(63, 81, 181, 0.1);
+  color: #3f51b5;
+}
+
+.custom-sidebar ::ng-deep .mat-mdc-list-item:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+/* コンテンツエリア */
+.custom-content {
+  padding: 20px;
+  background-color: #f5f5f5;
+  overflow: auto;
+}
+```
+
 ## ボタン系
 最低限、component.tsに下記の記載が必要。
 ```
