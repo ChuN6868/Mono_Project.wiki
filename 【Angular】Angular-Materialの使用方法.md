@@ -25,6 +25,37 @@ angular.jsonを下記のように修正
 ```
 
 # 各機能の使い方
+## ヘッダー
+最低限、component.tsに下記の記載が必要。
+```
+import { MatToolbarModule } from '@angular/material/toolbar';
+
+@Component({
+  imports: [
+    MatToolbarModule,
+  ],
+})
+```
+
+その後、component.htmlに下記のように記載
+```
+<div>
+  <mat-toolbar color="primary">
+    <span>ほげほげシステム</span>
+  </mat-toolbar>
+</div>
+```
+
+※colorにprimaryを設定しても色が変わらない場合はangular.jsonの下記を確認
+```
+// build.options.stylesの箇所が下記のようになっていることを確認
+// 特に必要はないが、test.options.stylesにも同様の記載をしておくのが良いかも
+"styles": [
+  "src/styles.css",
+  "node_modules/@angular/material/prebuilt-themes/indigo-pink.css" // ←たいていの場合、この記載が不足している
+],
+```
+
 ## ボタン系
 最低限、component.tsに下記の記載が必要。
 ```
