@@ -19,4 +19,27 @@ Angular Materialの多くの機能（例として、<mat-list-item>など）はS
 
 ## ２．Angular MaterialのCSSカスタムプロパティを使用（推奨）
 Angular Materialの公式なカスタマイズ方法
+* メリット
+  * Angular Material公式のカスタマイズ方法
+  * 最も安全で将来性がある
+* デメリット
+  * すべてのスタイルがCSSカスタムプロパティで公開されているわけではない
+  * どのプロパティが利用可能かドキュメントを確認する必要がある
+```code
+/* styles.css または app.css */
+.custom-sidebar {
+  --mdc-list-list-item-hover-state-layer-color: rgba(0, 0, 0, 0.04);
+  --mdc-list-list-item-hover-state-layer-opacity: 1;
+}
+```
 
+## ３．ng-deepによるカプセル化の突破（非推奨）
+強制的にカプセル化を突破する方法
+* デメリット
+  * ::ng-deep は非推奨で、将来削除される予定
+  * グローバルスタイルに影響を与える可能性がある
+```code
+.custom-sidebar ::ng-deep .mat-mdc-list-item:hover {
+  background-color: red;
+}
+```
