@@ -9,3 +9,6 @@
   * ストレージ サブネット名 - 使用することが予想される同時セッション数をサポートするのに十分な IP アドレスが必要です。
 * Azure Container Instance OID: リソース グループの Azure Container Instance の ID。
 * Azure Relay 名前空間: テンプレートで作成した Azure Relay リソースに割り当てる名前。
+
+
+
