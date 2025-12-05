@@ -19,7 +19,7 @@ az login
 az logout
 ```
 
-4. 
+4. Azure Container Instance OIDの取得方法
 ```cmd
-
+Entra IDのかなり強い権限が無いと取得不可っぽい
 ```
