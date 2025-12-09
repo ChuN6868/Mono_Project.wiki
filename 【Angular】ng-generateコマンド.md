@@ -1,4 +1,4 @@
-# Angular CLIのng generateコマンド
+# ClaudeCodeで生成した結果をまとめる
 
 Angular CLIの`ng generate`（省略形: `ng g`）でよく使うコマンドを紹介します。
 
