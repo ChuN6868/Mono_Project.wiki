@@ -157,7 +157,7 @@ CMD ["npm", "run", "start"]
 ### 🔹 Step 5：docker-compose.yml をルートに作成
 * version:の箇所はDockerComposeの構文や機能のバージョンを定義している
 * 3.8はDockerCompose v3系の最終安定板の1つ
-* ただし、2022年以降ではversionフィールドはオプショナル（省略可能）となり、service:から書くことが推奨されている
+* ただし、2022年以降ではversionフィールドはオプショナル（省略可能）となり、services:から書くことが推奨されている
 ```
 version: '3.8'
 services:
