@@ -307,36 +307,6 @@ export const authGuard: CanActivateFn = (route, state) => {
 
 ---
 
-## **K3プロジェクトでのGuard使用例（推測）**
-
-K3プロジェクトでは以下のようなGuardが使われている可能性があります：
-
-```typescript
-// src/app/core/guards/auth.guard.ts
-export const authGuard: CanActivateFn = (route, state) => {
-  const authService = inject(AuthService);
-  const router = inject(Router);
-
-  // JWTトークンチェック
-  if (!authService.isAuthenticated()) {
-    router.navigate(['/login']);
-    return false;
-  }
-
-  return true;
-};
-
-// src/app/core/guards/role.guard.ts
-export const ceoGuard: CanActivateFn = (route, state) => {
-  const authService = inject(AuthService);
-
-  // 社長（CEO）権限チェック
-  return authService.hasRole('ceo');
-};
-```
-
----
-
 ## **まとめ**
 
 | 項目 | 内容 |
