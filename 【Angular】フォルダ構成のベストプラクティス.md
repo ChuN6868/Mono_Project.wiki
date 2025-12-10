@@ -28,7 +28,7 @@ src/app/
 │   ├── services/                   # グローバルサービス
 │   │   ├── auth.service.ts         # 認証サービス
 │   │   ├── menu.service.ts         # メニュー管理サービス
-│   │   └── api.service.ts          # API通信サービス
+│   │   └── api.service.ts          # API通信サービス(各featuresなどの全てのHTTP ServiceのBaseクラスとなるもの)
 │   │
 │   ├── guards/                     # ルートガード
 │   │   └── auth.guard.ts
@@ -71,7 +71,7 @@ src/app/
 │   │   │   ├── authority-list/
 │   │   │   └── authority-form/
 │   │   └── services/               # この機能専用のサービス
-│   │       └── authority.service.ts
+│   │       └── authority.service.ts  # ここからBaseサービス(api.service.ts)を呼び出す
 │   │
 │   ├── users/                      # ユーザー管理機能
 │   │   ├── users.component.ts      # 親コンポーネント
