@@ -62,8 +62,27 @@ class HogeControllerTest {
         void 正常系_○○の場合_○○が返却されること() {
         // Given 事前に必要なデータや状態を準備する
         // 以下、一般的なGivenの内容
-        1. Requestモデルの作成
-        2. mockResponseデータの作成
+        // 1. Requestモデルの作成
+        GetHogeRequestModel request = new GetHogeRequestModel();
+        request.setFiscalYear("2026");
+        request.setHogedata("aa");
+        request.setHogeHogedata("bb");
+
+        // 2. mockResponseデータの作成
+        // - when()を用いて、serviceの関数を呼び出された場合の返却内容をここで設定する
+        //   - thenReturn()の中で用意したモックを返却させている
+        // - Mockが複数必要であれば複数作成する
+        // - ちょっとService側のコードを書いちゃったので頭の中で変換して
+        // Mock: ほげ管理IDと最終更新日時の取得
+        GetHogeMngEntity mockMngEntity = new GetHogeMngEntity();
+        mockMngEntity.setHogeMngId(123);
+        mockMngEntity.setUpdateDatetime(LocalDateTime.of(2025, 12, 10, 13, 15, 43));
+        when(hogeServiceImpl.selectHogeMngId(
+            anyString(), anyString(), anyString())).thenReturn(mockMngEntity);
+        // Mock: ほげ説明データの取得
+        String mockDescription = "モック用レスポンスデータ（ほげ説明データ）";
+        when(hogeServiceImpl.selectHogeDescription(12).thenReturn(mockDescription));
+
         3. when(サービスが呼ばれたとき、mockResponseを返す設定)
 
         // When 実行する
