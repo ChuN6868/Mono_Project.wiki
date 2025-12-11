@@ -68,7 +68,7 @@ class HogeControllerTest {
         request.setHogedata("aa");
         request.setHogeHogedata("bb");
 
-        // 2. mockResponseデータの作成
+        // 2. mockResponseデータの作成（返却想定のデータと、それが呼び出されるトリガーを設定）
         // - when()を用いて、serviceの関数を呼び出された場合の返却内容をここで設定する
         //   - thenReturn()の中で用意したモックを返却させている
         // - Mockが複数必要であれば複数作成する
@@ -83,15 +83,21 @@ class HogeControllerTest {
         String mockDescription = "モック用レスポンスデータ（ほげ説明データ）";
         when(hogeServiceImpl.selectHogeDescription(12).thenReturn(mockDescription));
 
-        3. when(サービスが呼ばれたとき、mockResponseを返す設定)
 
         // When 実行する
         // 以下、一般的なWhenの内容
-        1. InjectMocksで設定したhogeController.hogeMethod(request)を呼び出し、result変数に結果を格納
+        // 1. InjectMocksで設定したhogeController.hogeMethod(request)を呼び出し、result変数に結果を格納
+        GetHogeResponseModel response = hogeController.getHoge(request);
 
         // Then 結果を検証する
         // 以下、一般的なThenの内容
-        1. result変数に格納された値を、AssertAllを用いて期待値と比較
+        // 1. result変数に格納された値を、AssertAllを用いて期待値と比較
+        assertAll(
+            () -> assertNotNull(response, "レスポンスがnullではないこと"),
+            () -> assertEquals(123, response.getHogeMngId(), "ほげ管理IDが一致すること"),
+            () -> assertEquals("ほげ2の内容",
+                    response.getGetHogeList().get(1).getHogeContent(),
+                    "2番目のほげ内容が一致すること"));
         }
 
         @Test
