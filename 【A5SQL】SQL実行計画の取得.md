@@ -4,7 +4,8 @@
 いつか埋める
 
 ## 取得方法
-取得したいSQLの全文として、`EXPLAIN ANALYZE`を挿入して実行するだけ。
+取得したいSQLの全文として、`EXPLAIN ANALYZE`を挿入して実行するだけ。<br>
+※もしxmsファイルで変数(`#{fiscalYear}`)を使っている場合は適当な値に置換する。
 ```sql
 EXPLAIN ANALYZE 
 SELECT
