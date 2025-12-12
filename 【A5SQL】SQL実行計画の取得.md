@@ -5,7 +5,8 @@
 
 ## 取得方法
 取得したいSQLの全文として、`EXPLAIN ANALYZE`を挿入して実行するだけ。<br>
-※もしxmsファイルで変数(`#{fiscalYear}`)を使っている場合は適当な値に置換する。
+※もしxmsファイルで変数(`#{fiscalYear}`)を使っている場合は適当な値に置換する。<br>
+※ANALYZEの場合実際に実行されてしまうので、DELETEやUPDATEなど実行前後で値を変えたくない場合は補足に記載したようにロールバックも記述すること。
 ```sql
 EXPLAIN ANALYZE 
 SELECT
@@ -16,6 +17,21 @@ FROM
 WHERE
     hm.fiscal_year = '2026' 
     AND hm.hoge_cd = '10';
+```
+
+### 補足（ロールバック）
+下記のように、`BEGIN;`と`ROLLBACK;`を**必ず**記述すること。
+```sql
+BEGIN;
+
+EXPLAIN ANALYZE
+DELETE
+FROM
+    hoge_mng
+WHERE
+    hoge_mng_id IN (4, 5, 6);
+
+ROLLBACK;  -- 変更を取り消す
 ```
 
 ## 結果の解析
