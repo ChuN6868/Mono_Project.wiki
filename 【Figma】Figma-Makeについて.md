@@ -16,3 +16,6 @@ https://www.figma.com/ja-jp/pricing/?fuid=1265206735708042946
 
 3. Figmaデザインが生成される
 <img width="1800" height="700" alt="image" src="https://github.com/user-attachments/assets/75766909-8038-4168-9d38-c203634ac5eb" />
+
+4. 右上に、「デザインをコピー」のアイコンがあるのでそちらを押下
+5. Figmaデザインの作成画面で張り付けると表示される（devモードだと張れないので注意）
