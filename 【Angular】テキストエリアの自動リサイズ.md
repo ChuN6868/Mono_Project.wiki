@@ -1,3 +1,21 @@
+# テキストエリアの自動リサイズ
+入力文字量に応じた自動リサイズを実装する
+
+## 実装コード
+自動リサイズをすると、DOMの書き換えによってスクロールバーの位置が画面上部に移動してしまうことがある。<br>
+その場合の対処法が下記のコード。
+
+```html
+<textarea
+  matInput
+  formControlName="body"
+  [attr.maxlength]="BODY_MAX_LENGTH"
+  #bodyTextarea
+  class="body-textarea"
+  (input)="hogeTextareaInput($event)"
+></textarea>
+```
+
 ```typescript
 public hogeTextareaInput(ev: Event): void {
     const ta = ev.target as HTMLTextAreaElement | null;
