@@ -545,12 +545,24 @@ export class HogeComponent {
    * hogeモーダルを開く
    */
   public openHogeDialog(): void {
-    this.dialog.open(DepartmentRolloutDialogComponent, {
+    const dialogRef = this.dialog.open(DepartmentRolloutDialogComponent, {
       width: '400px',
       height: '200px',
       autoFocus: false, // モーダル表示時の自動フォーカスを無効化
       scrollStrategy: this.scrollStrategy.noop(), // モーダル表示中の背景スクロールを制御（スクロールバー表示を維持してレイアウトシフトを防ぐ）
     });
+
+    // モーダルが閉じられた後の処理
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result === true) {
+        this.hogehogeYes(); // 「はい」押下時に関数を呼び出して処理をする（「いいえ」なら何もしない）
+      }
+    });
+  }
+
+  /** 「はい」押下時の処理を実装 */
+  private hogehogeYes(): void {
+    console.log('はいボタン押下');
   }
 }
 
@@ -568,8 +580,8 @@ export class HogeComponent {
       <p>ここはダイアログコンテンツ</p>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-raised-button mat-dialog-close class="modal-button">キャンセル</button>
-      <button mat-raised-button color="primary" mat-dialog-close class="modal-button">はい</button>
+      <button mat-raised-button [mat-dialog-close]="false" class="modal-button">いいえ</button>
+      <button mat-raised-button color="primary" [mat-dialog-close]="true" class="modal-button">はい</button>
     </mat-dialog-actions>
   `,
 })
