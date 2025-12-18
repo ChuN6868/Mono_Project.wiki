@@ -536,10 +536,10 @@ import { ScrollStrategyOptions } from '@angular/cdk/overlay'; // モーダルウ
 
 export class HogeComponent {
   /** MatDialogサービス */
-  private dialog = inject(MatDialog);
+  private readonly dialog = inject(MatDialog);
 
   /** ScrollStrategyサービス */
-  private scrollStrategy = inject(ScrollStrategyOptions); // モーダルウィンドウ表示時に背景にスクロールバーが表示されるのを防ぐため
+  private readonly scrollStrategy = inject(ScrollStrategyOptions); // モーダルウィンドウ表示時に背景にスクロールバーが表示されるのを防ぐため
 
   /**
    * hogeモーダルを開く
