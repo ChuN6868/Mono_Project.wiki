@@ -527,6 +527,7 @@ Modal=「他の操作を受け付けない状態」の意味であり、ウィ�
 ### component.tsに下記を追記
 ```typescript
 import { MatDialogModule, MatDialog } from '@angular/material/dialog';
+import { ScrollStrategyOptions } from '@angular/cdk/overlay'; // モーダルウィンドウ表示時に背景にスクロールバーが表示されるのを防ぐため
 
 @Component({
   imports: [MatButtonModule, MatDialogModule],
@@ -536,12 +537,17 @@ export class HogeComponent {
   /** MatDialogサービス */
   private dialog = inject(MatDialog);
 
+  /** ScrollStrategyサービス */
+  private scrollStrategy = inject(ScrollStrategyOptions); // モーダルウィンドウ表示時に背景にスクロールバーが表示されるのを防ぐため
+
   /**
    * hogeモーダルを開く
    */
   public openHogeDialog(): void {
     this.dialog.open(DepartmentRolloutDialogComponent, {
       width: '400px',
+      // モーダル表示中の背景スクロールを制御（スクロールバー表示を維持してレイアウトシフトを防ぐ）
+      scrollStrategy: this.scrollStrategy.noop(),
     });
   }
 }
