@@ -25,6 +25,7 @@ angular.jsonを下記のように修正
 ```
 
 # 各機能の使い方
+https://v18.material.angular.dev/
 ## ヘッダー
 最低限、component.tsに下記の記載が必要。
 ```
