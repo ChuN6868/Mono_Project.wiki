@@ -520,3 +520,59 @@ component.htmlに下記を追加
   <textarea matInput></textarea>
 </mat-form-field>
 ```
+
+## モーダルウィンドウ
+Modal=「他の操作を受け付けない状態」の意味であり、ウィンドウを開くと他の操作ができず、ユーザーの注意を強制的に引き付ける場合に有効。
+
+### component.tsに下記を追記
+```typescript
+import { MatDialogModule, MatDialog } from '@angular/material/dialog';
+
+@Component({
+  imports: [MatButtonModule, MatDialogModule],
+})
+
+export class HogeComponent {
+  /** MatDialogサービス */
+  private dialog = inject(MatDialog);
+
+  /**
+   * hogeモーダルを開く
+   */
+  public openHogeDialog(): void {
+    this.dialog.open(DepartmentRolloutDialogComponent, {
+      width: '400px',
+    });
+  }
+}
+
+/**
+ * モーダルウィンドウ用のダイアログコンポーネント
+ */
+@Component({
+  selector: 'app-hoge-dialog',
+  standalone: true,
+  imports: [MatDialogModule, MatButtonModule],
+  template: `
+    <h2 mat-dialog-title>ここはダイアログタイトル</h2>
+    <mat-dialog-content>
+      <p>ここはダイアログコンテンツ</p>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+      <button mat-button mat-dialog-close>キャンセル</button>
+      <button mat-raised-button color="primary" mat-dialog-close>はい</button>
+    </mat-dialog-actions>
+  `,
+})
+export class HogeDialogComponent {}
+```
+
+### component.htmlに下記を記述
+```html
+<button
+    mat-raised-button
+    (click)="openHogeDialog()"
+>
+    モーダルウィンドウ表示ボタン
+</button>
+```
