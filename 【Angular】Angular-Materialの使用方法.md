@@ -1,4 +1,11 @@
-# 環境構築
+# Angular Materialの使用方法
+https://v18.material.angular.dev/
+
+【目次】
+
+
+
+## 環境構築
 下記のコマンドでインストールする
 ```
 // パターン１
@@ -24,8 +31,6 @@ angular.jsonを下記のように修正
 ],
 ```
 
-# 各機能の使い方
-https://v18.material.angular.dev/
 ## ヘッダー
 最低限、component.tsに下記の記載が必要。
 ```
