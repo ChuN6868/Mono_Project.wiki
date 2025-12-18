@@ -547,8 +547,9 @@ export class HogeComponent {
   public openHogeDialog(): void {
     this.dialog.open(DepartmentRolloutDialogComponent, {
       width: '400px',
-      // モーダル表示中の背景スクロールを制御（スクロールバー表示を維持してレイアウトシフトを防ぐ）
-      scrollStrategy: this.scrollStrategy.noop(),
+      height: '200px',
+      autoFocus: false, // モーダル表示時の自動フォーカスを無効化
+      scrollStrategy: this.scrollStrategy.noop(), // モーダル表示中の背景スクロールを制御（スクロールバー表示を維持してレイアウトシフトを防ぐ）
     });
   }
 }
@@ -567,8 +568,8 @@ export class HogeComponent {
       <p>ここはダイアログコンテンツ</p>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-button mat-dialog-close>キャンセル</button>
-      <button mat-raised-button color="primary" mat-dialog-close>はい</button>
+      <button mat-raised-button mat-dialog-close class="modal-button">キャンセル</button>
+      <button mat-raised-button color="primary" mat-dialog-close class="modal-button">はい</button>
     </mat-dialog-actions>
   `,
 })
@@ -583,4 +584,11 @@ export class HogeDialogComponent {}
 >
     モーダルウィンドウ表示ボタン
 </button>
+```
+
+### component.css
+```css
+.modal-button {
+  width: 80px;
+}
 ```
