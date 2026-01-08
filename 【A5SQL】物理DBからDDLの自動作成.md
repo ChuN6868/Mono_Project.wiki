@@ -61,7 +61,7 @@ A5SQLで下記観点に気を付けながら修正を行う
 のDDLを比較し、差分を取って修正用のmigration.sqlを作成して。
 作成したファイルはデスクトップ配下において。
 
-# 差分には無いですが、DEFERRABLE INITIALLY IMMEDIATE オプションも付けてください。
+# 差分には無いですが、新規で作成するものに対してDEFERRABLE INITIALLY IMMEDIATE オプションも付けてください。
 ```
 3. 生成されたmigration.sqlの中身を下記の観点で確認する。
     * 主キーの制約があるか
