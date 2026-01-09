@@ -29,9 +29,10 @@ htmlを下記のように記述
 <div class="main-content">
   <ag-grid-angular
     style="width: 100%; height: 100%;"
-    [theme]="theme" // AG Grid v33以降
+    [theme]="theme"
     [rowData]="rowData"
-    [columnDefs]="colDefs">
+    [columnDefs]="colDefs"
+    [defaultColDef]="defaultColDef">
   </ag-grid-angular>
 </div>
 ```
@@ -50,7 +51,7 @@ import { ColDef, themeQuartz } from 'ag-grid-community';
   styleUrl: './ag-grid.component.css'
 })
 export class AgGridComponent {
-  // テーマ設定（新しいTheming API）
+  // テーマ設定（新しいTheming API。AG Grid v33以降）
   theme = themeQuartz;
 
   // デフォルトの列設定（全列に適用される）
