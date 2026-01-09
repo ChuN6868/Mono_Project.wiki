@@ -16,3 +16,9 @@ import { ModuleRegistry, AllCommunityModule } from 'ag-grid-community';
 // これによりアプリケーション起動時に登録できる
 ModuleRegistry.registerModules([AllCommunityModule]);
 ```
+
+style.cssに下記を追記
+```css
+@import 'ag-grid-community/styles/ag-grid.css';
+@import 'ag-grid-community/styles/ag-theme-quartz.css';
+```
