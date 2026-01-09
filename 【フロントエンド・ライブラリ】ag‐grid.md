@@ -8,7 +8,7 @@ npm install ag-grid-angular ag-grid-community
 ```
 
 ## コーディング方法
-main.tsに下記を追記
+main.tsに下記を追記（AG Grid v31以降）
 ```typescript
 import { ModuleRegistry, AllCommunityModule } from 'ag-grid-community';
 
@@ -17,7 +17,8 @@ import { ModuleRegistry, AllCommunityModule } from 'ag-grid-community';
 ModuleRegistry.registerModules([AllCommunityModule]);
 ```
 
-style.cssに下記を追記
+style.cssに下記を追記  
+⇒と当初はなっていたが、AG Grid v33以降から非推奨となったためやらない
 ```css
 @import 'ag-grid-community/styles/ag-grid.css';
 @import 'ag-grid-community/styles/ag-theme-quartz.css';
