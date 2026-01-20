@@ -37,7 +37,8 @@ htmlを下記のように記述
 </div>
 ```
 
-component.tsを下記のように記述
+component.tsを下記のように記述  
+テーマはこちらを参考（https://www.ag-grid.com/javascript-data-grid/themes/）
 ```typescript
 import { Component } from '@angular/core';
 import { AgGridAngular } from 'ag-grid-angular';
