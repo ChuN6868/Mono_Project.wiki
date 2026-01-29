@@ -187,13 +187,18 @@ mvn spring-boot:run
 ## HelloWorld（PostgreSQLのDB使用する場合）
 application.propertiesに下記のDB接続情報を追加
 ```
-spring.application.name=backend
+spring.application.name=backend_spring
 
+# ↑の一文はプロジェクト作成時にデフォルトである（ここより下が手動で作成するもの）
+# PostgreSQL（本来はパスワードを直接書くのはダメ。ローカルなので一旦これでよい。）
 spring.datasource.url=jdbc:postgresql://localhost:5432/<DB名>
 spring.datasource.username=<ユーザー名>
 spring.datasource.password=<パスワード>
 spring.datasource.driver-class-name=org.postgresql.Driver
-spring.jpa.hibernate.ddl-auto=update
+
+# MyBatis
+mybatis.mapper-locations=classpath:mapper/*.xml
+mybatis.configuration.map-underscore-to-camel-case=true
 ```
 
 # 以下、生成AIの回答（未整理）
