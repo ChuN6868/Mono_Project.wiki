@@ -1,7 +1,9 @@
 # VSCodeで保存時に自動でフォーマッター実行
 
 ## 事前準備
-必要な拡張機能は下記の通り
+必要な拡張機能は下記の通り  
+<img width="895" height="180" alt="image" src="https://github.com/user-attachments/assets/d5186a96-7b4f-4e1b-809a-46be11785012" />
+
 
 ## VSCodeでの設定方法
 /.vscode/settings.jsonに下記を記述
