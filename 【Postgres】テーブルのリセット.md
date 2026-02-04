@@ -6,7 +6,11 @@
 TRUNCATE TABLE テーブル名 RESTART IDENTITY;
 ```
 * TRUNCATE TABLE users
-  * → テーブル users の全データを削除（高速）
+  * → テーブル users の全データを削除（条件を指定しないDELETE文と結果は同じになる）
+  * メリット
+    * 一行ずつ削除していくDELETE文に比べ、テーブルを一度削除し作成する処理のためデータ量が多い場合は高速
+  * デメリット
+    * ロールバックができなくなる
 
 * RESTART IDENTITY
   * → 関連する シーケンス（AUTO INCREMENT） をリセット（1から再スタート）
