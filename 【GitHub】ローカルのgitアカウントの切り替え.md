@@ -26,3 +26,29 @@ cmdkey /list | findstr github
 cmdkey /delete:git:https://<ローカルのユーザー名>@github.com
 ```
 3. 再度`git push`を行い、正しいアカウントでログインする
+
+
+## 注意点（git configで表示されるユーザー情報）
+
+下記コマンドで表示されるユーザー名やメールは認証とは全く関係ない  
+※これはコミットの際に付与される名前とメールの文字列である
+```
+git config user.name
+git config user.email
+```
+
+### リポジトリ毎にgitユーザー情報を設定する方法
+
+```
+--global なしで設定すれば、そのリポジトリだけ別の名前・メールにできます。
+
+
+# このリポジトリだけ別の設定
+git config user.name "別の名前"
+git config user.email "another@example.com"
+
+# PC全体のデフォルト
+git config --global user.name "デフォルト名"
+git config --global user.email "default@example.com"
+ローカル設定（--global なし）が優先されるので、プロジェクトごとに使い分けが可能です。
+```
