@@ -16,6 +16,7 @@ TRUNCATE TABLE テーブル名 RESTART IDENTITY;
   * → 関連する シーケンス（AUTO INCREMENT） をリセット（1から再スタート）
 
 ### 外部キー参照先も含めて全削除するSQL
+テーブルに外部キー制約がある場合は、参照先にデータが無くてもcascadeが無いとエラーになるらしい
 ```sql
 TRUNCATE TABLE テーブル名 RESTART IDENTITY CASCADE;
 ```
