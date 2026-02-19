@@ -12,6 +12,12 @@ VScodeの日本語拡張パック
 2. 右下に言語変更＆再起動のポップアップが出るので、ボタンを押して言語変更＆再起動
 3. 再起動後に言語が適応されている
 
+## GitLens — Git supercharged
+
+行ごとで、カーソルを置いた行の右側に、最後に変更した人・日時・コミットメッセージが薄く表示される
+<img width="1659" height="260" alt="image" src="https://github.com/user-attachments/assets/cf1e7455-12ce-48b7-b5fd-291a0cf64548" />
+
+
 ## Live Share
 
 他ユーザーとリアルタイムで共同編集可能  
