@@ -15,7 +15,7 @@ VScodeの日本語拡張パック
 ## GitLens — Git supercharged
 
 行ごとで、カーソルを置いた行の右側に、最後に変更した人・日時・コミットメッセージが薄く表示される
-<img width="900" height="150" alt="image" src="https://github.com/user-attachments/assets/cf1e7455-12ce-48b7-b5fd-291a0cf64548" />
+<img width="780" height="130" alt="image" src="https://github.com/user-attachments/assets/cf1e7455-12ce-48b7-b5fd-291a0cf64548" />
 
 
 ## Live Share
