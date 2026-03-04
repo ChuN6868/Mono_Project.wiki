@@ -1,0 +1,13 @@
+<html>
+<body>
+<!--StartFragment--><p style="direction: ltr; unicode-bidi: bidi-override; white-space: pre-wrap; margin-top: 0px; margin-bottom: 0.2em; color: rgb(204, 204, 204); font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(24, 24, 24); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><strong style="direction: ltr; unicode-bidi: bidi-override;">Self-hosted agent</strong> = 自社で用意・管理するビルド実行マシンのことです。</p><p style="direction: ltr; unicode-bidi: bidi-override; white-space: pre-wrap; margin-top: 0.1em; margin-bottom: 0.2em; color: rgb(204, 204, 204); font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(24, 24, 24); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Azure DevOps Pipelinesには2種類のエージェントがあります：</p>
+  | Microsoft-hosted | Self-hosted
+-- | -- | --
+管理者 | Microsoft | 自分たち
+マシン | Microsoftのクラウド上VM | 自社サーバーやVM
+メンテナンス | 自動（毎回クリーンな環境） | 手動（ディスク管理等が必要）
+コスト | 並列ジョブ数で課金 | マシン費用のみ
+
+<p style="direction: ltr; unicode-bidi: bidi-override; white-space: pre-wrap; margin-top: 0.1em; margin-bottom: 0.2em; color: rgb(204, 204, 204); font-family: -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif; font-size: 13px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(24, 24, 24); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">先ほどのディスク不足（98.63%）は、まさにself-hostedエージェント特有の問題です。Microsoft-hostedなら毎回クリーンなVMが割り当てられるので起きませんが、self-hostedは同じマシンを使い回すため、ビルド成果物やキャッシュが蓄積してディスクを圧迫します。</p><!--EndFragment-->
+</body>
+</html>
