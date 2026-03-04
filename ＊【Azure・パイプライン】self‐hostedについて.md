@@ -54,6 +54,12 @@ tar -xzf vsts-agent-linux-x64-<version>.tar.gz
 
 対話形式でPAT（Personal Access Token）を入力することで、指定したAzure DevOps組織・エージェントプールにこのマシンが登録される。
 
+パラメータ | 取得場所 |
+-- | -- |
+<組織名> | Azure DevOpsのURL。https://dev.azure.com/XXXXX のXXXXX部分 |
+<プール名> | Azure DevOps → Organization Settings → Agent pools で確認・作成 |
+<エージェント名> | 自分で自由に命名。どのマシンか分かる名前にする |
+
 ### Step 3: サービスとして登録
 
 ```bash
