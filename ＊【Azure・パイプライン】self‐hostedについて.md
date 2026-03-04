@@ -38,8 +38,11 @@ Azure DevOps → Organization Settings → Agent pools → Default → New agent
 ここから必要なOS別の圧縮ファイルをダウンロード。
 
 ```bash
+// 作業ディレクトリの作成
 mkdir ~/azagent && cd ~/azagent
 // azagent配下にダウンロードしたファイルを手動で配置
+～手動～
+// 解凍
 tar -xzf vsts-agent-linux-x64-<version>.tar.gz
 ```
 
