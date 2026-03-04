@@ -29,13 +29,17 @@ Azure DevOps Pipelinesのビルド/テストを実行するマシン（エージ
 
 ## セットアップ手順
 
-Self-hosted Agentは以下の3ステップで構築される。
+Self-hosted Agentは以下の3ステップで構築される（Linux想定）。
 
 ### Step 1: エージェントのダウンロード・展開
 
+Azure DevOps → Organization Settings → Agent pools → Default → New agent
+
+ここから必要なOS別の圧縮ファイルをダウンロード。
+
 ```bash
 mkdir ~/azagent && cd ~/azagent
-wget https://vstsagentpackage.azureedge.net/agent/<version>/vsts-agent-linux-x64-<version>.tar.gz
+// azagent配下にダウンロードしたファイルを手動で配置
 tar -xzf vsts-agent-linux-x64-<version>.tar.gz
 ```
 
