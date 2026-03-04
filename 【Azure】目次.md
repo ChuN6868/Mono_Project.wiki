@@ -12,7 +12,7 @@
 
 ## リソース
 
-- リソースの構成例（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Azure%E3%83%BB%E3%83%AA%E3%82%BD%E3%83%BC%E3%82%B9%E3%80%91%E6%A7%8B%E6%88%90%E4%BE%8B)）
+- リソースの構成例（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BB%E3%83%AA%E3%82%BD%E3%83%BC%E3%82%B9%E3%80%91%E6%A7%8B%E6%88%90%E4%BE%8B)）
 
 ## Cloud Shell
 
