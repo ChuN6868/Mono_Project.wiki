@@ -1,4 +1,6 @@
 # Azure DevOps Self-hosted Agent ガイド
+DevOpsのパイプラインを実行する環境を自分で用意する場合に必要。  
+本番運用ではVM等の常時起動マシンが一般的であるが、検証・学習目的ならローカルPCでもできる。
 
 ## Self-hosted Agent とは
 
