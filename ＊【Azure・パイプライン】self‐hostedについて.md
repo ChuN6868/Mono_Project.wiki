@@ -42,7 +42,7 @@ Azure DevOps → Organization Settings → Agent pools → Default → New agent
 mkdir ~/azagent && cd ~/azagent
 // azagent配下にダウンロードしたファイルを手動で配置
 ～手動～
-// 解凍
+// 解凍（バージョンはダウンロードしたファイルに合わせる）
 tar -xzf vsts-agent-linux-x64-<version>.tar.gz
 ```
 
