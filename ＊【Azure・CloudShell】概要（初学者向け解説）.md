@@ -1,3 +1,5 @@
+[Azure目次](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Azure%E3%80%91%E7%9B%AE%E6%AC%A1)
+
 # Azure Cloud Shell の仮想ネットワーク構築（初学者向け解説）
 
 ドキュメントを読み込んだうえで、今回の ARM テンプレートでは何ができるのか、初学者にもわかりやすく説明します。
