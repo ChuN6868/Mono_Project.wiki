@@ -52,13 +52,21 @@ tar -xzf vsts-agent-linux-x64-<version>.tar.gz
 ./config.sh --url https://dev.azure.com/<組織名> --pool <プール名> --agent <エージェント名>
 ```
 
-対話形式でPAT（Personal Access Token）を入力することで、指定したAzure DevOps組織・エージェントプールにこのマシンが登録される。
-
 パラメータ | 取得場所 |
 -- | -- |
 <組織名> | Azure DevOpsのURL。https://dev.azure.com/XXXXX のXXXXX部分 |
 <プール名> | Azure DevOps → Organization Settings → Agent pools で作成したものを選択 |
 <エージェント名> | 自分で自由に命名。どのマシンか分かる名前にする |
+
+コマンドを実行すると対話形式で設定が開始される。
+```
+１．TFVC（Team Foundation Version Control）ライセンスの同意確認（Yで進めてよい）
+２．PATの認証方式の選択（そのままEnterでよい（デフォルト））
+３．DevOps⇒ユーザーアイコン⇒Personal access tokens⇒New Tokens⇒Agent PoolsでRead & manageにチェック⇒Create⇒作成されたtokenを張り付ける
+４．ワークフォルダのパス指定（そのままEnterでデフォルトの_workが使われる）
+```
+
+対話形式でPAT（Personal Access Token）を入力することで、指定したAzure DevOps組織・エージェントプールにこのマシンが登録される。
 
 ### Step 3: サービスとして登録
 
