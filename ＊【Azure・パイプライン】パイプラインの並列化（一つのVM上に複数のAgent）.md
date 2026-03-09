@@ -27,3 +27,11 @@ sudo ./svc.sh start
 <img width="400" height="440" alt="image" src="https://github.com/user-attachments/assets/6c7800e9-2bc1-4692-bca4-ed535463b152" /><br>
 7. 設定が完了したら、パイプラインを2つ以上同時に実行し、それぞれのエージェントで動作していることを確認する
 
+### Git Hub上でのパイプライン作成方法（self-hosted agentを使用する方法）
+
+1. GitHub → リポジトリ → Settings → Actions → Runners → New self-hosted runner
+2. Linuxを選択し、self-hostedを動かすLinux上で表示されたコマンドを実行する
+3. YAMLの`runs-on`を変更
+```
+runs-on: self-hosted #←ここを変更
+```
