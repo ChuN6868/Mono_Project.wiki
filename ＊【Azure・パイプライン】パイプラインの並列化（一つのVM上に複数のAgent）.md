@@ -20,3 +20,5 @@ sudo ./svc.sh start
 6. DevOpsの「並列ジョブ数」のライセンス制限を確認する
     - Azure DevOps → Organization Settings → Parallel jobs
     - self-hostedのParallel jobsを確認し、2以上に変更する（privateプロジェクトだと費用が発生する。publicプロジェクトなら無制限）
+<img width="400" height="440" alt="image" src="https://github.com/user-attachments/assets/6c7800e9-2bc1-4692-bca4-ed535463b152" />
+
