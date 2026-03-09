@@ -20,7 +20,8 @@ sudo ./svc.sh start
 6. DevOpsの「並列ジョブ数」のライセンス制限を確認する
     - Azure DevOps → Organization Settings → Parallel jobs
     - self-hostedのParallel jobsを確認し、2以上に変更する（privateプロジェクトだと費用が発生する。publicプロジェクトなら無制限）
-    - ※2026/03/09現在、publicプロジェクトの作成は制限されており不可能（publicプロジェクトはgithubの使用が推奨されている）<br>
+    - ※2026/03/09現在、publicプロジェクトの作成は制限されており不可能（publicプロジェクトはgithubの使用が推奨されている）
+
 <img width="400" height="440" alt="image" src="https://github.com/user-attachments/assets/6c7800e9-2bc1-4692-bca4-ed535463b152" /><br>
 7. 設定が完了したら、パイプラインを2つ以上同時に実行し、それぞれのエージェントで動作していることを確認する
 
