@@ -8,7 +8,7 @@
 2. VM上にself-hosted Agentを作成（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BB%E3%83%91%E3%82%A4%E3%83%97%E3%83%A9%E3%82%A4%E3%83%B3%E3%80%91self%E2%80%90hosted%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)）
     - そのままではジョブの処理は一つずつしかできない。並列化の方法は？
       - VMごと増やす
-      - VMは1つのままで、その中のAgentを増やす
+      - VMは1つのままで、その中のAgentを増やす（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BB%E3%83%91%E3%82%A4%E3%83%97%E3%83%A9%E3%82%A4%E3%83%B3%E3%80%91%E3%83%91%E3%82%A4%E3%83%97%E3%83%A9%E3%82%A4%E3%83%B3%E3%81%AE%E4%B8%A6%E5%88%97%E5%8C%96%EF%BC%88%E4%B8%80%E3%81%A4%E3%81%AEVM%E4%B8%8A%E3%81%AB%E8%A4%87%E6%95%B0%E3%81%AEAgent%EF%BC%89)）
 
 ## リソース
 
