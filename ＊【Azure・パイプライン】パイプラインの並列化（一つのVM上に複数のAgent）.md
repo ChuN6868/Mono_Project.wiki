@@ -1,0 +1,22 @@
+# 前提
+azagentは作成済みで、すでに一つのAgentは動作する状態であること。
+
+## 手順
+1. azagent2のフォルダ作成（フォルダ名は任意）
+2. azagentフォルダ内のtarを新規フォルダでも展開
+```
+tar -xzf ~/azagent/vsts-agent-linux-x64-4.269.0.tar.gz
+```
+3. エージェント名だけを変えてAzureDevOpsに登録
+```
+./config.sh --url https://dev.azure.com/<組織名（同一）> --pool <pool名（同一）> --agent <agent名（ここだけ変える）>
+```
+4. サービスとして登録し、起動する
+```
+sudo ./svc.sh install
+sudo ./svc.sh start
+```
+5. DevOpsを確認し、同一のpoolの中に新規で作成したエージェント名のagentがOnlineであることを確認する
+6. DevOpsの「並列ジョブ数」のライセンス制限を確認する
+    - Azure DevOps → Organization Settings → Parallel jobs
+    - self-hostedのParallel jobsを確認し、2以上に変更する（privateプロジェクトだと費用が発生する。publicプロジェクトなら無制限）
