@@ -50,7 +50,10 @@ what-if | 実際には作成せず、何が変わるかプレビューする
 
 ## STEP3:デプロイ実行
 
-`what-if`が`create`に変わっただけ。こちらは実際にリソースを作成する。
+`what-if`が`create`に変わっただけ。こちらは実際にリソースを作成する。<br>
+※ここでは厳密にいうと、裏でBicepからARMテンプレートをビルドしてJSONファイルを作成しており、そのファイルを用いてデプロイが行われている。
+※az loginをしていると他プロジェクトや環境などに想定外の操作をしてしまう恐れもあるので、心配ならaz loginはせずとも使用できるビルドコマンドまでを行い、デプロイ作業自体はAzurePortalのGUIで行う手もある。<br>
+→「リソースグループ」→「オートメーション」→「テンプレートのエクスポート」→「ARMテンプレート」→「Deploy」→「テンプレートの編集」→JSONファイルの中身を張り付けて「保存」
 
 ```cmd
 az deployment group create --resource-group <リソースグループ名> --template-file main.bicep --parameters environments/dev.bicepparam
