@@ -29,7 +29,32 @@ MSDN（Microsoft Developer Network）というもので調べるのが良いら�
 
 ## IaC
 
-- Bicepの作成
+Azureリソースの構築をコードで行う方法として、「ARMテンプレート」「Bicep」「Terraform」などがある。<br>
+実務では、BicepかTerraformの二択になることがほとんど。
+
+- ARMテンプレート
+  - Bicepの前身で、JSONで記述する。
+  - Bicepの方が基本的に上位互換となるので、新規プロジェクトで選択肢に上がることは無い。
+  - Azure専用
+  - MicroSoft提供
+
+- Bicep
+  - 要約
+    - ARMテンプレートの後継。
+    - 簡潔な独自構文でAzureリソースを宣言的に記述でき、デプロイ時に自動的にARM JSONに変換される。
+    - Azure専用であり、Azure専用でシンプルにやりたいならおすすめ。
+    - MicroSoft提供
+  - 使用するための前提条件
+    - Bicepを使用するための準備
+  - 作成方法
+    - 公式のテンプレートを用いる方法
+    - 既存リソースからエクスポートする方法
+    - VS Code拡張機能を入れて手動で作成する方法
+
+- Terraform
+  - 業界シェアが最も大きい
+  - マルチクラウド対応（AWS/Azure/GCP）のため、マルチクラウドを扱う場合や、チームに経験者がいる場合はおすすめ。
+  - HashiCorp提供
 
 ## Cloud Shell
 
