@@ -35,6 +35,14 @@ Bicep_Lesson/
 az deployment group what-if --resource-group <リソースグループ名> --template-file main.bicep --parameters environments/dev.bicepparam
 ```
 
+オプション | 意味
+-- | --
+az deployment group | リソースグループスコープでデプロイ操作
+what-if | 実際には作成せず、何が変わるかプレビューする
+--resource-group <リソースグループ名> | デプロイ先のリソースグループ
+--template-file main.bicep | 使用する Bicep ファイル
+--parameters environments/dev.bicepparam | パラメータファイル
+
 ## サンプル
 
 ### main.bicepの中身
