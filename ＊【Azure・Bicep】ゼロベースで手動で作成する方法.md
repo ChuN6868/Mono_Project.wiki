@@ -4,16 +4,17 @@
 ここでは、無料で使用できるAppServiceのフリープランだけを作成する。
 
 ## 前提条件
-Azure上にすでにサブスクリプションとリソースグループは作成済みであり、リソースグループの中にリソースを作成することを行う。
+Azure上にすでにサブスクリプションとリソースグループは作成済みであり、リソースグループの中にリソースを作成することを行う。<br>
+下記のVSCode拡張機能はインストールされているものとする。
 
-## VS Code拡張機能のインストール
+### VS Code拡張機能のインストール
 
-まずは下記の拡張機能をインストール（インストール後に出てくる画面は×閉じでよい）
+下記の拡張機能をインストール（インストール後に出てくる画面は×閉じでよい）
 
 <img width="500" height="150" alt="image" src="https://github.com/user-attachments/assets/d3ca6ef9-d771-479e-9129-cce6dd512e6e" />
 
 
-## フォルダおよびファイルの作成
+## STEP1:フォルダおよびファイルの作成
 
 下記の構造で作成を行う。各ファイルの中身は画面下の方にサンプルを用意した。
 
@@ -28,7 +29,14 @@ Bicep_Lesson/
     └── web-app.bicep                   ← Web App
 ```
 
+## STEP2:プレビュー
 
+```cmd
+az deployment group what-if \
+  --resource-group nakamura-poc \
+  --template-file main.bicep \
+  --parameters environments/dev.bicepparam
+```
 
 ## サンプル
 
