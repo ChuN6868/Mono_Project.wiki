@@ -164,3 +164,10 @@ param appServicePlanName = 'plan-bicep-lesson-dev-hogehoge'  // ←任意の名�
 param webAppName = 'app-bicep-lesson-dev-hogehoge'           // ←グローバルで一意が必要
 
 ```
+
+### .gitignore
+
+```
+environments/
+*.bicepparam
+```
