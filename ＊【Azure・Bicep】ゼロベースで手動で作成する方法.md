@@ -32,10 +32,7 @@ Bicep_Lesson/
 ## STEP2:プレビュー
 
 ```cmd
-az deployment group what-if \
-  --resource-group nakamura-poc \
-  --template-file main.bicep \
-  --parameters environments/dev.bicepparam
+az deployment group what-if --resource-group <リソースグループ名> --template-file main.bicep --parameters environments/dev.bicepparam
 ```
 
 ## サンプル
