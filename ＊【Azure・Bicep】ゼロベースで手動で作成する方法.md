@@ -48,6 +48,23 @@ what-if | 実際には作成せず、何が変わるかプレビューする
 - 緑色文字のCreate（＋）で出力されたものは新規で作成されるもの
 - グレー文字のIgnore（＊）で出力されたものは既存のリソース
 
+## STEP3:デプロイ実行
+
+`what-if`が`create`に変わっただけ。こちらは実際にリソースを作成する。
+
+```cmd
+az deployment group create --resource-group <リソースグループ名> --template-file main.bicep --parameters environments/dev.bicepparam
+```
+
+## STEP4:削除（学習後）
+
+既存RGなのでグループごと削除はしない。個別にリソースを削除します。
+
+```
+az resource delete --resource-group <リソースグループ名> --name app-bicep-lesson-dev-hogehoge --resource-type Microsoft.Web/sites
+az resource delete --resource-group <リソースグループ名> --name plan-bicep-lesson-dev-hogehoge --resource-type Microsoft.Web/serverfarms
+```
+
 ## サンプル
 
 ### main.bicepの中身
