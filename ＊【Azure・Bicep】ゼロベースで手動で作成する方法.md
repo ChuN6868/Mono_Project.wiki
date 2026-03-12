@@ -43,6 +43,11 @@ what-if | 実際には作成せず、何が変わるかプレビューする
 --template-file main.bicep | 使用する Bicep ファイル
 --parameters environments/dev.bicepparam | パラメータファイル
 
+### 実行結果の見方
+
+- 緑色文字のCreate（＋）で出力されたものは新規で作成されるもの
+- グレー文字のIgnore（＊）で出力されたものは既存のリソース
+
 ## サンプル
 
 ### main.bicepの中身
