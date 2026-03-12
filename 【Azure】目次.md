@@ -45,7 +45,7 @@ Azureリソースの構築をコードで行う方法として、「ARMテンプ
     - Azure専用であり、Azure専用でシンプルにやりたいならおすすめ。
     - MicroSoft提供
   - 使用するための前提条件
-    - Bicepを使用するための準備
+    - Bicepを使用するための準備（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBBicep%E3%80%91%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AE%E5%89%8D%E6%8F%90%E6%9D%A1%E4%BB%B6%E3%81%AE%E6%BA%96%E5%82%99)）
   - 作成方法
     - ゼロから全て手動で（AIを参考）（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBBicep%E3%80%91%E3%82%BC%E3%83%AD%E3%83%99%E3%83%BC%E3%82%B9%E3%81%A7%E6%89%8B%E5%8B%95%E3%81%A7%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)）
     - 公式のテンプレートを用いる方法
