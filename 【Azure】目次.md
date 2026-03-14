@@ -25,7 +25,7 @@ MSDN（Microsoft Developer Network）というもので調べるのが良いら�
 
 ## ログ関連
 
-- LogAnalyticsやApplicationInsightといったログの基本情報
+- LogAnalyticsやApplicationInsightといったログの基本情報（リンク作成中）
 
 ## IaC
 
