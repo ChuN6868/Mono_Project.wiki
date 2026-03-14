@@ -68,7 +68,7 @@ App Serviceという課金体系（Free, Basic, Standard, Premium, Isolated）�
     - アプリを増やしても料金は増えないが、CPU・メモリを分け合うことになる
     - 負荷が高い場合はPlanのスケールアップか、別のPlanに分けることが推奨
 - プラン
-  - 各プランごとの詳細（リンク未作成）
+  - 各プランごとの詳細（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBAppService%E3%80%91%E5%90%84%E3%83%97%E3%83%A9%E3%83%B3%E3%81%94%E3%81%A8%E3%81%AE%E8%A9%B3%E7%B4%B0)）
 - 設定項目
   - AppService（リンク未作成）
   - WebApps（リンク未作成）
