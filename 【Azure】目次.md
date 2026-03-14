@@ -57,6 +57,18 @@ Azureリソースの構築をコードで行う方法として、「ARMテンプ
   - マルチクラウド対応（AWS/Azure/GCP）のため、マルチクラウドを扱う場合や、チームに経験者がいる場合はおすすめ。
   - HashiCorp提供
 
+## Web Apps
+
+設定項目などをまとめていく
+
+## Frond Door
+
+何ができるかや、設定項目などをまとめていく
+
+## ネットワーク
+
+設定項目などをまとめていく
+
 ## Cloud Shell
 
 - Cloud Shellの概要（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBCloudShell%E3%80%91%E6%A6%82%E8%A6%81%EF%BC%88%E5%88%9D%E5%AD%A6%E8%80%85%E5%90%91%E3%81%91%E8%A7%A3%E8%AA%AC%EF%BC%89)）
