@@ -57,9 +57,21 @@ Azureリソースの構築をコードで行う方法として、「ARMテンプ
   - マルチクラウド対応（AWS/Azure/GCP）のため、マルチクラウドを扱う場合や、チームに経験者がいる場合はおすすめ。
   - HashiCorp提供
 
-## Web Apps
+## App Service (Web Apps)
 
-設定項目などをまとめていく
+App Serviceという課金体系（Free, Basic, Standard, Premium, Isolated）があり、そのプランに対して複数のWebAppsを紐づけることが可能。<br>
+
+- 特徴
+  - フリープランあり
+  - 課金はAppServiceに対してであり、WebAppsはそのプランの中で動かすものである
+  - 一つのAppServiceの中で複数のWebAppsを動かすこともできる
+    - アプリを増やしても料金は増えないが、CPU・メモリを分け合うことになる
+    - 負荷が高い場合はPlanのスケールアップか、別のPlanに分けることが推奨
+- プラン
+  - 各プランごとの詳細（リンク未作成）
+- 設定項目
+  - AppService（リンク未作成）
+  - WebApps（リンク未作成）
 
 ## Frond Door
 
@@ -68,7 +80,9 @@ Azureリソースの構築をコードで行う方法として、「ARMテンプ
 ## App Configuration (Feature Flag)
 
 何ができるかや、設定項目などをまとめていく
-- フリープランあり
+
+- 特徴
+  - フリープランあり
 
 ## ネットワーク
 
