@@ -92,18 +92,10 @@ AppService→「設定」→「認証」を開くとIDプロバイダーの項�
 
 #### 2-1. web-app.bicep に Google 認証パラメータを追加
 
-`infrastructure/bicep/modules/web-app.bicep` を以下のように修正:
+`infrastructure/bicep/modules/web-app.bicep` に以下のパラメータを追加:
 
 ```bicep
-@description('リージョン')
-param location string
-
-@description('Web App 名（グローバルで一意である必要あり）')
-param webAppName string
-
-@description('App Service Plan のリソースID')
-param appServicePlanId string
-
+// デフォルト値をfalseにする設定
 @description('Google認証を有効にするか')
 param enableGoogleAuth bool = false
 
@@ -113,16 +105,11 @@ param googleClientId string = ''
 @secure()
 @description('Google OAuth クライアントシークレット')
 param googleClientSecret string = ''
+```
 
-resource webApp 'Microsoft.Web/sites@2023-12-01' = {
-  name: webAppName
-  location: location
-  properties: {
-    serverFarmId: appServicePlanId
-    httpsOnly: true
-  }
-}
+`infrastructure/bicep/modules/web-app.bicep` に以下のGoogle認証設定を追加:
 
+```bicep
 // Google認証設定（enableGoogleAuth が true の場合のみ作成）
 resource authSettings 'Microsoft.Web/sites/config@2023-12-01' = if (enableGoogleAuth) {
   parent: webApp
@@ -163,8 +150,6 @@ resource appSettings 'Microsoft.Web/sites/config@2023-12-01' = if (enableGoogleA
     GOOGLE_CLIENT_SECRET: googleClientSecret
   }
 }
-
-output webAppUrl string = 'https://${webApp.properties.defaultHostName}'
 ```
 
 #### 2-2. main.bicep に Google 認証パラメータを追加
@@ -174,25 +159,27 @@ output webAppUrl string = 'https://${webApp.properties.defaultHostName}'
 ```bicep
 @description('Google OAuth クライアントID')
 param googleClientId string = ''
+// ↑ Google Cloud Console で取得したクライアントID
 
 @secure()
 @description('Google OAuth クライアントシークレット')
 param googleClientSecret string = ''
+// ↑ Google認証のシークレットをデプロイ時にコマンドラインで渡す（コードに含めない）
 ```
 
 FE用モジュール呼び出しに認証パラメータを追加:
 
 ```bicep
-// FE用 Web App を作成するモジュールを呼び出し
+// FE用 Web App を作成するモジュールを呼び出し（Google認証付き）
 module webAppFrontend 'modules/web-app.bicep' = {
   name: 'webAppFrontendDeployment'
   params: {
-    location: location
-    webAppName: webAppNameFrontend
-    appServicePlanId: appServicePlan.outputs.appServicePlanId
-    enableGoogleAuth: true
-    googleClientId: googleClientId
-    googleClientSecret: googleClientSecret
+    ~~ 
+    その他パラメータ
+    ~~
+    enableGoogleAuth: true // Google認証を有効にする
+    googleClientId: googleClientId // Google認証パラメータから渡す（誰のアプリか、を識別するだけなので設定ファイルに書き込んでよい）
+    googleClientSecret: googleClientSecret // Google認証パラメータから渡す（secure() でマスクされる。暗証番号のようなものなので設定ファイルに書き込まない）
   }
 }
 ```
