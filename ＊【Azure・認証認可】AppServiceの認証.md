@@ -203,8 +203,7 @@ param googleClientId = '<Step 1 で取得したクライアントID>'
 
 ```bash
 // 事前にプレビュー
-az deployment group create \
-  --resource-group <リソースグループ名> \
+az deployment group create --resource-group <リソースグループ名> \
   --template-file infrastructure/bicep/main.bicep \
   --parameters infrastructure/bicep/environments/dev.bicepparam \
   --parameters googleClientSecret='<クライアントシークレット>' \
