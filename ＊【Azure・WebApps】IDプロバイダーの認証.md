@@ -5,7 +5,6 @@
 ## ログイン画面による認証
 
 AppService→「設定」→「認証」を開くとIDプロバイダーの項目がある。ここをMicrosoftと設定するとMicrosoftのログイン画面を使用できる<br>
-※他のIDプロバイダーの代表例はGoogleやTwitterなど色々
 
 - その右側に表示されている「アプリ（クライアント）ID」とは何？？
   - 各組織で発行された、そのアプリのためだけに作成されたID
@@ -20,7 +19,24 @@ AppService→「設定」→「認証」を開くとIDプロバイダーの項�
       - FE内で別の画面に遷移すると、「アプリのドメイン内での遷移」であり、すでにCookieのトークンは関係なしにFEにユーザー情報が保持されているため普通に遷移できる
   - BEは認証されていないものであったらリダイレクトではなくエラーを返せばいいので401を返す（APIならこれ推奨）
 
-## Google認証
+### その他のIDプロバイダーと実用的な選び方
+
+シーン | おすすめ
+-- | --
+社内システム | Microsoft Entra ID 一択
+個人開発・技術系 | GitHub が手軽
+一般向けサービス | Google + Apple（カバー率が高い）
+既存の認証基盤がある | OpenID Connect で接続
+
+※複数プロバイダーの併用も可能（下記のように複数を同時に設定して、ユーザーに選ばせることもできます。）
+```
+ログイン画面
+  ├── Microsoftでログイン
+  ├── Googleでログイン
+  └── GitHubでログイン
+```
+
+## IDプロバイダー①：Google認証
 
 ```
 ユーザー
@@ -272,3 +288,22 @@ https://<webAppNameFrontend>.azurewebsites.net/.auth/me
 - **クライアントシークレットは Git にコミットしない**（`dev.bicepparam` に直接書かない）
 - 本番運用では **Azure Key Vault** にシークレットを格納し、Key Vault参照で取得するのが望ましい
 - OAuth 同意画面を「公開」にすると誰でもログインできるようになるため、必要に応じてアクセス制限を検討する
+
+- 設定ファイルにシークレットを書かなくても、パイプラインのコードに書き込んだらセキュリティ対策で意味がなくなる
+  - パイプラインではシークレットをコード外に保管し、実行時に注入する仕組みを使います。
+
+```
+× パイプラインYAMLに直接書く（コードに書くのと同じ）
+  --parameters googleClientSecret='GOCSPX-xxxxx'
+
+○ CI/CDの「シークレット変数」機能を使う
+  --parameters googleClientSecret=$(GOOGLE_CLIENT_SECRET)
+                                   ↑ 実行時にCI/CD側から注入される
+```
+
+各CI/CDサービスのシークレット管理
+サービス | 設定場所 | コードに含まれるか
+-- | -- | --
+GitHub Actions | Settings → Secrets and variables → Actions | No
+Azure DevOps | Pipelines → Library → Variable groups | No
+Azure Key Vault | Azure Portal → Key Vault → シークレット | No
