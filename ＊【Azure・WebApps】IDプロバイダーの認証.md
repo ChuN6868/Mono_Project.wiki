@@ -445,7 +445,7 @@ resource authSettings 'Microsoft.Web/sites/config@2023-12-01' = if (enableGoogle
         }
         validation: {
           allowedAudiences: [
-            'api://${entraIdClientId}'
+            entraIdClientId
           ]
         }
       } : null
