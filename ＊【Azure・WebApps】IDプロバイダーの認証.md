@@ -439,7 +439,7 @@ resource authSettings 'Microsoft.Web/sites/config@2023-12-01' = if (enableGoogle
       azureActiveDirectory: enableEntraIdAuth ? {
         enabled: true
         registration: {
-          openIdIssuer: 'https://sts.windows.net/${entraIdTenantId}/v1.0'
+          openIdIssuer: '${environment().authentication.loginEndpoint}${entraIdTenantId}/v2.0'
           clientId: entraIdClientId
           clientSecretSettingName: 'ENTRA_ID_CLIENT_SECRET'
         }
