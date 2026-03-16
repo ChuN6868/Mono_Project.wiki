@@ -491,7 +491,7 @@ resource appSettings 'Microsoft.Web/sites/config@2023-12-01' = if (enableGoogleA
   parent: webApp
   name: 'appsettings'
   properties: union(
-    enableGoogleAuth ? { GOOGLE_CLIENT_SECRET: googleClientSecret } : {}
+    enableGoogleAuth ? { GOOGLE_CLIENT_SECRET: googleClientSecret } : {},
     enableEntraIdAuth ? { ENTRA_ID_CLIENT_SECRET: entraIdClientSecret } : {}
   )
 }
