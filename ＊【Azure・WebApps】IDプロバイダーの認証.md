@@ -36,6 +36,19 @@ AppService→「設定」→「認証」を開くとIDプロバイダーの項�
   └── GitHubでログイン
 ```
 
+## IDプロバイダー①：Google認証と②：Entra ID認証の併用
+
+現在のBicepでは、Google認証のみが設定されている。
+ここでは、Google認証に加えてEntra ID（Microsoft）認証も有効にし、ログイン時にユーザーがどちらかを選択できるようにする。
+
+```
+ログイン画面
+  ├── Googleでログイン
+  └── Microsoftでログイン（Entra ID）
+```
+
+---
+
 ## IDプロバイダー①：Google認証
 
 ```
@@ -307,3 +320,340 @@ https://<webAppNameFrontend>.azurewebsites.net/.auth/me
 GitHub Actions | Settings → Secrets and variables → Actions | No
 Azure DevOps | Pipelines → Library → Variable groups | No
 Azure Key Vault | Azure Portal → Key Vault → シークレット | No
+
+---
+
+## IDプロバイダー②：Entra ID（Microsoft）認証
+
+```
+ユーザー
+  → FE (Web App) にアクセス
+  → 未ログインならプロバイダー選択画面を表示
+  → 「Microsoftでログイン」を選択
+  → Microsoft のログイン画面にリダイレクト
+  → Microsoft アカウント（組織アカウント等）でログイン
+  → FE に戻る（認証済み）
+```
+
+### 必要なもの
+
+| 必要なもの | 取得元 | 料金 |
+|-----------|--------|------|
+| Entra ID アプリケーション（クライアント）ID | Azure Portal（Microsoft Entra ID） | 無料 |
+| Entra ID クライアントシークレット | Azure Portal（Microsoft Entra ID） | 無料 |
+| テナントID | Azure Portal（Microsoft Entra ID） | 無料 |
+| App Service (Free F1) | Azure | 無料 |
+
+---
+
+### Step 1: Azure Portal で Entra ID アプリを登録
+
+#### 1-1. Azure Portal にアクセス
+
+- [Azure Portal](https://portal.azure.com/) にログイン
+
+#### 1-2. アプリの登録を作成
+
+1. 左メニューまたは検索バー → **「Microsoft Entra ID」**
+2. 左メニュー → **「アプリの登録」** → **「新規登録」**
+3. 以下を入力:
+
+| 項目 | 値 |
+|------|-----|
+| 名前 | 任意（例: `Mono Project Dev`） |
+| サポートされているアカウントの種類 | **この組織ディレクトリのみに含まれるアカウント**（シングルテナント） |
+| リダイレクトURI | **Web** / `https://<WebApp名>.azurewebsites.net/.auth/login/aad/callback` |
+
+> **リダイレクトURI の例:**
+> `https://app-bicep-lesson-dev-fe-hogehoge-20260314.azurewebsites.net/.auth/login/aad/callback`
+> ※ WebApp名は `dev.bicepparam` の `webAppNameFrontend` の値に合わせる
+> ※ Google認証のコールバックパスは `/google/callback` だが、Entra ID は **`/aad/callback`** であることに注意
+
+4. **「登録」** をクリック
+5. 表示される **アプリケーション（クライアント）ID** と **ディレクトリ（テナント）ID** をメモする
+
+#### 1-3. クライアントシークレットを作成
+
+1. 登録したアプリの画面 → 左メニュー → **「証明書とシークレット」**
+2. **「新しいクライアントシークレット」** をクリック
+3. 説明と有効期限を設定し、**「追加」**
+4. 表示される **「値」** をメモする（シークレットの値。一度しか表示されない）
+
+> **重要:** 「シークレットID」ではなく **「値」** の方をメモすること。画面を離れると二度と表示されない
+
+---
+
+### Step 2: Bicep を修正
+
+#### 2-1. web-app.bicep に Entra ID 認証パラメータを追加
+
+`infrastructure/bicep/modules/web-app.bicep` に以下のパラメータを追加:
+
+```bicep
+@description('Entra ID認証を有効にするか')
+param enableEntraIdAuth bool = false
+
+@description('Entra ID アプリケーション（クライアント）ID')
+param entraIdClientId string = ''
+
+@secure()
+@description('Entra ID クライアントシークレット')
+param entraIdClientSecret string = ''
+
+@description('Entra ID テナントID')
+param entraIdTenantId string = ''
+```
+
+#### 2-2. web-app.bicep の認証設定を修正（Google + Entra ID 併用）
+
+既存の `authSettings` リソースを修正して、Google と Entra ID の両方に対応させる。
+条件分岐を `enableGoogleAuth || enableEntraIdAuth` に変更し、`identityProviders` に `azureActiveDirectory` を追加する。
+
+```bicep
+// 認証設定（Google または Entra ID が有効な場合のみ作成）
+resource authSettings 'Microsoft.Web/sites/config@2023-12-01' = if (enableGoogleAuth || enableEntraIdAuth) {
+  parent: webApp
+  name: 'authsettingsV2'
+  properties: {
+    globalValidation: {
+      requireAuthentication: true
+      unauthenticatedClientAction: 'RedirectToLoginPage'
+      // ↓ 複数プロバイダーの場合は redirectToProvider を指定しない
+      //   → App Service 組み込みのプロバイダー選択画面が表示される
+    }
+    identityProviders: {
+      // Google認証（enableGoogleAuth が true の場合）
+      google: enableGoogleAuth ? {
+        enabled: true
+        registration: {
+          clientId: googleClientId
+          clientSecretSettingName: 'GOOGLE_CLIENT_SECRET'
+        }
+        validation: {
+          allowedAudiences: [
+            googleClientId
+          ]
+        }
+      } : null
+      // Entra ID認証（enableEntraIdAuth が true の場合）
+      azureActiveDirectory: enableEntraIdAuth ? {
+        enabled: true
+        registration: {
+          openIdIssuer: 'https://sts.windows.net/${entraIdTenantId}/v1.0'
+          clientId: entraIdClientId
+          clientSecretSettingName: 'ENTRA_ID_CLIENT_SECRET'
+        }
+        validation: {
+          allowedAudiences: [
+            'api://${entraIdClientId}'
+          ]
+        }
+      } : null
+    }
+    login: {
+      tokenStore: {
+        enabled: true
+      }
+    }
+  }
+}
+```
+
+**変更のポイント:**
+
+| 変更箇所 | 変更前（Google単独） | 変更後（Google + Entra ID） |
+|----------|--------------------|-----------------------------|
+| 条件 | `enableGoogleAuth` | `enableGoogleAuth \|\| enableEntraIdAuth` |
+| `redirectToProvider` | `'google'` | 削除（選択画面を表示させるため） |
+| `identityProviders` | `google` のみ | `google` + `azureActiveDirectory` を追加 |
+| 各プロバイダー | 常に設定 | 三項演算子で有効/無効を切り替え |
+
+#### 2-3. web-app.bicep の appSettings を修正
+
+既存の `appSettings` リソースを修正して、Entra ID のシークレットも格納する:
+
+```bicep
+// クライアントシークレットをアプリ設定に格納
+resource appSettings 'Microsoft.Web/sites/config@2023-12-01' = if (enableGoogleAuth || enableEntraIdAuth) {
+  parent: webApp
+  name: 'appsettings'
+  properties: {
+    ...(enableGoogleAuth ? { GOOGLE_CLIENT_SECRET: googleClientSecret } : {})
+    ...(enableEntraIdAuth ? { ENTRA_ID_CLIENT_SECRET: entraIdClientSecret } : {})
+  }
+}
+```
+
+> ※ Bicep ではスプレッド構文 `...()` が使えないため、実際には以下のように union() 関数を使う:
+
+```bicep
+resource appSettings 'Microsoft.Web/sites/config@2023-12-01' = if (enableGoogleAuth || enableEntraIdAuth) {
+  parent: webApp
+  name: 'appsettings'
+  properties: union(
+    enableGoogleAuth ? { GOOGLE_CLIENT_SECRET: googleClientSecret } : {}
+    enableEntraIdAuth ? { ENTRA_ID_CLIENT_SECRET: entraIdClientSecret } : {}
+  )
+}
+```
+
+#### 2-4. main.bicep に Entra ID 認証パラメータを追加
+
+`infrastructure/bicep/main.bicep` に以下のパラメータを追加:
+
+```bicep
+@description('Entra ID アプリケーション（クライアント）ID')
+param entraIdClientId string = ''
+// ↑ Azure Portal のアプリの登録で取得したクライアントID
+
+@secure()
+@description('Entra ID クライアントシークレット')
+param entraIdClientSecret string = ''
+// ↑ Entra ID のシークレットをデプロイ時にコマンドラインで渡す（コードに含めない）
+
+@description('Entra ID テナントID')
+param entraIdTenantId string = ''
+// ↑ Azure Portal の Microsoft Entra ID の概要画面で確認できるテナントID
+```
+
+FE用モジュール呼び出しに認証パラメータを追加:
+
+```bicep
+// FE用 Web App を作成するモジュールを呼び出し（Google認証 + Entra ID認証付き）
+module webAppFrontend 'modules/web-app.bicep' = {
+  name: 'webAppFrontendDeployment'
+  params: {
+    ~~
+    その他パラメータ
+    ~~
+    enableGoogleAuth: true
+    googleClientId: googleClientId
+    googleClientSecret: googleClientSecret
+    enableEntraIdAuth: true               // Entra ID認証を有効にする
+    entraIdClientId: entraIdClientId      // Entra IDのクライアントID
+    entraIdClientSecret: entraIdClientSecret // Entra IDのシークレット（secure()でマスク）
+    entraIdTenantId: entraIdTenantId      // Entra IDのテナントID
+  }
+}
+```
+
+> BE用の `webAppBackend` は変更不要（`enableEntraIdAuth` のデフォルトも `false` のため）
+
+#### 2-5. dev.bicepparam にクライアントIDとテナントIDを追加
+
+`infrastructure/bicep/environments/dev.bicepparam` に追加:
+
+```
+param entraIdClientId = '<Step 1 で取得したアプリケーション（クライアント）ID>'
+param entraIdTenantId = '<Step 1 で取得したディレクトリ（テナント）ID>'
+```
+
+> **クライアントシークレットは bicepparam に書かない。**
+> デプロイ時にコマンドラインで渡す（次のステップ参照）
+
+---
+
+### Step 3: デプロイ
+
+```bash
+// 事前にプレビュー
+az deployment group create \
+  --resource-group <リソースグループ名> \
+  --template-file infrastructure/bicep/main.bicep \
+  --parameters infrastructure/bicep/environments/dev.bicepparam \
+  --parameters googleClientSecret='<Googleクライアントシークレット>' \
+  --parameters entraIdClientSecret='<Entra IDクライアントシークレット>' \
+  --what-if
+
+// デプロイ
+az deployment group create \
+  --resource-group <リソースグループ名> \
+  --template-file infrastructure/bicep/main.bicep \
+  --parameters infrastructure/bicep/environments/dev.bicepparam \
+  --parameters googleClientSecret='<Googleクライアントシークレット>' \
+  --parameters entraIdClientSecret='<Entra IDクライアントシークレット>'
+```
+
+> Google と Entra ID の両方のシークレットをコマンドラインで渡す
+
+---
+
+### Step 4: 動作確認
+
+1. デプロイ完了後、FE の URL にアクセス:
+   ```
+   https://<webAppNameFrontend>.azurewebsites.net
+   ```
+2. プロバイダー選択画面が表示される（Google / Microsoft）
+3. **「Microsoftでログイン」** を選択
+4. Microsoft のログイン画面にリダイレクトされる
+5. Microsoft アカウント（組織アカウント）でログイン
+6. アプリに戻り、認証済みの状態でアクセスできる
+
+#### 認証情報の確認
+
+ログイン後、以下のエンドポイントで認証情報を確認できる:
+
+```
+https://<webAppNameFrontend>.azurewebsites.net/.auth/me
+```
+
+Entra ID でログインした場合のレスポンス例:
+```json
+{
+  "clientPrincipal": {
+    "identityProvider": "aad",
+    "userId": "abcdef12-3456-7890-abcd-ef1234567890",
+    "userDetails": "user@example.onmicrosoft.com",
+    "userRoles": ["authenticated", "anonymous"]
+  }
+}
+```
+
+> `identityProvider` が `"aad"` になっていれば Entra ID 認証が正常に動作している。
+> Google でログインした場合は `"google"` と表示される。
+
+#### 各プロバイダーの直接ログインURL
+
+プロバイダー選択画面を経由せず、直接特定のプロバイダーでログインさせたい場合:
+
+| プロバイダー | 直接ログインURL |
+|-------------|----------------|
+| Google | `https://<WebApp名>.azurewebsites.net/.auth/login/google` |
+| Entra ID | `https://<WebApp名>.azurewebsites.net/.auth/login/aad` |
+
+> FE側のコードでログインボタンを作り、それぞれのURLにリダイレクトさせることも可能
+
+---
+
+### トラブルシューティング
+
+| 症状 | 原因と対処 |
+|------|-----------|
+| リダイレクトURIエラー | Azure Portal のアプリの登録でリダイレクトURIが Web App の URL と一致していない。末尾の `/.auth/login/aad/callback` を含めて正確に設定する |
+| AADSTS50011 エラー | リダイレクトURIの不一致。アプリの登録 → 認証 → リダイレクトURI を確認する |
+| AADSTS700016 エラー | テナントIDまたはクライアントIDが間違っている。`openIdIssuer` のテナントIDを確認する |
+| 組織外のユーザーがログインできない | アプリ登録時に「この組織ディレクトリのみ」を選択した場合、同一テナントのユーザーしかログインできない。必要に応じて「任意の組織ディレクトリ内のアカウント」に変更する |
+| プロバイダー選択画面が表示されない | `redirectToProvider` が設定されている可能性がある。複数プロバイダーの場合は `redirectToProvider` を削除する |
+| シークレットの有効期限切れ | Entra ID のシークレットにはデフォルトで有効期限（6ヶ月、12ヶ月、24ヶ月）がある。期限切れの場合は Azure Portal で再作成する |
+
+---
+
+### 補足: Google認証とEntra ID認証の比較
+
+| 項目 | Google認証 | Entra ID認証 |
+|------|-----------|-------------|
+| 設定場所 | Google Cloud Console | Azure Portal（Microsoft Entra ID） |
+| コールバックパス | `/.auth/login/google/callback` | `/.auth/login/aad/callback` |
+| identityProvider名 | `google` | `azureActiveDirectory` |
+| `.auth/me` の identityProvider | `"google"` | `"aad"` |
+| シークレット格納先の設定名 | `clientSecretSettingName` | `clientSecretSettingName` |
+| 発行者URL (issuer) | 不要（Googleが自動解決） | `https://sts.windows.net/{テナントID}/v1.0` |
+| ユースケース | 一般向けサービス | 社内システム、組織内ユーザー |
+
+### 補足: セキュリティに関する注意（Google認証と共通）
+
+- **クライアントシークレットは Git にコミットしない**（`dev.bicepparam` に直接書かない）
+- 本番運用では **Azure Key Vault** にシークレットを格納し、Key Vault参照で取得するのが望ましい
+- Entra ID のシークレットには有効期限があるため、期限管理を行うこと
+- 組織外のユーザーにアクセスさせたくない場合は「シングルテナント」設定を維持する
