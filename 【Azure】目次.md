@@ -10,6 +10,8 @@ MSDN（Microsoft Developer Network）というもので調べるのが良いら�
 ## Entra ID
 
 - Entra IDの基本（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBEntra-ID%E3%80%91EntraID%E3%81%AE%E5%9F%BA%E6%9C%AC)）
+  - 概要やプランについてまとめた
+- テナントへのユーザー追加（リンク未作成）
 
 ## 認証認可
 
