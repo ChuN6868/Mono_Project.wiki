@@ -17,7 +17,18 @@ DevOpsにおいて、一番上の権限となる。
 ### 組織の管理者への割り当て（Project Collection Administrators）
 
 オーナーに次ぐ権限の設定方法<br>
-オーナーになっている場合は自動でここにも登録されるはず。
+オーナーになっている場合は自動でここにも登録されるはず。<br>
+他には下記のようなグループがデフォルトで用意されている。
+
+グループ名 | 説明
+-- | --
+Project Collection Administrators | 組織全体の最高権限。すべての操作が可能
+Project Collection Build Administrators | ビルドリソースの管理権限
+Project Collection Build Service Accounts | ビルドサービス用のサービスアカウント
+Project Collection Proxy Service Accounts | プロキシサービス用
+Project Collection Service Accounts | サービスアカウント用
+Project Collection Test Service Accounts | テストサービス用
+Project Collection Valid Users | 組織内の全有効ユーザー（自動管理）
 
 - 設定方法
   - 「Organization Settings」→「Permissions」→「Project Collection Administrators」→「Members」を選択
