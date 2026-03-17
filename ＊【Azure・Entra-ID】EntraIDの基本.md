@@ -1,5 +1,9 @@
 [Azure目次](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Azure%E3%80%91%E7%9B%AE%E6%AC%A1)
 
+# 概要
+
+IAMは「誰が何をできるか」の権限を管理するのに対して、EntraIDは「誰がいるか」を管理するもの（ユーザー・グループの定義）
+
 ## キーワード
 
 - Entra ID
