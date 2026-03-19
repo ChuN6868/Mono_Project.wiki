@@ -421,7 +421,7 @@ param entraIdTenantId string = ''
 条件分岐を `enableGoogleAuth || enableEntraIdAuth` に変更し、`identityProviders` に `azureActiveDirectory` を追加する。
 
 ```bicep
-// 認証設定（Google または Entra ID が有効な場合のみ作成）
+// 認証設定（enableGoogleAuth または enableEntraIdAuth が true の場合のみ作成）
 resource authSettings 'Microsoft.Web/sites/config@2023-12-01' = if (enableGoogleAuth || enableEntraIdAuth) {
   parent: webApp
   name: 'authsettingsV2'
@@ -429,37 +429,40 @@ resource authSettings 'Microsoft.Web/sites/config@2023-12-01' = if (enableGoogle
     globalValidation: {
       requireAuthentication: true
       unauthenticatedClientAction: 'RedirectToLoginPage'
-      // ↓ 複数プロバイダーの場合は redirectToProvider を指定しない
-      //   → App Service 組み込みのプロバイダー選択画面が表示される
+      // ↑ 未認証ユーザーをログインページにリダイレクトする
     }
     identityProviders: {
       // Google認証（enableGoogleAuth が true の場合）
-      google: enableGoogleAuth ? {
-        enabled: true
-        registration: {
-          clientId: googleClientId
-          clientSecretSettingName: 'GOOGLE_CLIENT_SECRET'
-        }
-        validation: {
-          allowedAudiences: [
-            googleClientId
-          ]
-        }
-      } : null
+      google: enableGoogleAuth
+        ? {
+            enabled: true
+            registration: {
+              clientId: googleClientId
+              clientSecretSettingName: 'GOOGLE_CLIENT_SECRET'
+            }
+            validation: {
+              allowedAudiences: [
+                googleClientId
+              ]
+            }
+          }
+        : null
       // Entra ID認証（enableEntraIdAuth が true の場合）
-      azureActiveDirectory: enableEntraIdAuth ? {
-        enabled: true
-        registration: {
-          openIdIssuer: '${environment().authentication.loginEndpoint}${entraIdTenantId}/v2.0'
-          clientId: entraIdClientId
-          clientSecretSettingName: 'ENTRA_ID_CLIENT_SECRET'
-        }
-        validation: {
-          allowedAudiences: [
-            entraIdClientId
-          ]
-        }
-      } : null
+      azureActiveDirectory: enableEntraIdAuth
+        ? {
+            enabled: true
+            registration: {
+              openIdIssuer: '${environment().authentication.loginEndpoint}${entraIdTenantId}/v2.0'
+              clientId: entraIdClientId
+              clientSecretSettingName: 'ENTRA_ID_CLIENT_SECRET'
+            }
+            validation: {
+              allowedAudiences: [
+                entraIdClientId
+              ]
+            }
+          }
+        : null
     }
     login: {
       tokenStore: {
