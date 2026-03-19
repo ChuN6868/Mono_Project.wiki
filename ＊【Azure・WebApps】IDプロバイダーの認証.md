@@ -112,6 +112,8 @@ AppService→「設定」→「認証」を開くとIDプロバイダーの項�
 > `https://app-bicep-lesson-dev-fe-hogehoge-20260314.azurewebsites.net/.auth/login/google/callback`
 > ※ WebApp名は `dev.bicepparam` の `webAppNameFrontend` の値に合わせる
 
+※もしWebAppの名前を変更した場合は、リダイレクトで設定したURLを修正して「保存」をする必要がある
+
 4. **「作成」** をクリック
 5. 表示される **クライアントID** と **クライアントシークレット** をメモする
 
