@@ -147,6 +147,17 @@ App Service Planという課金体系（Free, Basic, Standard, Premium, Isolated
 
 検証用途や軽量なAPIであれば、無料枠内で十分収まるケースが多いです。
 
+## Azure SQL Database
+
+無料枠が用意されています。
+項目 | 無料枠
+-- | --
+vCore | 1 vCore
+ストレージ | 32 GB
+期間 | 毎月、永続的に無料
+
+※サーバーレスの General Purpose tier で、1サブスクリプションにつき1つ
+
 ## Azure Cosmos DB
 
  無料レベル（Free Tier）が用意されています。
