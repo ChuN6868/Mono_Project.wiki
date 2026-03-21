@@ -110,3 +110,39 @@ App Service Planという課金体系（Free, Basic, Standard, Premium, Isolated
 
 - Cloud Shellの概要（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBCloudShell%E3%80%91%E6%A6%82%E8%A6%81%EF%BC%88%E5%88%9D%E5%AD%A6%E8%80%85%E5%90%91%E3%81%91%E8%A7%A3%E8%AA%AC%EF%BC%89)）
 - Cloud Shellの構築（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBCloudShell%E3%80%91%E6%A7%8B%E7%AF%89)）
+
+## Blobストレージ
+
+フリープランはなく、従量課金制
+
+## Azure Container Registry
+
+フリープランはなく、約 $5/月のBasicプランが最安
+
+## Azure Container Instances
+
+フリープランはなく、従量課金制
+
+## Azure Functions
+
+従量課金プラン（Consumption Plan）に無料枠が含まれています。
+
+毎月の無料枠
+項目 | 無料枠
+-- | --
+実行回数 | 100万回/月
+リソース消費 | 40万 GB-秒/月
+
+無料枠を超えた場合の料金
+項目 | 料金
+-- | --
+実行回数 | $0.20 / 100万回
+リソース消費 | $0.000016 / GB-秒
+
+- 注意点
+  - 従量課金プラン（Consumption Plan）を選んだ場合のみ
+  - Premium プランや Dedicated プランには無料枠はありません
+  - コールドスタート（初回起動の遅延）がある
+  - 実行時間の上限はデフォルト5分（最大10分）
+
+検証用途や軽量なAPIであれば、無料枠内で十分収まるケースが多いです。
