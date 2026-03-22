@@ -103,6 +103,13 @@ App Service Planという課金体系（Free, Basic, Standard, Premium, Isolated
 
 - 特徴
   - フリープランあり
+  - FeatureFlagの管理などできる
+
+## Azure Key Vault
+
+- 特徴
+  - フリープランは無いが、ほぼゼロ円くらいの格安
+  - シークレットの管理などができ、ローカルなどの外部からも参照することができる
 
 ## ネットワーク
 
