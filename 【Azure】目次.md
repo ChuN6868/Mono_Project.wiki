@@ -97,6 +97,10 @@ App Service Planという課金体系（Free, Basic, Standard, Premium, Isolated
 
 何ができるかや、設定項目などをまとめていく
 
+- 特徴
+  - フリープランなし（むしろ高額）
+  - WAF ポリシーを作成して Front Door にアタッチすることができる
+
 ## App Configuration (Feature Flag)
 
 何ができるかや、設定項目などをまとめていく
