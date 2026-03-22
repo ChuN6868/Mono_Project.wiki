@@ -90,6 +90,8 @@ App Service Planという課金体系（Free, Basic, Standard, Premium, Isolated
   - AppService（リンク未作成）
   - WebApps
     - IDプロバイダーの認証（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBWebApps%E3%80%91ID%E3%83%97%E3%83%AD%E3%83%90%E3%82%A4%E3%83%80%E3%83%BC%E3%81%AE%E8%AA%8D%E8%A8%BC)）
+    - ランタイムスタックの設定（リンク未作成）
+      - WebAppsに対して、node20やjava17などを設定する
 - デプロイ
   - デプロイ方法（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBWebApps%E3%80%91%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4%E6%96%B9%E6%B3%95)）
 
