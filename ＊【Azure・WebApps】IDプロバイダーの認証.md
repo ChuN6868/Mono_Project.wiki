@@ -36,6 +36,37 @@ AppService→「設定」→「認証」を開くとIDプロバイダーの項�
   └── GitHubでログイン
 ```
 
+### ログアウト機能含むその他の提供される機能
+
+App Service の認証（EasyAuth）を有効にすると、以下のエンドポイントが<strong>自動的に</strong>用意されます：
+
+エンドポイント | 役割
+-- | --
+/.auth/login/`<provider>` | ログイン開始
+/.auth/me | ログイン中のユーザー情報を返す
+/.auth/logout | ログアウト
+/.auth/refresh | トークンのリフレッシュ
+
+`/.auth/logout`にアクセスすると何が起こるか
+
+```
+1. ブラウザが /.auth/logout にリクエスト
+    ↓
+2. App Service が認証セッション（トークンCookie）を破棄
+    ↓
+3. 認証プロバイダー（Google / Entra ID）のログアウトURLにリダイレクト
+    ↓
+4. プロバイダー側のセッションも破棄
+    ↓
+5. ログアウト完了 → アプリのトップページに戻る
+```
+- ポイント
+  - 自分でログアウトAPIを作る必要はない（App Service が全て処理する）
+  - Cookie ベースのセッションが削除されるので、再度アクセスすると認証画面に戻る
+  - `/.auth/me`と同様、Angular アプリのコードではなくApp Service のインフラ層が処理する
+
+つまりフロントエンドは`window.location.href = '/.auth/logout'`でリダイレクトするだけで、ログアウト処理は App Service が全てやってくれます。
+
 ## IDプロバイダー①：Google認証と②：Entra ID認証の併用
 
 現在のBicepでは、Google認証のみが設定されている。
