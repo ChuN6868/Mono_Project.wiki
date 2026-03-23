@@ -1,1 +1,6 @@
-# hoge
+## ngOnInit
+
+## ngOnChanges
+
+## getterプロパティ
+
