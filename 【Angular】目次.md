@@ -10,7 +10,5 @@ ngDoCheck | 変更検知のたび | オブジェクトの深い比較（配列�
 ngAfterViewInit | ビュー初期化後（1回） | DOM要素のサイズ取得、外部ライブラリ（チャート等）の初期化
 ngOnDestroy | 破棄時（1回） | subscribeの解除（unsubscribe）、タイマーのクリア
 
-## ngOnChanges
-
 ## getterプロパティ
 
