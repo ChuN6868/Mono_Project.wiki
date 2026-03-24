@@ -28,6 +28,27 @@ git commit -m "Revert to <コミットハッシュ>"
 git push origin main
 ```
 
+### 補足
+
+```
+git log --oneline の結果:
+
+abc1234  ← 最新（壊れた状態）
+def5678  ← その前
+ghi9012  ← ★ここに戻したい
+jkl3456  ← さらに前
+```
+
+- 方法1（reset） の場合:
+
+`git reset --hard ghi9012   # ★戻したいコミット自体を指定`
+
+- 方法2（revert） の場合:
+
+`git revert --no-commit def5678..HEAD   # ★戻したいコミットの「次」からHEADまでを打ち消す`
+
+revert では「打ち消したい範囲」を指定するため、ghi9012 ではなく def5678（その次のコミット）が起点になります。ghi9012..HEAD と書くと ghi9012 自体は含まれず、def5678 と abc1234 が打ち消されます。
+
 ### 違い
 
   | reset --hard | revert
