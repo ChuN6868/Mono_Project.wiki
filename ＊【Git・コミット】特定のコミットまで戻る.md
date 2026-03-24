@@ -28,6 +28,13 @@ git commit -m "Revert to <コミットハッシュ>"
 git push origin main
 ```
 
+※打ち消したいコミットが最新（HEAD）の場合は下記のようにする
+
+```
+git revert --no-commit <最新のコミット>
+git commit -m "Revert: 【インフラ】ログアウト時の挙動を修正"
+```
+
 ### 補足
 
 ```
