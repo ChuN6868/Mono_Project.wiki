@@ -33,6 +33,7 @@ git push origin main
 ```
 git revert --no-commit <最新のコミット>
 git commit -m "Revert: 【インフラ】ログアウト時の挙動を修正"
+git push origin main
 ```
 
 ### 補足
