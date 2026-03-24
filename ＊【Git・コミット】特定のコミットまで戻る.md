@@ -23,7 +23,7 @@ git push --force origin main
 
 ```
 # 指定したコミットまでの変更を打ち消す新しいコミットを作る
-git revert --no-commit <戻したいコミットの次>.HEAD
+git revert --no-commit <戻したいコミットの次>..HEAD
 git commit -m "Revert to <コミットハッシュ>"
 git push origin main
 ```
