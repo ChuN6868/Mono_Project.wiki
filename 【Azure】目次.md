@@ -196,3 +196,7 @@ RU/秒 | 1,000 RU/s
   - 1つの Azure サブスクリプションにつき1つの無料レベル Cosmos DB アカウントのみ
   - 無料枠を超えた分は通常料金で課金される
   - 作成時に「Free Tier Discount」を有効にする必要がある（後から変更不可）
+
+## Azure Cognitive Service
+
+Azureの顔認証を行うサービス
