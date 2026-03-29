@@ -127,7 +127,11 @@ App Service Planという課金体系（Free, Basic, Standard, Premium, Isolated
   - フリープランは無いが、ほぼゼロ円くらいの格安
   - シークレットの管理などができ、ローカルなどの外部からも参照することができる
 - リソースの作成
-  - AzurePortal上での作成（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBKeyVault%E3%80%91AzurePortal%E3%81%A7%E3%81%AE%E4%BD%9C%E6%88%90%E6%89%8B%E9%A0%86)）
+  - AzurePortal上でのリソース作成（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBKeyVault%E3%80%91AzurePortal%E3%81%A7%E3%81%AE%E4%BD%9C%E6%88%90%E6%89%8B%E9%A0%86)）
+  - Bicepでのリソース作成（リンク作成中）
+- シークレットの格納
+  - 「共同作成者」では権限が足りず、RBACで適切な権限が割り当てられてないと作業ができない
+
 - 注意点
   - 「Key Vault マネージド HSM」という別サービスがあり、こちらは非常に高額なので間違えないように
   - 「キーコンテナ」が一般的なKeyVaultのサービス
