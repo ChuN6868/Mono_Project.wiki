@@ -128,6 +128,9 @@ App Service Planという課金体系（Free, Basic, Standard, Premium, Isolated
   - シークレットの管理などができ、ローカルなどの外部からも参照することができる
 - 注意点
   - 「Key Vault マネージド HSM」という別サービスがあり、こちらは非常に高額なので間違えないように
+  - 「キーコンテナ」が一般的なKeyVaultのサービス
+<img width="528" height="239" alt="image" src="https://github.com/user-attachments/assets/275b3768-cf51-4014-b8b1-ed8d070781a9" />
+
 
 ## ネットワーク
 
