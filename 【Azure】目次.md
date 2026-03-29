@@ -126,6 +126,8 @@ App Service Planという課金体系（Free, Basic, Standard, Premium, Isolated
 - 特徴
   - フリープランは無いが、ほぼゼロ円くらいの格安
   - シークレットの管理などができ、ローカルなどの外部からも参照することができる
+- リソースの作成
+  - AzurePortal上での作成（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBKeyVault%E3%80%91AzurePortal%E3%81%A7%E3%81%AE%E4%BD%9C%E6%88%90%E6%89%8B%E9%A0%86)）
 - 注意点
   - 「Key Vault マネージド HSM」という別サービスがあり、こちらは非常に高額なので間違えないように
   - 「キーコンテナ」が一般的なKeyVaultのサービス
