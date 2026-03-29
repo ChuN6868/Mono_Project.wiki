@@ -12,6 +12,7 @@ MSDN（Microsoft Developer Network）というもので調べるのが良いら�
 - Entra IDの基本（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBEntra-ID%E3%80%91EntraID%E3%81%AE%E5%9F%BA%E6%9C%AC)）
   - 概要やプランについてまとめた
 - テナントへのユーザー追加（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBEntra-ID%E3%80%91%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E3%81%AE%E4%BD%9C%E6%88%90%EF%BC%86%E6%8B%9B%E5%BE%85)）
+- EntraID組み込みロール一覧（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBEntra-ID%E3%80%91EntraID%E7%B5%84%E3%81%BF%E8%BE%BC%E3%81%BF%E3%83%AD%E3%83%BC%E3%83%AB%E4%B8%80%E8%A6%A7)）
 
 ## 認証認可
 
