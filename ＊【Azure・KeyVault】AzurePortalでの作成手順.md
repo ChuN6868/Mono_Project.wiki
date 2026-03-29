@@ -22,7 +22,7 @@ Key Vault が存在するだけ | ¥0 | 空の Key Vault でも無料
 1. AzurePortalの検索バーで「Key Vault」で検索
 2. サービスの種類で、「キーコンテナ」の方を選択
     - 「Azure Key Vault マネージド HSM」は暗号化キーを専用ハードウェアで管理する金融機関向けのサービス
-    - → 絶対にここから作成しないこと
+      - → 絶対にこっちは作成しないこと
 
 <img width="528" height="239" alt="image" src="https://github.com/user-attachments/assets/973b40bb-d769-4b70-a2b1-1284ec87f161" />
 
