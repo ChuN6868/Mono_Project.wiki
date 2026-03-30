@@ -66,7 +66,7 @@ MSDN（Microsoft Developer Network）というもので調べるのが良いら�
   - 無料枠は無い
   - Blob Storageを使用して、長期間のログを安く保管するために使用する
 - リソースの作成
-  - AzurePortal上でのストレージアカウント作成（[リンク]()）
+  - AzurePortal上でのストレージアカウント作成（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BB%E3%82%B9%E3%83%88%E3%82%A2%E3%82%AB%E3%80%91AzurePortal%E3%81%A7%E3%81%AE%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B8%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%81%AE%E4%BD%9C%E6%88%90)）
   - Bicep上でのストレージアカウント作成
 
 ## IaC
