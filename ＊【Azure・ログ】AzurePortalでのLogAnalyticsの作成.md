@@ -25,6 +25,7 @@ Application Insights | 5GB/月 のデータ取り込み（Log Analytics と共�
 
 1. AzurePortal上の検索バーで、「Log Analytics」で検索し、「Log Analytics ワークスペース」を選択
 <img width="528" height="273" alt="image" src="https://github.com/user-attachments/assets/2ea30f00-4250-4f8d-b27b-08b07b284a89" />
+
 2. 「＋作成」ボタンを押下
 3. 基本タブでの設定
     - サブスク、リソースグループ、名前（任意）、リージョンを選択
