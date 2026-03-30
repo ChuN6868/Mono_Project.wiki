@@ -60,3 +60,12 @@ Application Insights | 5GB/月 のデータ取り込み（Log Analytics と共�
 3. 「Application Insights を有効にする」
 4. 「既存のリソースを選択」→ Step1 で作成した ApplicationInsights のリソースを選択
 5. 「適用」
+
+## 補足１（ついでに作成されるリソース）
+
+ApplicationInsights作成時に下記の二つのリソースも作成されるが気にしないで大丈夫。
+
+リソース | 何か | 料金
+-- | -- | --
+Application Insights Smart Detection | 異常（応答時間の急増、エラー率の上昇等）を自動検知するルール群 | 無料
+Failure Anomalies - hogehoge-AppInsights | アプリの失敗率が異常に上がった時に通知するアラートルール | 無料
