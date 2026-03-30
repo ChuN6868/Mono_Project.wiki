@@ -1,5 +1,7 @@
 # 概要
 
+基本的に、設定値は`environment > devまたはprod.bicepparam`で設定する。
+
 ## 設定項目一覧
 
 - サブスクリプション
