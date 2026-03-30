@@ -56,6 +56,7 @@ MSDN（Microsoft Developer Network）というもので調べるのが良いら�
 - リソースの作成
   - Azure Portal上でのLogAnalyticsの作成（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BB%E3%83%AD%E3%82%B0%E3%80%91AzurePortal%E3%81%A7%E3%81%AELogAnalytics%E3%81%AE%E4%BD%9C%E6%88%90)）
   - Azure Portal上でのApplicationInsightsの作成（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BB%E3%83%AD%E3%82%B0%E3%80%91AzurePortal%E3%81%A7%E3%81%AEApplicationInsights%E3%81%AE%E4%BD%9C%E6%88%90)）
+  - BicepでのLogAnalyticsとApplicationInsightsの作成（リンク未作成）
 
 ## IaC
 
