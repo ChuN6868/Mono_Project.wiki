@@ -58,6 +58,7 @@ MSDN（Microsoft Developer Network）というもので調べるのが良いら�
   - Azure Portal上でのApplicationInsightsの作成（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BB%E3%83%AD%E3%82%B0%E3%80%91AzurePortal%E3%81%A7%E3%81%AEApplicationInsights%E3%81%AE%E4%BD%9C%E6%88%90)）
   - BicepでのLogAnalytics作成（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BB%E3%83%AD%E3%82%B0%E3%80%91Bicep%E3%81%A7%E3%81%AELogAnalytics%E3%81%AE%E4%BD%9C%E6%88%90)）
   - BicepでのApplicationInsights作成（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BB%E3%83%AD%E3%82%B0%E3%80%91Bicep%E3%81%A7%E3%81%AEApplicationInsights%E3%81%AE%E4%BD%9C%E6%88%90)）
+- ApplicationInsightsからアラートを飛ばす仕組み（要調査）
 
 ## IaC
 
