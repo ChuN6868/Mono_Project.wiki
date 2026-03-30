@@ -4,6 +4,13 @@
 
 基本的に、設定値は`environment > devまたはprod.bicepparam`で設定する。
 
+## main.bicepでの記述の順番
+
+- ログアナのoutputを使用するため、ログアナは先に記述する必要あり
+- アプリケーションインサイトのoutputを使用してWebAppsで紐づけるため、WebAppsよりは前に記述する必要あり
+
+先：ログアナ > アプリケーションインサイト > AppService > WebApps：後
+
 ## 設定項目一覧
 
 - サブスクリプション
