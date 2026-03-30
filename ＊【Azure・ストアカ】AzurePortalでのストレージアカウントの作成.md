@@ -63,19 +63,47 @@ ZGRS（GEOゾーン冗長） | 別リージョンのコピーを読み取り可�
 5. 匿名アクセス レベル: プライベート
 6. 「作成」
 
-### Step3: LogAnalyticsからのエクスポート設定
+### Step3: ApplicationInsightsからのエクスポート設定
 
 ここからは費用が発生するので検証ではいったんスキップ。<br>
-手順だけ書いておく。
 
-1. Azure Portal → Log Analytics ワークスペースを開く
-2. 左メニュー「設定」→「データ　エクスポート」
-3. 「+ 新しいエクスポート ルール」
+#### イメージ
+
+- ApplicationInsights側からログアナとストアカの両方にデータを送信する仕組みを作る。
+- ログアナでの保管期間が過ぎても、ストアカのBlobStorageではデータが残るイメージ。
+
+#### 作成手順
+
+1. Azure Portal → Application Insights (applicationInsights-bicep-dev) を開く
+2. 左メニュー「監視」→「診断設定」
+3. 「+ 診断設定を追加する」
 
 項目 | 設定値
 -- | --
-ルール名 | 任意（例: export-to-storage）
-送信先 | ストレージ アカウント
-ストレージアカウント | nakamura20260330stoacco を選択
-コンテナー | logs を選択
-エクスポートするテーブル | エクスポートしたいログの種類を選択
+診断設定の名前 | 任意（例: export-to-storage）
+ログカテゴリ | エクスポートしたいものを選択
+送信先 | 「ストレージ アカウントへのアーカイブ」にチェック
+ストレージアカウント | hogehoge20260330stoacco を選択
+
+##### ログカテゴリの選択肢
+
+カテゴリ | 内容 | おすすめ
+-- | -- | --
+AppRequests | HTTPリクエストのログ | ✓
+AppExceptions | 例外・エラーのログ | ✓
+AppDependencies | 外部サービス呼び出し（DB等）のログ | ✓
+AppTraces | アプリのトレースログ | 必要に応じて
+AppPerformanceCounters | パフォーマンスカウンター | 必要に応じて
+AppEvents | カスタムイベント | 必要に応じて
+AppMetrics | カスタムメトリクス | 必要に応じて
+AppPageViews | ページビュー | FE が SPA なら
+AppBrowserTimings | ブラウザの読み込み時間 | 必要に応じて
+
+
+4. 保持ポリシーの設定
+    - 診断設定でストレージアカウントに送る場合、保持期間を指定できます:
+
+設定値 | 意味
+-- | --
+0 | 無期限に保持
+1〜365 | 指定した日数で自動削除
