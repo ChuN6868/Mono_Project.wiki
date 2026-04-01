@@ -163,10 +163,6 @@ App Service Planという課金体系（Free, Basic, Standard, Premium, Isolated
 - Cloud Shellの概要（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBCloudShell%E3%80%91%E6%A6%82%E8%A6%81%EF%BC%88%E5%88%9D%E5%AD%A6%E8%80%85%E5%90%91%E3%81%91%E8%A7%A3%E8%AA%AC%EF%BC%89)）
 - Cloud Shellの構築（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBCloudShell%E3%80%91%E6%A7%8B%E7%AF%89)）
 
-## Blobストレージ
-
-フリープランはなく、従量課金制
-
 ## Azure Container Registry
 
 フリープランはなく、約 $5/月のBasicプランが最安
