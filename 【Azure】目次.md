@@ -155,8 +155,9 @@ App Service Planという課金体系（Free, Basic, Standard, Premium, Isolated
 
 ## ネットワーク
 
-設定項目などをまとめていく
-- 基本無料らしい
+- 特徴
+  - 基本無料らしい
+  - ネットワークの基本（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BB%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E3%80%91%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E3%81%AE%E5%9F%BA%E6%9C%AC)）
 
 ## Cloud Shell
 
