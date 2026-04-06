@@ -1,0 +1,35 @@
+# 概要
+
+WebAppsのログをすべてログアナに送るには、アプリケーションインサイトだけでは不足している。<br>
+「Azureインフラとして何が起きたか」のログを取得するためにはdiagnosticSettingsが必要。
+
+## 料金
+
+設定自体は無料
+
+- リソース作成・設定に料金はかからない
+- ただしログデータがログアナに蓄積されると、ログアナ同様に5GB/月超過分から課金
+
+## diagnosticSettingsの役割
+
+ほぼすべてのAzureリソースに設定できる、「Azureリソースが出すプラットフォームログをLogAnalyticsに転送する汎用の仕組み」
+
+例）
+- WebApps
+- Azure SQL
+- Key Vault
+
+などなど
+
+### ApplicationInsightsとのすみ分け
+
+役割が異なるので一般的に両方が必要である。
+
+- ApplicationInsights
+  - 対象はアプリ
+  - コードの中の動きを見る
+- diagnosticSettings
+  - 対象はAzureリソース全般
+  - インフラの動きを見る
+
+一言でいうなら、ApplicationInsights＝「アプリ内部」、diagnositcSettings＝「Azureインフラ」
