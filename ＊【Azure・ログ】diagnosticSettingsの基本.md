@@ -4,7 +4,7 @@
 
 - WebAppsのログをすべてログアナに送るには、アプリケーションインサイトだけでは不足している。
 - 「Azureインフラとして何が起きたか」のログを取得するためにはdiagnosticSettingsが必要。
-- これ単独のリソースとして作成するものではなく、WebAppsやPostgreSQLなどの親リソースの配下として作成する形態。
+- これ単独のリソースとして作成するものではなく、WebAppsやPostgreSQLなどの親リソースの配下に作成する形態（[リンク](https://learn.microsoft.com/ja-jp/azure/azure-monitor/platform/diagnostic-settings?tabs=portal)）
 
 ## 料金
 
