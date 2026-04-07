@@ -122,7 +122,7 @@ App Service Planという課金体系（Free, Basic, Standard, Premium, Isolated
 - デプロイ
   - デプロイ方法（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBWebApps%E3%80%91%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4%E6%96%B9%E6%B3%95)）
 
-## Frond Door
+## Front Door
 
 何ができるかや、設定項目などをまとめていく
 
