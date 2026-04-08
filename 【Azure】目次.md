@@ -146,14 +146,24 @@ App Service Planという課金体系（Free, Basic, Standard, Premium, Isolated
 
 - 特徴
   - フリープランあり
-  - FeatureFlagの管理などできる
-  - FeatureFlagはあくまで機能の一つで、Key-Valueの一元管理などがよく使われる機能
+  - 主目的はアプリ設定値の一元管理
+  - FeatureFlag、環境設定、閾値、URLなどのデータ管理ができる
+  - 「キー＋値(＋ラベル)」による管理を行っている（以下、開発環境のAPI先の例）
+    - Key:
+      - Api:BaseUrl
+    - value:
+      - https://api-dev.example.com
+    - Label:
+      - dev
+  - 機密情報を保持するなら「AzureKeyVault」の方が適している
+    - これら２つは競合ではなく併用することもできる
+    - その場合はシークレット等はKeyVaultに置き、AppConfigurationには「KeyVault参照」を置く
 
 ## Azure Key Vault
 
 - 特徴
   - フリープランは無いが、ほぼゼロ円くらいの格安
-  - シークレットの管理などができ、ローカルなどの外部からも参照することができる
+  - シークレットなど機密情報の管理ができ、ローカルなどの外部からも参照することができる
 - リソースの作成
   - AzurePortal上でのリソース作成（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBKeyVault%E3%80%91AzurePortal%E3%81%A7%E3%81%AE%E4%BD%9C%E6%88%90%E6%89%8B%E9%A0%86)）
   - Bicepでのリソース作成（リンク作成中）
