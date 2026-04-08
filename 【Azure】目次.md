@@ -130,6 +130,7 @@ App Service Planという課金体系（Free, Basic, Standard, Premium, Isolated
   - フリープランなし（むしろ高額）
   - WAF ポリシーを作成して Front Door にアタッチすることができる
   - VNetの外に配置する
+  - FEへの画面描画のアクセス、BEへの登録処理など、ブラウザからの操作はすべてFrontDoorを経由する
 
 ## Application Gateway
 
