@@ -129,6 +129,16 @@ App Service Planという課金体系（Free, Basic, Standard, Premium, Isolated
 - 特徴
   - フリープランなし（むしろ高額）
   - WAF ポリシーを作成して Front Door にアタッチすることができる
+  - VNetの外に配置する
+
+## Application Gateway
+
+- 特徴
+  - FrontDoorとできることは似ている
+    - WAFの適応
+    - IP制限などなど
+  - VNetの中に配置する
+  - FrontDoorと併用してセキュリティを強固にすることもある
 
 ## App Configuration (Feature Flag)
 
