@@ -12,6 +12,10 @@ $ docker-compose up
   * 適当に調べてインストール
 2. Docker
   * 公式からDocker Desktopをインストール
+  * その後、「Windowsの機能の有効化または無効化」で下記にチェックをして再起動
+    * Hyper-V
+    * 仮想マシンプラットフォーム
+    * Windows Subsystem for Linux
 3. Docker Compose
   * 大抵の場合Docker Desktopに組み込まれている
 
