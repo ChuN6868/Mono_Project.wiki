@@ -14,3 +14,11 @@ ngOnDestroy | 破棄時（1回） | subscribeの解除（unsubscribe）、タイ
 
 ## getterプロパティ
 
+## Angularパッケージまとめ
+
+`npm install`系のコマンドでpackage.jsonに書き込むもので、おすすめを書きだす
+
+### PWA（Progressive Web App）
+PWAは、Webアプリなのにスマホアプリみたいに見えて・使えるようにする仕組み
+
+* ng add @angular/pwa だけでかなり自動でPWA化できる（かなり楽）
