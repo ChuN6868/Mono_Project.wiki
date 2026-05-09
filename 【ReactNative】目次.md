@@ -1,7 +1,11 @@
 # 概要
 
-スマホアプリ開発向けに使用する。<br>
-iPhoneとAndroidの両方に対応できるのが強み。
+- ReactNativeとは
+  - スマホアプリ開発向けに使用する。
+  - iPhoneとAndroidの両方に対応できるのが強み。
+- Expoとは
+  - 本来はAndroidStudioやXcodeでビルドが必要だが、それの代わり
+  - React Nativeを「すぐ動かせる・簡単に作れる・配布できる」ようにした開発プラットフォーム
 
 ## 環境構築
 
