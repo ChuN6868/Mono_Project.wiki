@@ -32,7 +32,7 @@ function App() {
 export default App
 ```
 
-## フォルダ構成
+## フォルダ構成のベストプラクティス
 
 要学習
 
