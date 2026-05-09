@@ -36,3 +36,18 @@ ReactNativeでのコメント方法（`// コメント`のようには書けな�
 ```jsx
 {/* これがコメント */}
 ```
+
+## 他のコンポーネントの呼び出し方
+
+あるコンポーネント内に上記のHelloHoge.tsxを呼び出して表示させたい場合。
+
+```tsx
+import { HelloHoge } from '@/src/features/hogehoge/components/HelloHoge';
+
+export default function HomeScreen() {
+  return (
+      {/* ここにHelloHogeコンポーネントを呼び出し */}
+      <HelloHoge />
+  );
+}
+```
