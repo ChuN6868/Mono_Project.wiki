@@ -27,3 +27,9 @@ npx create-expo-app <プロジェクト名>
 cd <プロジェクト名>
 npx expo start --tunnel
 ```
+
+## フォルダ構成
+
+### index.tsx
+
+最初に画面表示されるファイルの場所。
