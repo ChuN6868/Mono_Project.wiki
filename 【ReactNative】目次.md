@@ -44,3 +44,7 @@ npx expo start --tunnel
 ### app/(tabs)/index.tsx
 
 最初に画面表示されるファイルの場所。
+
+## コーディング
+
+- ReactNativeの基本（[リンク]()）
