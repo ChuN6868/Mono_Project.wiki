@@ -11,6 +11,8 @@ iPhoneとAndroidの両方に対応できるのが強み。
 
 ### expoを用いたプロジェクト作成
 
-```
+```cmd
 npx create-expo-app <プロジェクト名>
+cd <プロジェクト名>
+npx expo start --tunnel
 ```
