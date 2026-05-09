@@ -8,13 +8,6 @@ ReactNativeではフォルダ構成のベストプラクティスは明確にな
 
 ReactNativeのプロジェクト作成時にはsrcフォルダは存在しないが、作成することが推奨される。<br>
 
-- app/は画面定義のみに限定する
-  - Expo Routerのapp配下にはルーティングに直結する画面ファイルのみを置く（.tsxと_layout.tsx）。
-  - ロジックやUIはsrc配下に分離することでルーター変更時の影響を局所化できる。
-- src/features/で機能単位に凝集
-  - 画面ではなく、機能（ドメイン）単位でフォルダを切ることで、機能追加・削除がフォルダ単位で完結。
-  - 各feature内にcomponents, hooks, api, types.tsを配置するのが定石。
-
 ```text
 my-expo-app/
 ├── app/                      # Expo Router: 画面とルーティング
@@ -64,3 +57,60 @@ my-expo-app/
 ├── tsconfig.json
 └── package.json
 ```
+
+- app/は画面定義のみに限定する
+  - Expo Routerのapp配下にはルーティングに直結する画面ファイルのみを置く（.tsxと_layout.tsx）。
+  - ロジックやUIはsrc配下に分離することでルーター変更時の影響を局所化できる。
+- src/features/で機能単位に凝集
+  - 画面ではなく、機能（ドメイン）単位でフォルダを切ることで、機能追加・削除がフォルダ単位で完結。
+  - 各feature内にcomponents, hooks, api, types.tsを配置するのが定石。
+- コンポーネントは2層に分ける
+  - src/components/ui/...プロジェクト横断の汎用UI（Buttonなど）
+  - src/features/{feature}/components/...特定機能専用
+- Path Aliasを必ず設定
+  - tsconfig.jsonとbabel.config.jsでエイリアスを設定し、../../../の地獄を回避する。
+```json
+// tsconfig.json
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@app/*": ["app/*"],
+      "@assets/*": ["assets/*"]
+    }
+  }
+}
+```
+
+```js
+// babel.config.js
+plugins: [
+  ['module-resolver', {
+    alias: { '@': './src', '@assets': './assets' }
+  }]
+]
+```
+
+- Route Groups `(group)/` を活用
+  - `(auth)`, `(tabs)` のように括弧で囲むと、URLには現れずにレイアウトをグループ化できます。
+  - 認証フローとメインフローの分離に必須です。
+
+---
+
+### Expo 特有の補足
+
+| 項目 | ベストプラクティス |
+|------|------------------|
+| 環境変数 | `EXPO_PUBLIC_` プレフィックスで `.env` に定義（クライアント側に公開する場合のみ） |
+| ネイティブ設定 | `app.json` / `app.config.ts` に集約（`ios/` `android/` フォルダは作らない=Managed Workflow維持） |
+| ビルド設定 | `eas.json` で dev/preview/production プロファイルを定義 |
+| アセット参照 | `require('@assets/images/logo.png')` 形式を推奨 |
+
+---
+
+### 参考リンク
+
+- [Expo Router 公式ドキュメント](https://docs.expo.dev/router/introduction/)
+- [Expo の File-based Routing](https://docs.expo.dev/develop/file-based-routing/)
+- [bulletproof-react](https://github.com/alan2207/bulletproof-react) … Reactのベストプラクティス集（RNにも応用可）
