@@ -34,15 +34,23 @@ my-expo-app/
 │   │   ├── auth/
 │   │   │   ├── components/   # この機能専用のコンポーネント
 │   │   │   ├── hooks/
-│   │   │   ├── api/
+│   │   │   ├── api/          # このフォルダ経由でfetchやaxiosを呼び出す
 │   │   │   └── types.ts
 │   │   └── todo/
 │   │       ├── components/
 │   │       ├── hooks/
 │   │       └── api/
+|   |           ├── index.ts        # re-export
+|   |           ├── get-todos.ts    # 一覧取得
+|   |           ├── get-todo.ts     # 単体取得
+|   |           ├── create-todo.ts  # 作成
+|   |           ├── update-todo.ts  # 更新
+|   |           ├── delete-todo.ts  # 削除
+|   |           └── types.ts        # Todo関連の型
 │   │
 │   ├── hooks/                # 共通カスタムフック
 │   ├── lib/                  # 外部ライブラリのラッパー (supabase, axios)
+|   |   └── api-client.ts     # axios/ky インスタンスの初期化
 │   ├── services/             # API通信、ビジネスロジック
 │   ├── store/                # 状態管理 (Zustand, Redux等)
 │   ├── constants/            # 定数 (Colors, Layout, Config)
