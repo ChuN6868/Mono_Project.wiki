@@ -47,4 +47,5 @@ npx expo start --tunnel
 
 ## コーディング
 
-- ReactNativeの基本（[リンク]()）
+- ReactNativeの基本（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90ReactNative%E3%83%BB%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%80%91%E5%9F%BA%E6%9C%AC%E6%83%85%E5%A0%B1)）
+- ルーティング（[リンク]()）
