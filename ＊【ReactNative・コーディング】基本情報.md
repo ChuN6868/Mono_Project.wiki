@@ -4,13 +4,14 @@
 
 ReactNativeではHTMLタグは使用不可であり、代わりに下記のタグを使用する。
 
-HTMLタグ | React Native
+Web（HTML） | React Native
 -- | --
 div | View
-span | Text
 p | Text
 h1 | Text
-button | Pressable
+span | Text
+img | Image
+button | Pressable / Button
 
 ## import先について
 
