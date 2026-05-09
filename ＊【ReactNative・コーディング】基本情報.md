@@ -11,3 +11,20 @@ span | Text
 p | Text
 h1 | Text
 button | Pressable
+
+## import先について
+
+ViewやTextタグを使う際のインポート方法
+
+```tsx
+// VScodeが他の場所からインポートしようとしてくるので注意！
+import { Text, View } from 'react-native';
+
+export const HelloHoge = () => {
+    return (
+        <View>
+            <Text>Hello Hoge</Text>
+        </View>
+    )
+}
+```
