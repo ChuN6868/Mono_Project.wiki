@@ -7,6 +7,8 @@ ReactNativeではフォルダ構成のベストプラクティスは明確にな
 ### /srcフォルダを使う
 
 ReactNativeのプロジェクト作成時にはsrcフォルダは存在しないが、作成することが推奨される。<br>
+Expo の **File-based Routing（Expo Router）** を前提とした、現在主流のフォルダ構成を紹介します。<br>
+`src/` 配下に責務ごとに分離する **Feature-based + Layered** 構成が、中〜大規模プロジェクトで最も保守性が高いとされています。
 
 ```text
 my-expo-app/
