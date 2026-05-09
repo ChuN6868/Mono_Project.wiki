@@ -39,7 +39,7 @@ npx expo start --tunnel
 
 ## フォルダ構成
 
-- index.tsxの基本（[リンク]()）
+- index.tsxの基本（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90ReactNative%E3%83%BB%E3%83%95%E3%82%A9%E3%83%AB%E3%83%80%E6%A7%8B%E6%88%90%E3%80%91index.tsx%E3%81%AE%E5%9F%BA%E6%9C%AC)）
 - ベストプラクティス（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90ReactNative%E3%83%BB%E3%83%95%E3%82%A9%E3%83%AB%E3%83%80%E6%A7%8B%E6%88%90%E3%80%91%E3%83%99%E3%82%B9%E3%83%88%E3%83%97%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%82%B9)）
 
 ### app/(tabs)/index.tsx
