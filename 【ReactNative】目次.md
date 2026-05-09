@@ -31,6 +31,12 @@ npx expo start --tunnel
 // iPhoneのカメラで読み取って起動するとアプリを起動できる
 ```
 
+## エミュレータ
+
+- AndroidStudio
+- expo go
+
+
 ## フォルダ構成
 
 ### index.tsx
