@@ -16,7 +16,7 @@ npm run devでサーバーを起動できるようになる。
 
 ## HelloWorld
 
-`src/App.jsx`を下記のように修正。
+`src/App.tsx`を下記のように修正。
 
 ```ts
 function App() {
