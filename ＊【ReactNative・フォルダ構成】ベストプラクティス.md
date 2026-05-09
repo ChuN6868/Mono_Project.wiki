@@ -1,0 +1,66 @@
+# 概要
+
+ReactNativeではフォルダ構成のベストプラクティスは明確にない。
+
+## 定番のフォルダ構成
+
+### /srcフォルダを使う
+
+ReactNativeのプロジェクト作成時にはsrcフォルダは存在しないが、作成することが推奨される。<br>
+
+- app/は画面定義のみに限定する
+  - Expo Routerのapp配下にはルーティングに直結する画面ファイルのみを置く（.tsxと_layout.tsx）。
+  - ロジックやUIはsrc配下に分離することでルーター変更時の影響を局所化できる。
+- src/features/で機能単位に凝集
+  - 画面ではなく、機能（ドメイン）単位でフォルダを切ることで、機能追加・削除がフォルダ単位で完結。
+  - 各feature内にcomponents, hooks, api, types.tsを配置するのが定石。
+
+```text
+my-expo-app/
+├── app/                      # Expo Router: 画面とルーティング
+│   ├── (auth)/               # ルートグループ: 認証関連
+│   │   ├── login.tsx
+│   │   └── signup.tsx
+│   ├── (tabs)/               # ルートグループ: タブナビゲーション
+│   │   ├── _layout.tsx
+│   │   ├── index.tsx         # ホーム
+│   │   └── profile.tsx
+│   ├── _layout.tsx           # ルートレイアウト
+│   └── +not-found.tsx        # 404画面
+│
+├── src/                      # アプリケーションロジック
+│   ├── components/           # 再利用可能なUIコンポーネント
+│   │   ├── ui/               # 汎用UI (Button, Input, Card)
+│   │   └── common/           # 共通コンポーネント (Header, Loading)
+│   │
+│   ├── features/             # 機能単位のモジュール（重要）
+│   │   ├── auth/
+│   │   │   ├── components/   # この機能専用のコンポーネント
+│   │   │   ├── hooks/
+│   │   │   ├── api/
+│   │   │   └── types.ts
+│   │   └── todo/
+│   │       ├── components/
+│   │       ├── hooks/
+│   │       └── api/
+│   │
+│   ├── hooks/                # 共通カスタムフック
+│   ├── lib/                  # 外部ライブラリのラッパー (supabase, axios)
+│   ├── services/             # API通信、ビジネスロジック
+│   ├── store/                # 状態管理 (Zustand, Redux等)
+│   ├── constants/            # 定数 (Colors, Layout, Config)
+│   ├── theme/                # テーマ・スタイリング
+│   ├── utils/                # ユーティリティ関数
+│   └── types/                # 共通の型定義 (TypeScript)
+│
+├── assets/                   # 画像、フォント、アイコン
+│   ├── images/
+│   └── fonts/
+│
+├── .env                      # 環境変数
+├── app.json                  # Expo設定
+├── eas.json                  # EAS Build/Submit設定
+├── babel.config.js
+├── tsconfig.json
+└── package.json
+```
