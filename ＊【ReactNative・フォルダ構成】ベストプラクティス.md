@@ -19,14 +19,14 @@ my-expo-app/
 │   │   ├── login.tsx
 │   │   └── signup.tsx
 │   ├── (tabs)/               # ルートグループ: タブナビゲーション
-│   │   ├── _layout.tsx       # フッターの枠を定義（Home＋Accountなど）
+│   │   ├── _layout.tsx       # アプリの大枠を定義（今回の場合は、「メイン（Home＋Account）＋フッター」という構造）
 │   │   ├── index.tsx         # ホーム
 │   │   ├── account.tsx       # フッターで切り替える先の画面
-│   │   └── (home)/           # (tabs)で決めたのは「メイン（Home＋Account）＋フッター」という構造で、ここでは「Home」の中の構造を決める
-│   │       ├── _layout.tsx
-│   │       ├── all.tsx
-│   │       ├── food.tsx
-│   │       └── drink.tsx
+│   │   └── (home)/           # アプリの中枠を定義（ここでは「Home」の中を、「広告＋ヘッダー＋コンテンツ」に定義）
+│   │       ├── _layout.tsx   # 上部タブ定義 + 広告配置
+│   │       ├── all.tsx       # 上部タブが「すべて」の際に表示
+│   │       ├── food.tsx      # 上部タブが「食料」の際に表示
+│   │       └── drink.tsx     # 上部タブが「飲み物」の際に表示
 │   │
 │   ├── _layout.tsx           # ルートレイアウト
 │   └── +not-found.tsx        # 404画面
