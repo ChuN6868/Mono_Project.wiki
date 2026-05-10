@@ -50,7 +50,7 @@ npx expo start --tunnel
 
 - ReactNativeの基本（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90ReactNative%E3%83%BB%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%80%91%E5%9F%BA%E6%9C%AC%E6%83%85%E5%A0%B1)）
 - ルーティング（[リンク]()）
-- 画面上部にあるタブ切り替えUIの実装（[リンク]()）
+- 画面上部にあるタブ切り替えUIの実装（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90ReactNative%E3%83%BB%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%80%91%E3%82%BF%E3%83%96%E5%88%87%E3%82%8A%E6%9B%BF%E3%81%88UI%E3%81%AE%E5%AE%9F%E8%A3%85)）
   - 左右スワイプで切り替え可能
 - Safe Area（セーフエリア）について（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90ReactNative%E3%83%BB%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%80%91SafeArea%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)）
   - 画面の端のうち、ノッチ・ステータスバー・ホームバーなどに被らない安全な領域のこと
