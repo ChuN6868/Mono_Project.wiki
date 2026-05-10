@@ -19,7 +19,7 @@ my-expo-app/
 │   │   ├── login.tsx
 │   │   └── signup.tsx
 │   ├── (tabs)/               # ルートグループ: タブナビゲーション
-│   │   ├── _layout.tsx
+│   │   ├── _layout.tsx       # フッターの作成＋その他いろいろあるので学習
 │   │   ├── index.tsx         # ホーム
 │   │   └── profile.tsx
 │   ├── _layout.tsx           # ルートレイアウト
