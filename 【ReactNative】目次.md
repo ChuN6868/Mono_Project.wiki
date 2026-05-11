@@ -6,6 +6,9 @@
 - Expoとは
   - 本来はAndroidStudioやXcodeでビルドが必要だが、それの初学者向けの代用。
   - React Nativeを「すぐ動かせる・簡単に作れる・配布できる」ようにした開発プラットフォーム。
+  - ただし、デフォルトで既製品であるExpoが用意している機能しか利用できない。
+    - 機能を追加したいのなら、Development Buildを用いて、「自分専用Expo Go」を作る必要あり（大半はこれで解決）。
+    - Development Buildでもできない機能は純正のBare React Nativeで作る必要あり。
 
 →今回はReactNative＋Expoの組み合わせを前提とする
 
