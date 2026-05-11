@@ -12,7 +12,7 @@
 
 →今回はReactNative＋Expoの組み合わせを前提とする
 
-## Expo or Bare React Native
+## Expo
 
 - Expoで実装できる範囲（[リンク]()）
 
