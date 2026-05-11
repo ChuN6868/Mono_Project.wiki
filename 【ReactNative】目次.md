@@ -84,7 +84,7 @@ Androidアプリ(.aab)
 - 特にiPhoneはビルドにXcodeが必須で、Macが必要となる
   - ★Expoを用いた開発なら、Expoが提供する「スマホアプリをクラウドでビルドしてくれるサービス」を利用できる
   - ⇒これの名称が「EAS Build（Expo Application Services Build）」
-  - ⇒★ただし、Expoの中でもEAS Buildは有料なので注意
+  - ⇒★ただし、Expoの中でもEAS Buildは有料なので注意（一応、無料枠あるらしい）
 
 EAS Buildがある場合のフロー
 ```txt
