@@ -62,6 +62,8 @@ npx expo start --tunnel
 - Safe Area（セーフエリア）について（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90ReactNative%E3%83%BB%E3%82%B3%E3%83%BC%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E3%80%91SafeArea%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)）
   - 画面の端のうち、ノッチ・ステータスバー・ホームバーなどに被らない安全な領域のこと
   - スマホアプリを開発するなら、この領域を意識してレイアウトを設計する必要がある
+- モーダルの実装（リンク未作成）
+  - `npx expo install react-native-modal`が必要
 
 ## API通信関係
 
