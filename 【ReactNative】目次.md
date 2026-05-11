@@ -61,4 +61,8 @@ npx expo start --tunnel
 
 ## API通信関係
 
+いつか調査
+
 ## 単体テスト
+
+いつか調査
