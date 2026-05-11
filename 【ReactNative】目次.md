@@ -12,6 +12,10 @@
 
 →今回はReactNative＋Expoの組み合わせを前提とする
 
+## Expo or Bare React Native
+
+- Expoで実装できる範囲（[リンク]()）
+
 ## 環境構築
 
 ### 前提条件
