@@ -70,3 +70,41 @@ npx expo start --tunnel
 ## 単体テスト
 
 いつか調査
+
+## ビルド
+
+スマホアプリは公開するためにビルドする必要がある。
+```
+React Nativeコード
+↓
+iPhoneアプリ(.ipa)
+Androidアプリ(.aab)
+```
+
+- 特にiPhoneはビルドにXcodeが必須で、Macが必要となる
+  - ★Expoを用いた開発なら、Expoが提供する「スマホアプリをクラウドでビルドしてくれるサービス」を利用できる
+  - ⇒これの名称が「EAS Build（Expo Application Services Build）」
+  - ⇒★ただし、Expoの中でもEAS Buildは有料なので注意
+
+EAS Buildがある場合のフロー
+```txt
+コードをExpoへ送る
+↓
+Expo側のMac/Linuxサーバーがビルド
+↓
+完成したアプリをDL
+```
+
+### 実際のコマンド
+
+```bash
+eas build -p ios
+```
+
+または
+
+```bash
+eas build -p android
+```
+
+## リリース
