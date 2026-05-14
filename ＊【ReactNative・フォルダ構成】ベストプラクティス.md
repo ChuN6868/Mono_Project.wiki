@@ -31,6 +31,15 @@ my-expo-app/
 │   └── +not-found.tsx        # 404画面
 │
 ├── src/                      # アプリケーションロジック
+│   ├── db/                   # DBそのもの（ローカル端末にデータを書き込むなら必要）
+│   │   ├── database.ts       # SQLite接続を管理
+│   │   ├── migrations.ts     # テーブル作成用ファイル
+|   |   └── seed.ts           # 初期データ投入用ファイル
+│   │
+│   │── repositories/         # フロントとDBの間の層（ローカル端末にデータを書き込むなら必要）
+│   │   ├── aaRepository.ts   # ある機能のDB操作をまとめたもの
+|   |   └── bbRepository.ts   # 同様
+│   │
 │   ├── components/           # 再利用可能なUIコンポーネント
 │   │   ├── ui/               # 汎用UI (Button, Input, Card)
 │   │   └── common/           # 共通コンポーネント (Header, Loading)
