@@ -98,3 +98,148 @@ export function seedUsers() {
   }
 }
 ```
+
+### Step3: repositoryファイルの作成
+
+`src/repositories/hogeRepository.ts`の中身を下記のように作成
+
+```ts
+import { db } from "../db/database";
+
+export type User = {
+  id: number;
+  name: string;
+  email: string;
+  created_at: string;
+};
+
+/**
+ * ユーザー一覧取得
+ */
+export function getUsers(): User[] {
+  return db.getAllSync<User>(
+    `SELECT * FROM users ORDER BY id DESC`
+  );
+}
+
+/**
+ * ユーザー1件取得
+ */
+export function getUserById(id: number) {
+  return db.getFirstSync(
+    `SELECT * FROM users WHERE id = ?`,
+    [id]
+  );
+}
+
+/**
+ * ユーザー作成
+ */
+export function createUser(
+  name: string,
+  email: string
+) {
+  db.runSync(
+    `INSERT INTO users (name, email, created_at)
+     VALUES (?, ?, ?)`,
+    [name, email, new Date().toISOString()]
+  );
+}
+
+/**
+ * ユーザー更新
+ */
+export function updateUser(
+  id: number,
+  name: string,
+  email: string
+) {
+  db.runSync(
+    `UPDATE users
+     SET name = ?, email = ?
+     WHERE id = ?`,
+    [name, email, id]
+  );
+}
+
+/**
+ * ユーザー削除
+ */
+export function deleteUser(id: number) {
+  db.runSync(
+    `DELETE FROM users WHERE id = ?`,
+    [id]
+  );
+}
+```
+
+### Step4: step2で作成したファイルの実行
+
+`app/_layout.tsx`のファイルに下記を追加
+
+```tsx
+import { useEffect } from 'react';
+import { migrate } from '@/src/db/migrations';
+
+export default function RootLayout() {
+  // ★ここが重要（DB初期化）
+  useEffect(() => {
+    migrate();
+  }, []);
+
+  return (
+    // 割愛
+  );
+}
+```
+
+### Step5: 画面からrepositoryファイルを呼び出し、DB操作の実行
+
+任意の画面で下記のように記述し、DB操作を実行
+
+```tsx
+import { getUsers } from '@/src/repositories/hogeRepository';
+import { useEffect, useState } from 'react';
+import { View, Text, FlatList } from 'react-native';
+
+type User = {
+  id: number;
+  name: string;
+  email: string;
+  created_at: string;
+};
+
+export default function TabTwoScreen() {
+  const [users, setUsers] = useState<User[]>([]);
+
+  useEffect(() => {
+    const data = getUsers();
+    setUsers(data);
+  }, []);
+
+  return (
+    <View style={{ flex: 1, padding: 16 }}>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', marginBottom: 12 }}>
+        Users
+      </Text>
+
+      <FlatList
+        data={users}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={({ item }) => (
+          <View
+            style={{
+              padding: 12,
+              borderBottomWidth: 1,
+              borderColor: '#ddd',
+            }}
+          >
+            <Text style={{ fontSize: 16 }}>{item.name}</Text>
+            <Text style={{ color: 'gray' }}>{item.email}</Text>
+          </View>
+        )}
+      />
+    </View>
+  );
+}
+```
