@@ -32,6 +32,9 @@ ng version
 nvm use 22.14.0
 // nodeのバージョン切替
 
+npm view @angular/cli versions
+// インストール可能なangular cliのバージョン一覧を表示するコマンド
+
 npm install -g @angular/cli
 // 最新バージョンがv22系のnodeにグローバルインストール
 
