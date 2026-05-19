@@ -225,6 +225,9 @@ App Service Planという課金体系（Free, Basic, Standard, Premium, Isolated
 
 検証用途や軽量なAPIであれば、無料枠内で十分収まるケースが多いです。
 
+- 作成方法
+  - AzurePortal上からの作成（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BB%E9%96%A2%E6%95%B0%E3%82%A2%E3%83%97%E3%83%AA%E3%80%91AzurePortal%E3%81%A7%E3%81%AEAzureFunctions%E3%81%AE%E4%BD%9C%E6%88%90)）
+
 ## Azure SQL Database
 
 無料枠が用意されています。
