@@ -63,7 +63,9 @@ EntraIDと紐づいて管理されているため、テナント外部のユー�
   - 削除する場合
     - ユーザーの右端の３点リーダーを押下し、「Remove from organization」を押下
     - 組織から削除すると、その下の階層であるプロジェクトからも削除される
-
+- 外部ユーザーを招待する際の注意点
+  - DevOpsのデフォルトの設定では外部ユーザーを招待してもアクセスできない
+  - サイドバーの「Security → Policies → User policies → External guest access」をOnにする
 
 ## プロジェクト設定（Project Settings）
 
