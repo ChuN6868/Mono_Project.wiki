@@ -27,7 +27,7 @@ MSDN（Microsoft Developer Network）というもので調べるのが良いら�
 ## DevOps
 
 - 権限の管理方法（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBDevOps%E3%80%91%E6%A8%A9%E9%99%90%E3%81%AE%E7%AE%A1%E7%90%86%E6%96%B9%E6%B3%95)）
-- Boardsの設定（[リンク]()）
+- Boardsの設定（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBDevOps%E3%80%91Boards%E3%81%AE%E8%A8%AD%E5%AE%9A)）
 
 ## パイプライン
 
