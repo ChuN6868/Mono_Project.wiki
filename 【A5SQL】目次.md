@@ -13,3 +13,4 @@
 ## その他
 
 - DB接続タイムアウト（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90A5SQL%E3%83%BB%E3%81%9D%E3%81%AE%E4%BB%96%E3%80%91DB%E6%8E%A5%E7%B6%9A%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%A2%E3%82%A6%E3%83%88)）
+- SQL実行計画の取得（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90A5SQL%E3%83%BB%E3%81%9D%E3%81%AE%E4%BB%96%E3%80%91SQL%E5%AE%9F%E8%A1%8C%E8%A8%88%E7%94%BB%E3%81%AE%E5%8F%96%E5%BE%97)）
