@@ -51,3 +51,6 @@ AZURE_SERVICE_CONNECTION | サービス接続名（例: azure-connection）
 FRONTEND_WEBAPP_NAME | Web App 名（例: demo-frontend）
 BACKEND_WEBAPP_NAME | Web App 名（例: demo-backend）
 RESOURCE_GROUP_NAME | リソースグループ名（例: demo-rg）
+
+4. パイプラインを実行する
+    - 管理者の承認が求められるが、2回目以降は求められないので初回だけ承認する
