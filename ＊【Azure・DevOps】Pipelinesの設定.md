@@ -57,7 +57,7 @@ RESOURCE_GROUP_NAME | リソースグループ名（例: demo-rg）
 
 ### 参考YAMLファイル
 
-frontend用のyml
+#### frontend用のyml
 
 ```yml
 # ============================================================
@@ -176,7 +176,13 @@ stages:
                     startUpCommand: 'npx serve -s /home/site/wwwroot -l 8080'
 ```
 
-backend用のymlファイル
+#### backend用のymlファイル（JAR）
+
+未作成
+
+#### backend用のymlファイル（WAR）
+
+WARのファイル名は、ROOT.warである必要がある。
 
 ```yml
 # ============================================================
