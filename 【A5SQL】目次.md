@@ -9,3 +9,7 @@
 ## テーブル
 
 - テーブルの自動インクリメントの番号のリセット（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90A5SQL%E3%83%BB%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%80%91%E8%87%AA%E5%8B%95%E3%82%A4%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%A1%E3%83%B3%E3%83%88%E3%81%AE%E3%83%AA%E3%82%BB%E3%83%83%E3%83%88)）
+
+## その他
+
+- DB接続タイムアウト（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90A5SQL%E3%83%BB%E3%81%9D%E3%81%AE%E4%BB%96%E3%80%91DB%E6%8E%A5%E7%B6%9A%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%A2%E3%82%A6%E3%83%88)）
