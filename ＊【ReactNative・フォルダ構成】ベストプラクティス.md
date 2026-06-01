@@ -32,13 +32,23 @@ my-expo-app/
 │
 ├── src/                      # アプリケーションロジック
 │   ├── db/                   # DBそのもの（ローカル端末にデータを書き込むなら必要）
-│   │   ├── database.ts       # SQLite接続を管理
-│   │   ├── migrations.ts     # テーブル作成用ファイル
-|   |   └── seed.ts           # 初期データ投入用ファイル
-│   │
-│   │── repositories/         # フロントとDBの間の層（ローカル端末にデータを書き込むなら必要）
-│   │   ├── aaRepository.ts   # ある機能のDB操作をまとめたもの
-|   |   └── bbRepository.ts   # 同様
+│   │   ├── index.ts                  # 公開API（外部はここからしかimportしない）
+│   │   ├── client.ts                 # SQLiteProvider + useDatabase
+│   │   ├── errors.ts                 # 型付きエラー
+│   │   ├── transactions.ts           # 複数操作のトランザクションヘルパー
+│   │   ├── schema/                   # テーブル定義（DDL + 型 + mapper）
+│   │   │   ├── index.ts
+│   │   │   └── users.ts
+│   │   ├── migrations/               # 1マイグレーション = 1ファイル
+│   │   │   ├── index.ts              # 実行ランナー
+│   │   │   ├── types.ts
+│   │   │   └── 001_create_users.ts
+│   │   ├── repositories/             # CRUD操作、フロントとDBの間の層（ローカル端末にデータを書き込むなら必要）
+│   │   │   ├── index.ts
+│   │   │   └── userRepository.ts
+│   │   └── seeds/                    # 開発用ダミーデータ（__DEV__時のみ）
+│   │       ├── index.ts
+│   │       └── users.seed.ts
 │   │
 │   ├── components/           # 再利用可能なUIコンポーネント
 │   │   ├── ui/               # 汎用UI (Button, Input, Card)
