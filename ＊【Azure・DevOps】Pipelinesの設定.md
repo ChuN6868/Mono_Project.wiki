@@ -26,3 +26,5 @@
 <img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/294d5ce7-650c-4730-9826-8d2908549f03" />
 
 4. EntraID > 管理 > アプリの登録、を選択して作成したものが表示されていることを確認する
+
+## Pipeline側の設定
