@@ -11,7 +11,7 @@
 ※今回の手順では下記2つが前提条件となる
 - AzurePortal側でサブスクリプションを持っていること
 - DevOpsで操作するユーザーがAzurePortal側のテナントの内部ユーザーであり、かつ「アプリの登録」ができる権限を付与されていること
-  - EntraID > ロールと管理者 から見れる画面で、「アプリケーション開発者」以上の権限があればよい
+  - EntraID > 管理 > ロールと管理者、から見れる画面で、「アプリケーション開発者」以上の権限があればよい
 
 ## Service Connectionの設定
 
@@ -23,5 +23,6 @@
     - リソースグループは対象のものを選択
     - Service Connection Nameは好みで入力
     - Securityは「Grant access permission to all pipelines」にチェックを入れる
-<img width="668" height="519" alt="image" src="https://github.com/user-attachments/assets/294d5ce7-650c-4730-9826-8d2908549f03" />
+<img width="400" height="300" alt="image" src="https://github.com/user-attachments/assets/294d5ce7-650c-4730-9826-8d2908549f03" />
+
 4. EntraID > 管理 > アプリの登録、を選択して作成したものが表示されていることを確認する
