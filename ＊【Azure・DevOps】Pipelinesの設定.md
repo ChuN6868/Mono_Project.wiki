@@ -182,3 +182,125 @@ stages:
                     runtimeStack: NODE|22-lts
                     startUpCommand: 'npx serve -s /home/site/wwwroot -l 8080'
 ```
+
+backend用のymlファイル
+
+```yml
+# ============================================================
+# Backend (Spring Boot) → Azure Web Apps デプロイパイプライン
+#
+# 技術スタック準拠バージョン:
+#   OpenJDK    : v21  (LTS / 運用実績重視)
+#   Maven      : v3.9.x (最新版 後方互換性強)
+#   Spring Boot: v3.5.14
+#
+# 事前準備:
+#   1. Azure DevOps の Project Settings > Service connections で
+#      Azure Resource Manager の接続を作成し、その名前を
+#      AZURE_SERVICE_CONNECTION に設定する
+#   2. 以下のパイプライン変数を設定する
+#      - AZURE_SERVICE_CONNECTION : サービス接続名
+#      - BACKEND_WEBAPP_NAME      : デプロイ先の Web App 名
+#      - RESOURCE_GROUP_NAME      : Web App が属するリソースグループ名
+# ============================================================
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - backend/**
+
+pr: none
+
+variables:
+  JAVA_VERSION: '21'
+  MAVEN_CACHE_FOLDER: $(Pipeline.Workspace)/.m2/repository
+  ARTIFACT_NAME: backend-drop
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  # ----------------------------------------------------------
+  # ステージ1: ビルド
+  # ----------------------------------------------------------
+  - stage: Build
+    displayName: Build (Maven)
+    jobs:
+      - job: BuildJob
+        displayName: Maven package
+        steps:
+          - task: JavaToolInstaller@0
+            displayName: Java $(JAVA_VERSION) をセットアップ
+            inputs:
+              versionSpec: $(JAVA_VERSION)
+              jdkArchitectureOption: x64
+              jdkSourceOption: PreInstalled
+
+          - task: Cache@2
+            displayName: Maven キャッシュを復元
+            inputs:
+              key: 'maven | "$(Agent.OS)" | backend/pom.xml'
+              restoreKeys: |
+                maven | "$(Agent.OS)"
+                maven
+              path: $(MAVEN_CACHE_FOLDER)
+
+          - task: Maven@4
+            displayName: mvn clean package
+            inputs:
+              mavenPomFile: backend/pom.xml
+              goals: clean package
+              options: >
+                -DskipTests
+                -Dmaven.repo.local=$(MAVEN_CACHE_FOLDER)
+              publishJUnitResults: false
+
+          - task: CopyFiles@2
+            displayName: WAR ファイルをステージングへコピー
+            inputs:
+              SourceFolder: backend/target
+              Contents: '*.war'
+              TargetFolder: $(Build.ArtifactStagingDirectory)
+
+          - task: PublishBuildArtifacts@1
+            displayName: ビルド成果物を発行
+            inputs:
+              PathtoPublish: $(Build.ArtifactStagingDirectory)
+              ArtifactName: $(ARTIFACT_NAME)
+              publishLocation: Container
+
+  # ----------------------------------------------------------
+  # ステージ2: デプロイ
+  # ----------------------------------------------------------
+  - stage: Deploy
+    displayName: Deploy to Azure Web Apps
+    dependsOn: Build
+    condition: succeeded()
+    jobs:
+      - deployment: DeployJob
+        displayName: Deploy WAR
+        environment: production-backend
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: DownloadBuildArtifacts@1
+                  displayName: 成果物をダウンロード
+                  inputs:
+                    buildType: current
+                    artifactName: $(ARTIFACT_NAME)
+                    downloadPath: $(Pipeline.Workspace)
+
+                - task: AzureWebApp@1
+                  displayName: Azure Web Apps へデプロイ
+                  inputs:
+                    azureSubscription: $(AZURE_SERVICE_CONNECTION)
+                    appType: webAppLinux
+                    appName: $(BACKEND_WEBAPP_NAME)
+                    resourceGroupName: $(RESOURCE_GROUP_NAME)
+                    package: $(Pipeline.Workspace)/$(ARTIFACT_NAME)/*.war
+                    runtimeStack: JAVA|21-java21
+```
