@@ -30,6 +30,7 @@
 ## Pipeline側の設定
 
 1. 生成AIなどを用いてpipeline用のymlファイルを作成する（例：frontend/pipelines/frontend-cicd-dev.yml）
+    - mainブランチへマージまでしておく
 2. Pipelines > Pipelines > Create Pipeline、をクリック
 3. パイプラインの設定
     - Connect
@@ -37,4 +38,16 @@
     - Select
       - 該当するプロジェクトを選択
     - Configure
-      - Existing Azure Pipelines YAML fileを選択
+      - Existing Azure Pipelines YAML file、を選択
+      - mainブランチから対象のymlファイルを選択する
+    - Review
+      - Variables、をクリック
+      - New variable、クリック
+      - 下記のように変数を設定
+
+変数名 | 値
+-- | --
+AZURE_SERVICE_CONNECTION | サービス接続名（例: azure-connection）
+FRONTEND_WEBAPP_NAME | Web App 名（例: demo-frontend）
+BACKEND_WEBAPP_NAME | Web App 名（例: demo-backend）
+RESOURCE_GROUP_NAME | リソースグループ名（例: demo-rg）
