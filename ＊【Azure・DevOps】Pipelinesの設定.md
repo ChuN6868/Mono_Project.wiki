@@ -92,7 +92,6 @@ trigger:
 pr: none
 
 variables:
-  NODE_VERSION: '22.x'
   ARTIFACT_NAME: frontend-drop
   BUILD_OUTPUT_DIR: frontend/dist/frontend/browser
 
@@ -109,24 +108,18 @@ stages:
       - job: BuildJob
         displayName: ng build --configuration production
         steps:
-          - task: NodeTool@1
-            displayName: Node.js $(NODE_VERSION) をセットアップ
-            inputs:
-              versionSpec: $(NODE_VERSION)
+          - script: |
+              curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
+              sudo apt-get install -y nodejs
+              node --version
+              npm --version
+            displayName: Node.js 22.x をインストール (NodeSource)
 
-          - task: Cache@2
-            displayName: npm キャッシュを復元
-            inputs:
-              key: 'npm | "$(Agent.OS)" | frontend/package-lock.json'
-              restoreKeys: |
-                npm | "$(Agent.OS)"
-              path: $(Pipeline.Workspace)/.npm
-
-          - script: npm ci --cache $(Pipeline.Workspace)/.npm --prefer-offline
-            displayName: npm ci
+          - script: npm install
+            displayName: npm install
             workingDirectory: frontend
 
-          - script: npx ng build --configuration production
+          - script: npm run build
             displayName: Angular プロダクションビルド
             workingDirectory: frontend
 
