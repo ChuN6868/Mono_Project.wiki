@@ -24,3 +24,4 @@
     - Service Connection Nameは好みで入力
     - Securityは「Grant access permission to all pipelines」にチェックを入れる
 <img width="668" height="519" alt="image" src="https://github.com/user-attachments/assets/294d5ce7-650c-4730-9826-8d2908549f03" />
+4. EntraID > 管理 > アプリの登録、を選択して作成したものが表示されていることを確認する
