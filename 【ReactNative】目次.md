@@ -44,7 +44,7 @@ npx expo start --tunnel
 
 - ローカル保存（端末内）
   - 最もシンプル
-  - SQLiteを用いる場合の環境構築（[リンク]()）
+  - SQLiteを用いる場合の環境構築（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90ReactNative%E3%83%BB%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%80%91ReactNative%C3%97Expo%C3%97SQLite)）
 - クラウド保存（一般的な本格アプリ）
   - バックエンドを導入してクラウド上のDBに保存
 - ハイブリッド（最近多い）
