@@ -16,4 +16,29 @@ Azure PortalのGUIで作成したWebAppsに対して、SpringBootで作成した
 
 ## JarとWarについて
 
-何もわかっていないので、要調査。
+まず、Tomcatを知る必要がある。<br>
+Apache Tomcatとは、Java の Web アプリケーションを動かすためのサーバーソフトウェア。<br>
+⇒ユーザー（ブラウザ）と自分が書いたJavaコード（機能そのもの）の間に立って処理してくれるイメージ。
+
+- JAR
+  - TomcatがSpringBootアプリの中に内蔵されている
+  - java -jar app.jarで単体起動すると、アプリがTomcatごと立ち上がる
+  - Azureは「起動してくれ」と命令するだけ
+- WAR
+  - TomcatがSpringBootアプリの外側にいる
+  - AzureのTomcatがWARを展開して起動する
+  - アプリ自体はサーバー機能を持たない
+
+### Spring Bootでは基本JARで十分
+
+下記のような場合以外は、基本はJARを選択する
+- 既存の Tomcat サーバーへのデプロイを前提とした設計
+- 複数の WAR を1つの Tomcat に相乗りさせたい
+- レガシーシステムとの互換性が必要
+
+  | Java SE (JAR) | Tomcat (WAR)
+-- | -- | --
+推奨度 | 一般的 | 特殊な要件のみ
+設定の手軽さ | 簡単 | やや複雑
+Azure Web App との相性 | 良い | 良い
+用途 | 新規開発全般 | レガシー移行・複数WAR共存
