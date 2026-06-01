@@ -54,3 +54,131 @@ RESOURCE_GROUP_NAME | リソースグループ名（例: demo-rg）
 
 4. パイプラインを実行する
     - 管理者の承認が求められるが、2回目以降は求められないので初回だけ承認する
+
+### 参考YAMLファイル
+
+frontend用のyml
+
+```yml
+# ============================================================
+# Frontend (Angular) → Azure Web Apps デプロイパイプライン
+#
+# 技術スタック準拠バージョン:
+#   Node.js    : v22.x  (LTS / 運用実績重視)
+#   Angular CLI: v20.3.26
+#
+# 事前準備:
+#   1. Azure DevOps の Project Settings > Service connections で
+#      Azure Resource Manager の接続を作成し、その名前を
+#      AZURE_SERVICE_CONNECTION に設定する
+#   2. 以下のパイプライン変数を設定する
+#      - AZURE_SERVICE_CONNECTION : サービス接続名
+#      - FRONTEND_WEBAPP_NAME     : デプロイ先の Web App 名
+#      - RESOURCE_GROUP_NAME      : Web App が属するリソースグループ名
+#   3. デプロイ先 Web App のランタイムは Node.js (Linux) を推奨
+#      ※ アプリケーション設定に以下を追加する
+#         WEBSITE_NODE_DEFAULT_VERSION : ~22
+#         SCM_DO_BUILD_DURING_DEPLOYMENT: false
+# ============================================================
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - frontend/**
+
+pr: none
+
+variables:
+  NODE_VERSION: '22.x'
+  ARTIFACT_NAME: frontend-drop
+  BUILD_OUTPUT_DIR: frontend/dist/frontend/browser
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  # ----------------------------------------------------------
+  # ステージ1: ビルド
+  # ----------------------------------------------------------
+  - stage: Build
+    displayName: Build (Angular)
+    jobs:
+      - job: BuildJob
+        displayName: ng build --configuration production
+        steps:
+          - task: NodeTool@1
+            displayName: Node.js $(NODE_VERSION) をセットアップ
+            inputs:
+              versionSpec: $(NODE_VERSION)
+
+          - task: Cache@2
+            displayName: npm キャッシュを復元
+            inputs:
+              key: 'npm | "$(Agent.OS)" | frontend/package-lock.json'
+              restoreKeys: |
+                npm | "$(Agent.OS)"
+              path: $(Pipeline.Workspace)/.npm
+
+          - script: npm ci --cache $(Pipeline.Workspace)/.npm --prefer-offline
+            displayName: npm ci
+            workingDirectory: frontend
+
+          - script: npx ng build --configuration production
+            displayName: Angular プロダクションビルド
+            workingDirectory: frontend
+
+          # Angular の出力先: dist/frontend/browser/
+          # ※ angular.json で outputPath を変更している場合は
+          #   BUILD_OUTPUT_DIR 変数を合わせて修正すること
+          - task: ArchiveFiles@2
+            displayName: ビルド成果物を ZIP 圧縮
+            inputs:
+              rootFolderOrFile: $(BUILD_OUTPUT_DIR)
+              includeRootFolder: false
+              archiveType: zip
+              archiveFile: $(Build.ArtifactStagingDirectory)/frontend.zip
+              replaceExistingArchive: true
+
+          - task: PublishBuildArtifacts@1
+            displayName: ビルド成果物を発行
+            inputs:
+              PathtoPublish: $(Build.ArtifactStagingDirectory)
+              ArtifactName: $(ARTIFACT_NAME)
+              publishLocation: Container
+
+  # ----------------------------------------------------------
+  # ステージ2: デプロイ
+  # ----------------------------------------------------------
+  - stage: Deploy
+    displayName: Deploy to Azure Web Apps
+    dependsOn: Build
+    condition: succeeded()
+    jobs:
+      - deployment: DeployJob
+        displayName: Deploy Angular static files
+        environment: production-frontend
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: DownloadBuildArtifacts@1
+                  displayName: 成果物をダウンロード
+                  inputs:
+                    buildType: current
+                    artifactName: $(ARTIFACT_NAME)
+                    downloadPath: $(Pipeline.Workspace)
+
+                - task: AzureWebApp@1
+                  displayName: Azure Web Apps へデプロイ
+                  inputs:
+                    azureSubscription: $(AZURE_SERVICE_CONNECTION)
+                    appType: webAppLinux
+                    appName: $(FRONTEND_WEBAPP_NAME)
+                    resourceGroupName: $(RESOURCE_GROUP_NAME)
+                    package: $(Pipeline.Workspace)/$(ARTIFACT_NAME)/frontend.zip
+                    runtimeStack: NODE|22-lts
+                    startUpCommand: 'npx serve -s /home/site/wwwroot -l 8080'
+```
