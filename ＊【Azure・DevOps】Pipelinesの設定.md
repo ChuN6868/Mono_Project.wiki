@@ -29,7 +29,7 @@
 
 ## Pipeline側の設定
 
-1. 生成AIなどを用いてpipeline用のymlファイルを作成する（例：frontend/pipelines/frontend-cicd-dev.yml）
+1. 生成AIなどを用いてpipeline用のymlファイルを作成する（例：frontend/pipelines/frontend-cicd-dev.yml、[参考](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBDevOps%E3%80%91Pipelines%E3%81%AE%E8%A8%AD%E5%AE%9A#%E5%8F%82%E8%80%83yaml%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB)）
     - mainブランチへマージまでしておく
 2. Pipelines > Pipelines > Create Pipeline、をクリック
 3. パイプラインの設定
