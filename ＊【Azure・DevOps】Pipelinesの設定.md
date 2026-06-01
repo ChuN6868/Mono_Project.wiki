@@ -28,3 +28,13 @@
 4. EntraID > 管理 > アプリの登録、を選択して作成したものが表示されていることを確認する
 
 ## Pipeline側の設定
+
+1. 生成AIなどを用いてpipeline用のymlファイルを作成する（例：frontend/pipelines/frontend-cicd-dev.yml）
+2. Pipelines > Pipelines > Create Pipeline、をクリック
+3. パイプラインの設定
+    - Connect
+      - Azure Repos Gitを選択
+    - Select
+      - 該当するプロジェクトを選択
+    - Configure
+      - Existing Azure Pipelines YAML fileを選択
