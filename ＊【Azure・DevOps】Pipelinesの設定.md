@@ -293,6 +293,11 @@ stages:
                     artifactName: $(ARTIFACT_NAME)
                     downloadPath: $(Pipeline.Workspace)
 
+                - script: |
+                    mv $(Pipeline.Workspace)/$(ARTIFACT_NAME)/*.war \
+                       $(Pipeline.Workspace)/$(ARTIFACT_NAME)/ROOT.war
+                  displayName: WAR を ROOT.war にリネーム
+
                 - task: AzureWebApp@1
                   displayName: Azure Web Apps へデプロイ
                   inputs:
@@ -300,6 +305,6 @@ stages:
                     appType: webAppLinux
                     appName: $(BACKEND_WEBAPP_NAME)
                     resourceGroupName: $(RESOURCE_GROUP_NAME)
-                    package: $(Pipeline.Workspace)/$(ARTIFACT_NAME)/*.war
-                    runtimeStack: JAVA|21-java21
+                    package: $(Pipeline.Workspace)/$(ARTIFACT_NAME)/ROOT.war
+                    runtimeStack: TOMCAT|10.1-java21
 ```
