@@ -1,3 +1,23 @@
 [Azure目次](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Azure%E3%80%91%E7%9B%AE%E6%AC%A1)
 
 # 概要
+
+下記のステップが必要
+
+- DevOpsとAzurePortal側のテナントと接続する
+  - DevOpsのService Connectionで設定する
+- Pipelineを記述し、トリガーや対象フォルダなどを設定する
+
+※前提として、今回の手順ではAzurePortal側でサブスクリプションを持っている必要がある
+
+## Service Connectionの設定
+
+1. Project Settings > Pipelines > Service connections > Create service connection を選択
+2. 「Azure Resource Manager」を選択してNextをクリック
+3. 下記のように項目を選択して登録する
+    - Identity type, Credential, Scope levelは添付画像の通り
+    - サブスクリプションは自分のものを選択
+    - リソースグループは対象のものを選択
+    - Service Connection Nameは好みで入力
+    - Securityは「Grant access permission to all pipelines」にチェックを入れる
+<img width="668" height="519" alt="image" src="https://github.com/user-attachments/assets/294d5ce7-650c-4730-9826-8d2908549f03" />
