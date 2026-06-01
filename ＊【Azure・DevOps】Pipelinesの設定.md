@@ -8,7 +8,9 @@
   - DevOpsのService Connectionで設定する
 - Pipelineを記述し、トリガーや対象フォルダなどを設定する
 
-※前提として、今回の手順ではAzurePortal側でサブスクリプションを持っている必要がある
+※今回の手順では下記2つが前提条件となる
+- AzurePortal側でサブスクリプションを持っていること
+- DevOpsで操作するユーザーがAzurePortal側のテナントの内部ユーザーであり、かつ「アプリの登録」ができる権限を付与されていること
 
 ## Service Connectionの設定
 
