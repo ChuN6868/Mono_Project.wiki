@@ -147,7 +147,7 @@ mvn -v
 4. 言語を「Java」で選択
 5. グループIDはそのまま「com.example」でエンター（exampleの箇所は自分や組織のドメイン名などにする。もしくはGitHubアカウントなどのユーザー名）
 6. Artifact IDもそのまま「demo」でエンター（これがフォルダ名になる。「backend」などにするのがベター）
-7. packaging typeは「War」を選択
+7. packaging typeは「Jar」を選択。基本はJarだが、どうしても要件的に必要な時だけ「War」にする。
 8. Javaのバージョンは「17」を選択
 9. 依存関係（dependencies）には下記３つを選択
   * Spring Web
