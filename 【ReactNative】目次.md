@@ -76,6 +76,7 @@ npx expo start --tunnel
   - スマホアプリを開発するなら、この領域を意識してレイアウトを設計する必要がある
 - モーダルの実装（リンク未作成）
   - `npx expo install react-native-modal`が必要
+- Push通知の実装
 
 ## API通信関係
 
