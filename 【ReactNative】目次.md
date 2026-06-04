@@ -77,6 +77,7 @@ npx expo start --tunnel
 - モーダルの実装（リンク未作成）
   - `npx expo install react-native-modal`が必要
 - Push通知の実装
+  - ローカルアプリだけで完結するPush通知の実装
 
 ## API通信関係
 
