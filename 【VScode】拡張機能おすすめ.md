@@ -77,3 +77,15 @@ Spring Bootのサポート（起動、Beans確認など）
 <img width="758" height="176" alt="image" src="https://github.com/user-attachments/assets/f910f87b-78c4-4f39-9358-7462fccc421c" />
 
 インストール後に自動で適応される
+
+# Angular関連
+
+## Angular Language Service
+
+後述する、ESLintでの適応範囲を広げるために使用
+<img width="871" height="191" alt="image" src="https://github.com/user-attachments/assets/edcb1dda-4d45-4f31-814c-ed3cf02c6d3c" />
+
+## ESLint
+
+静的チェックで使用
+<img width="989" height="217" alt="image" src="https://github.com/user-attachments/assets/2ec2bf08-128e-407e-bda8-b17df467c3e9" />
