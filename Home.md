@@ -1,6 +1,6 @@
 # Home
 
-## VScode
+## VSCode
 [リンク]()
 
 ## Azure
