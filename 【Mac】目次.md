@@ -79,3 +79,4 @@ ReactNativeCliは非推奨となったため、もしインストールされて
   - `npm list -g --depth=0`を実行し、ReactNativeCliがインストールされていないことを確認
     - インストールされてたら`npm uninstall -g react-native-cli`を実行して削除
   - `npm install -g react-native@X.X.X`を実行し、インストール（Xの部分は自分で選択する）
+  - 再度`npm list -g --depth=0`を実行し、指定したバージョンが表示されることを確認
