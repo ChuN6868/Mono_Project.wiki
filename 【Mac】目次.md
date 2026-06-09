@@ -23,3 +23,11 @@ Macのパッケージ管理ツール
   - Enterを押しながら進める
   - インストールが完了したら、`brew -v`してバージョンが表示されることを確認する
     - インストール完了後、ターミナルを一度再起動しないと表示はされない
+
+## nodebrew
+
+Node.jsのバージョン管理ツール
+
+- 手順
+  - ターミナルを開き、`brew install nodebrew`を実行
+  - `nodebrew setup`を実行し、nodebrewのPATHを確認する
