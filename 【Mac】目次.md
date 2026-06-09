@@ -80,3 +80,10 @@ ReactNativeCliは非推奨となったため、もしインストールされて
     - インストールされてたら`npm uninstall -g react-native-cli`を実行して削除
   - `npm install -g react-native@X.X.X`を実行し、インストール（Xの部分は自分で選択する）
   - 再度`npm list -g --depth=0`を実行し、指定したバージョンが表示されることを確認
+
+## Xcode
+
+
+- 手順
+  - サイトにアクセスする（[旧バージョンのサイト](https://learn.microsoft.com/ja-jp/previous-versions/xamarin/ios/troubleshooting/questions/previous-xcode)）
+  - 旧バージョンの段落の「Apple Developer Downloads ページ」付近のリンクをクリック（[一応そのリンク](https://developer.apple.com/downloads/more/)）
