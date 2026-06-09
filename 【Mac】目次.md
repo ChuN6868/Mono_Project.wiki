@@ -24,6 +24,18 @@ Macのパッケージ管理ツール
   - インストールが完了したら、`brew -v`してバージョンが表示されることを確認する
     - インストール完了後、ターミナルを一度再起動しないと表示はされない
 
+## zsh-autosuggestions
+
+入力中のコマンドに対して、過去の履歴からグレーでサジェストを表示する機能。<br>
+PowerShellの予測入力と同じ感覚で使える。
+
+- 手順
+  - `brew install zsh-autosuggestions`を実行
+  - `source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh`を実行して、`~/.zshrc`に追記する
+  - `source ~/.zshrc`を実行し、変更を反映させる
+
+※`~/.zshrc`はターミナル起動時に自動で読み込まれる設定ファイル
+
 ## nodebrew
 
 Node.jsのバージョン管理ツール
@@ -37,3 +49,23 @@ Node.jsのバージョン管理ツール
   - 「escキー」を押し、「:wq」と入力して保存する
     - 操作を間違えたら「escキー」と「:q!」で取り消しする
   - `source ~/.zshrc`を実行し、編集したPATHを有効にする
+
+## Node.js
+
+nodeのインストール手順
+
+- 手順
+  - `nodebrew ls-remote`を実行し、インストール可能なバージョン一覧を表示
+  - `nodebrew install-binary vX.X.X`を実行し、インストール（Xの部分は自分で選択する）
+  - `nodebrew use vX.X.X`を実行し、使用するnodeのバージョンを選択（Xの部分は自分で選択する）
+  - `node -v`を実行し、正しく設定されたことを確認する
+    - 同時に、Node.jsのパッケージ管理ツールである「npm」もインストールされる
+    - `nom -version`を実行し、バージョンを確認しておく
+
+## Watchman
+
+ファイルの変更時の自動再ビルドで、ファイル検知を行うために利用するツール
+
+- 手順
+  - `brew install watchman`を実行し、インストール
+  - `watchman --version`を実行し、バージョン確認
