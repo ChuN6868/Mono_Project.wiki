@@ -31,8 +31,8 @@ PowerShellの予測入力と同じ感覚で使える。
 
 - 手順
   - `brew install zsh-autosuggestions`を実行
-  - `source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh`を実行して、`~/.zshrc`に追記する
-  - `source ~/.zshrc`を実行し、変更を反映させる
+  - `echo 'source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh' >> ~/.zshrc`を実行して、`~/.zshrc`に追記する
+  - 念のため`source ~/.zshrc`を実行し、変更を反映させる
 
 ※`~/.zshrc`はターミナル起動時に自動で読み込まれる設定ファイル
 
