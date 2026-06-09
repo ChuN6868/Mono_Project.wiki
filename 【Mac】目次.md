@@ -31,3 +31,8 @@ Node.jsのバージョン管理ツール
 - 手順
   - ターミナルを開き、`brew install nodebrew`を実行
   - `nodebrew setup`を実行し、nodebrewのPATHを確認する
+  - （最近のMacはデフォルトでzshなので）下記コマンドを実行して、`.zshrc`を開く
+    - `vim ~/zshrc`
+  - 「i」を押してインサートモードにして、先ほど確認したPATHを書き込む（`export PATH~ ~/bin:$PATH`）
+  - 「escキー」を押し、「:wq」と入力して保存する
+    - 操作を間違えたら「escキー」と「:q!」で取り消しする
