@@ -70,3 +70,12 @@ nodeのインストール手順
 - 手順
   - `brew install watchman`を実行し、インストール
   - `watchman --version`を実行し、バージョン確認
+
+## React Native
+
+ReactNativeCliは非推奨となったため、もしインストールされていたら削除する手順になっている
+
+- 手順
+  - `npm list -g --depth=0`を実行し、ReactNativeCliがインストールされていないことを確認
+    - インストールされてたら`npm uninstall -g react-native-cli`を実行して削除
+  - `npm install -g react-native@X.X.X`を実行し、インストール（Xの部分は自分で選択する）
