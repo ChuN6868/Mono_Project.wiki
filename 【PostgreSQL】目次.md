@@ -8,5 +8,6 @@
     - pgAdminを入れるかどうかなので、A5SQLなど他のGUIツールがあるなら不要
 4. 不要なのでチェックを外して完了する
 5. 環境変数を設定してPATHを通す
-    - PATHを編集し、`C:\Program Files\PostgreSQL\17\bin`と入力してOKで閉じる（17の箇所はバージョンに合わせる）
+    - PATHを編集し、`C:\Program Files\PostgreSQL\17\bin`と入力してOKで閉じる
+    - 17の箇所はバージョンに合わせる
 6. `psql --version`を実行して、インストールしたバージョンが表示されることを確認
