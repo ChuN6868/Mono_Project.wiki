@@ -93,3 +93,4 @@ ReactNativeCliは非推奨となったため、もしインストールされて
   - 旧バージョンの段落の「Apple Developer Downloads ページ」付近のリンクをクリック（[一応そのリンク](https://developer.apple.com/downloads/more/)）
   - 任意のアカウントでサインインする
   - ツールとリソースの欄のXcodeのさらに詳しく、を選択
+  - 
