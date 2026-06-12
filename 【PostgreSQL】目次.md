@@ -12,3 +12,51 @@
     - 17の箇所はバージョンに合わせる
     - 複数バージョンがある場合は、一番上に配置したものが反映される
 6. `psql --version`を実行して、インストールしたバージョンが表示されることを確認
+
+## コマンド
+
+バージョン確認
+```
+psql --version
+```
+
+ログイン
+```
+psql -U postgres
+```
+
+DB一覧
+```
+\l
+```
+
+DB作成
+```
+CREATE DATABASE demo;
+```
+
+【Prisma環境構築】
+mkdir db
+cd db
+npm init -y
+
+npm install prisma --save-dev
+npm install @prisma/client
+npm install typescript ts-node @types/node --save-dev
+
+npx prisma init --datasource-provider postgresql
+
+schema.prismaファイルにUserテーブルの定義を記述
+
+npx prisma migrate dev --name init 
+⇒マイグレーションファイルが作成される。
+⇒テーブルが作成される。
+
+npx prisma generate
+
+npx prisma db seed
+
+
+※prismaには2種類のアプローチがある
+１．schema.prisma起点
+２．DDL起点
