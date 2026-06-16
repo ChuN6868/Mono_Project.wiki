@@ -35,28 +35,13 @@ DB作成
 CREATE DATABASE demo;
 ```
 
-【Prisma環境構築】
-mkdir db
-cd db
-npm init -y
+接続するDBの変更
+```
+\c DB名
+※接続しているDB名が左側に表示されるようになる
+```
 
-npm install prisma --save-dev
-npm install @prisma/client
-npm install typescript ts-node @types/node --save-dev
-
-npx prisma init --datasource-provider postgresql
-
-schema.prismaファイルにUserテーブルの定義を記述
-
-npx prisma migrate dev --name init 
-⇒マイグレーションファイルが作成される。
-⇒テーブルが作成される。
-
-npx prisma generate
-
-npx prisma db seed
-
-
-※prismaには2種類のアプローチがある
-１．schema.prisma起点
-２．DDL起点
+接続中のDB内のテーブル一覧表示
+```
+\dt
+```
