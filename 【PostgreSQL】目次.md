@@ -23,7 +23,7 @@ psql --version
 ログイン
 ```
 // ローカルの場合
-psql -U postgres
+psql -h localhost -U postgres
 
 // ホストなどを指定する場合
 psql -h <AzureのPostgresリソース名>.postgres.database.azure.com -p 5432 -U <ログインユーザー> postgres
