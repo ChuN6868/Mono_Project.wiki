@@ -45,3 +45,8 @@ CREATE DATABASE demo;
 ```
 \dt
 ```
+
+DBからの切断
+```
+\q
+```
