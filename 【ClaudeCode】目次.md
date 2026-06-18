@@ -18,3 +18,28 @@ Proプランを月額で購入するパターンを例にする
 【設定手順】
 1. hoge
 2. hoge
+
+## MCPサーバー追加手順
+
+- Miroの追加
+
+1. PowerShellなどで`npm install -g @anthropic-ai/claude-code`を実行
+2. `claude`を実行
+3. 内容を見ながら選択して初期の設定をする
+4. claudeのターミナル画面で、`claude mcp add --transport http miro https://mcp.miro.com`を実行
+5. ルートフォルダに、`.claude/settings.json`を作成。中身は下記の通り
+
+```
+{
+  "mcpServers": {
+    "miro": {
+      "type": "http",
+      "url": "https://mcp.miro.com/",
+      "headers": {
+        "X-AI-Source": "claude-code-plugin"
+      }
+    }
+  }
+}
+
+```
