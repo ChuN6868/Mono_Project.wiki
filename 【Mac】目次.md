@@ -139,4 +139,24 @@ iOSアプリ用のパッケージ管理ツール
   - `which gem`を実行し、正常にrbenvのgemが動作するか確認する
     - `/Users/<UserName>/.rbenv/shims/gem`のようであればOK
   - `gem install cocoapods -v X.X.X`を実行し、指定バージョンのCocoaPodsをインストールする
+  - `pod --version`を実行し、インストールできたかを確認する
+  - `pod setup`を実行し、セットアップを行う
+  
+## JDK(OpenJDK)インストール
+
+アプリを開発するためのJava開発環境
+
+- 手順
+  - ダウンロードサイトに遷移する（[リンク](https://learn.microsoft.com/ja-jp/java/openjdk/download)）
+  - 指定バージョンのOpenJDKの.pkgファイルをダウンロードして実行する
+  - <img width="360" height="375" alt="image" src="https://github.com/user-attachments/assets/ea4d5135-b3e6-44dc-bc46-b31bf0ea34dd" />
+  - インストールボタンを押下して進める（パスワードを聞かれたら入力）
+
+※バージョンを間違えた場合
+
+- 削除手順
+  - `.pkg`インストーラーで入れた場合は下記のフォルダに入っている
+    - `/Library/Java/JavaVirtualMachines/`
+  - `sudo rm -rf /Library/Java/JavaVirtualMachines/microsoft-21.jdk`のように削除する
+
   
