@@ -151,6 +151,8 @@ iOSアプリ用のパッケージ管理ツール
   - 指定バージョンのOpenJDKの.pkgファイルをダウンロードして実行する
   - <img width="360" height="375" alt="image" src="https://github.com/user-attachments/assets/ea4d5135-b3e6-44dc-bc46-b31bf0ea34dd" />
   - インストールボタンを押下して進める（パスワードを聞かれたら入力）
+  - `java -version`でバージョンを確認
+  - 同様にJavaのコンパイラーもインストールされているため`javac -version`でバージョンを確認
 
 ※バージョンを間違えた場合
 
