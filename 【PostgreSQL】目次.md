@@ -54,3 +54,13 @@ DBからの切断
 ```
 \q
 ```
+
+ユーザーの作成
+```
+CREATE USER <ユーザー名> WITH PASSWORD '<パスワード>';
+```
+
+ユーザーに対してDB接続権限の付与
+```
+GRANT CONNECT ON DATABASE <DB名> TO <ユーザー名>;
+```
