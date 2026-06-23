@@ -70,6 +70,8 @@ GRANT CONNECT ON DATABASE <DB名> TO <ユーザー名>;
 GRANT USAGE ON SCHEMA public TO <ユーザー名>;
 ```
 
+### マイグレーション用ユーザーの場合
+
 ユーザーに対してDDL + DML 全権限（マイグレーションに必要）
 ```
 GRANT ALL PRIVILEGES ON SCHEMA public TO <ユーザー名>;
