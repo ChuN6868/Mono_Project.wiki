@@ -103,3 +103,38 @@ Safariだと重すぎて開かないので、Chromeなどで開くとよいか�
   - Agreeボタンを押して次の画面へ
   - macOSが選択されていることを確認し、インストールを実行
   - <img width="240" height="315" alt="スクリーンショット 2026-06-23 16 04 55" src="https://github.com/user-attachments/assets/c545ce55-d7f7-450e-8736-cce026947bc6" />
+  - Xcodeの再起動が促されるので、再起動を実行
+  - Continueを押下
+  - <img width="300" height="350" alt="image" src="https://github.com/user-attachments/assets/9d9fa7a7-7024-4d7b-b805-3293e71a661b" />
+  - Xcodeを開いた状態で画面左上からSettingsを開く
+  - <img width="130" height="156" alt="image" src="https://github.com/user-attachments/assets/3ade927c-5b01-41a7-8ef7-528016152fa1" />
+  - Locationsタブを開き、Command Line Toolsの箇所を確認し、指定したバージョンとなっていることを確認
+  - Accountsタブを開き、左下の＋ボタンを押下する
+  - <img width="400" height="260" alt="image" src="https://github.com/user-attachments/assets/c947b649-a27e-4502-840b-deef341630a6" />
+  - Apple IDを選択して、Continueボタンを押下
+  - <img width="190" height="136" alt="image" src="https://github.com/user-attachments/assets/504f1682-9bb3-431b-9b15-92d36a2e8437" />
+  - アカウントやパスワードを入力しておく
+  - アカウントに追加される
+
+## CocoaPods
+
+iOSアプリ用のパッケージ管理ツール
+
+- 手順
+  - `brew -v`を実行し、Homebrewがインストールされていることを確認する
+  - `brew install rbenv ruby-build`を実行しセットアップを行う
+  - `ruby -v`を実行し、Rubyがインストールできたか確認する
+  - 環境変数PATHを通す
+    - `vi ~/.zshrc`を実行し、設定ファイルを開く
+    - `i`を押してインサートモードにして、下記のPATHを書き込む
+      - `export PATH="$HOME/.rbenv/bin:$PATH"`
+      - `eval "$(rbenv init -)"`
+    - `source ~/.zshrc`を実行し、編集したPATHを有効にする
+    - `rbenv --version`を実行し、rbenvがインストールできているか確認する
+  - `rbenv install --list`を実行し、インストール可能なRubyの最新バージョンを確認する
+  - `rbenv install X.X.X`を実行し、Rubyをインストールする（X.X.Xの箇所は適切なバージョンに置き換える）
+  - `rbenv global X.X.X`を実行し、globalにインストールしたRubyのバージョンを指定する
+  - `rbenv init`を実行し、反映させる
+  - `rbenv versions`を実行し、Rubyがインストールできているか確認する
+  
+
