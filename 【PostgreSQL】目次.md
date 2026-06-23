@@ -64,3 +64,21 @@ CREATE USER <ユーザー名> WITH PASSWORD '<パスワード>';
 ```
 GRANT CONNECT ON DATABASE <DB名> TO <ユーザー名>;
 ```
+
+ユーザーに対してスキーマの使用権限の付与
+```
+GRANT USAGE ON SCHEMA public TO <ユーザー名>;
+```
+
+ユーザーに対してDDL + DML 全権限（マイグレーションに必要）
+```
+GRANT ALL PRIVILEGES ON SCHEMA public TO <ユーザー名>;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO <ユーザー名>;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO <ユーザー名>;
+```
+
+ユーザーに対して今後作成されるテーブルにも自動で権限付与
+```
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL PRIVILEGES ON TABLES TO migration_user;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL PRIVILEGES ON SEQUENCES TO migration_user;
+```
