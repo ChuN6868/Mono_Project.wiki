@@ -136,5 +136,7 @@ iOSアプリ用のパッケージ管理ツール
   - `rbenv global X.X.X`を実行し、globalにインストールしたRubyのバージョンを指定する
   - `rbenv init`を実行し、反映させる
   - `rbenv versions`を実行し、Rubyがインストールできているか確認する
+  - `which gem`を実行し、正常にrbenvのgemが動作するか確認する
+    - `/Users/<UserName>/.rbenv/shims/gem`のようであればOK
+  - `gem install cocoapods -v X.X.X`を実行し、指定バージョンのCocoaPodsをインストールする
   
-
