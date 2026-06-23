@@ -89,7 +89,7 @@ ReactNativeCliは非推奨となったため、もしインストールされて
 
 Safariだと重すぎて開かないので、Chromeなどで開くとよいかも
 
-- 手順
+- インストール手順
   - サイトにアクセスする（[旧バージョンのサイト](https://learn.microsoft.com/ja-jp/previous-versions/xamarin/ios/troubleshooting/questions/previous-xcode)）
   - 旧バージョンの段落の「Apple Developer Downloads ページ」付近のリンクをクリック（[一応そのリンク](https://developer.apple.com/downloads/more/)）
   - 任意のアカウントでサインインする
@@ -98,4 +98,8 @@ Safariだと重すぎて開かないので、Chromeなどで開くとよいか�
   - 上部の検索バーで使用したいXcodeのバージョンを入力し、検索する（例：16.1）
   - View Detailsを開き、「Xcode 16.1.xip」のようなダウンロードリンクをクリック
   - ダウンロードしたファイルを実行すると、「Xcode」アプリがダウンロードフォルダに生成されるので、「アプリケーション」に移動させる
-  
+- 設定手順
+  - アプリを起動する
+  - Agreeボタンを押して次の画面へ
+  - macOSが選択されていることを確認し、インストールを実行
+  - <img width="240" height="315" alt="スクリーンショット 2026-06-23 16 04 55" src="https://github.com/user-attachments/assets/c545ce55-d7f7-450e-8736-cce026947bc6" />
