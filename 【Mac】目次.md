@@ -161,4 +161,28 @@ iOSアプリ用のパッケージ管理ツール
     - `/Library/Java/JavaVirtualMachines/`
   - `sudo rm -rf /Library/Java/JavaVirtualMachines/microsoft-21.jdk`のように削除する
 
+## AndroidStudioインストール
+
+Androidアプリの開発環境
+
+- 手順
+  - 公式サイトへアクセスしダウンロードボタンを押下（[リンク](http://developer.android.com/studio?hl=ja)）
+  - <img width="800" height="390" alt="image" src="https://github.com/user-attachments/assets/f21a7ee0-ebd2-431b-b201-7d3c4cc3d9cb" />
+  - Macの上部のタブから、「🍎」→「このMacについて」→「チップ」の箇所を確認し、Apple M⚪︎系であれば「Mac with Apple chip」を選択(Intel系ならインテルの方を選択)
+  - <img width="760" height="440" alt="image" src="https://github.com/user-attachments/assets/43811d7a-7f32-4c62-af7c-9d76215c92d7" />
+  - ダウンロードが完了したらファイルを開いて、アプリケーションフォルダにドラッグする
+  - アプリを開き、何か出てくるので「Don't send」を選択
+  - Nextを押下
+  - Customを選択してNext
+  - <img width="440" height="330" alt="image" src="https://github.com/user-attachments/assets/40cb5d79-3b29-4079-a65f-cecb4e050994" />
+  - SDK Componentの話になるので、そのままNextを押下
+  - Verify Settingsの話になるので、そのままNextを押下
+  - Licenseの話になるので、全てAcceptにしてNextを押下
+  - 全て完了したら、Finishを押下
+  - 「More Actions」>「SDK Manager」を選択
+  - <img width="400" height="315" alt="image" src="https://github.com/user-attachments/assets/8088ed48-a5be-4a9d-b686-e3007197032a" />
+  - 必要なAndroid SDKを選択し、OKボタンを押下
+  
+
+
   
