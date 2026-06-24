@@ -38,3 +38,6 @@
 
 ## ClaudeCode
 [リンク]()
+
+## AndroidStudio
+[リンク]()
