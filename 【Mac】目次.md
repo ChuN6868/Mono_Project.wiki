@@ -190,7 +190,8 @@ Androidアプリの開発環境
     - `export PATH=$PATH:$ANDROID_HOME/platform-tools`
       - 自分のAndroid SDKのディレクトリは、Android StudioのSettingsから「Android SDK」で検索して出てくる画面から確認可能
       - <img width="480" height="350" alt="image" src="https://github.com/user-attachments/assets/ffc4e7d6-ce19-4322-b094-73e8b3ea5737" />
-
+  - ターミナルを再起動し、`adb`を実行し、下記の表示がされることを確認する
+  - <img width="540" height="60" alt="image" src="https://github.com/user-attachments/assets/e09fcf73-869e-4c2f-9814-71f700d736e8" />
   
 
 
