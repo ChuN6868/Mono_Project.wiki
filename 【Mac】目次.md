@@ -182,6 +182,15 @@ Androidアプリの開発環境
   - 「More Actions」>「SDK Manager」を選択
   - <img width="400" height="315" alt="image" src="https://github.com/user-attachments/assets/8088ed48-a5be-4a9d-b686-e3007197032a" />
   - 必要なAndroid SDKを選択し、OKボタンを押下
+  - ターミナルで`open ~/.zshrc`を実行し、下記の記述を追記する
+    - `export ANDROID_HOME=自分のAndroid SDKのディレクトリ`
+    - `export PATH=$PATH:$ANDROID_HOME/emulator`
+    - `export PATH=$PATH:$ANDROID_HOME/tools`
+    - `export PATH=$PATH:$ANDROID_HOME/tools/bin`
+    - `export PATH=$PATH:$ANDROID_HOME/platform-tools`
+      - 自分のAndroid SDKのディレクトリは、Android StudioのSettingsから「Android SDK」で検索して出てくる画面から確認可能
+      - <img width="480" height="350" alt="image" src="https://github.com/user-attachments/assets/ffc4e7d6-ce19-4322-b094-73e8b3ea5737" />
+
   
 
 
