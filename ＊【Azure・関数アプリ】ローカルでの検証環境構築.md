@@ -17,5 +17,6 @@
 
 1. `cd functions`などのコマンドで、作成したフォルダへ移動する
 2. `mvn clean package`でビルドする
+    - ビルドされたファイルが作成される
 3. `mvn azure-functions:run`でローカル起動する
 4. `http://localhost:7071/api/HelloWorld?name=Keiya`でブラウザからアクセスする
