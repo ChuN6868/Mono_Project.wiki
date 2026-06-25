@@ -88,6 +88,21 @@ PostgreSQL → ネットワーク → パブリックアクセス → 「無効�
 
 ## 注意
 
-  
-
 PostgreSQLが **Flexible Server** か **Single Server** かによって画面が若干異なる。
+
+## 補足
+
+```
+【最低限】
+Internet → FE → BE → (VNet) → DB（Private）
+
+【強化版】
+Internet → Azure Front Door/WAF
+         → FE（VNet統合）
+         → BE（アクセス制限付き）
+         → Azure Firewall
+         → DB（Private / Managed Identity認証）
+              ↑
+         Key Vaultで接続情報管理
+         Defender for Cloudで監視
+```
