@@ -49,7 +49,14 @@ Proプランを月額で購入するパターンを例にする
 
 ## SKILLsについて
 
-- 概要
+### 概要
+
+
+
 - 実装方法
   - サンプル（[リンク]()）
+
+## ClaudeCodeとGitHubCopilotの違い
+
+<img width="710" height="600" alt="image" src="https://github.com/user-attachments/assets/6a029c73-896e-4778-887d-35869e94112e" />
 
