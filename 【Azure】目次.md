@@ -255,7 +255,7 @@ vCore | 1 vCore
 - 作成方法
   - [手順未作成]()
 - ネットワーク制御
-  - IPアドレスによる制御（[リンク]()）
+  - IPアドレスによる制御（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBPostgres%E3%80%91IP%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AB%E3%82%88%E3%82%8B%E5%88%B6%E5%BE%A1)）
   - VNetによる制御（未作成）
 
 ## Azure Cosmos DB
