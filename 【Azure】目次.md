@@ -250,6 +250,14 @@ vCore | 1 vCore
 
 ※サーバーレスの General Purpose tier で、1サブスクリプションにつき1つ
 
+## Azure Database for PostgreSQL
+
+- 作成方法
+  - [手順未作成]()
+- ネットワーク制御
+  - IPアドレスによる制御（[リンク]()）
+  - VNetによる制御（未作成）
+
 ## Azure Cosmos DB
 
  無料レベル（Free Tier）が用意されています。
