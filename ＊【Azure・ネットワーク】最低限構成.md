@@ -29,6 +29,8 @@ BE Web App → ネットワーク → 送信トラフィック → VNet統合 �
 → ステップ1で作ったVNetの「BE統合用サブネット」を選択
 ```
 
+<img width="671" height="398" alt="image" src="https://github.com/user-attachments/assets/bb737b18-f8a0-48bd-8c94-a8082ec8dd6e" />
+
 > FEはDBに直接つながないので不要
 
 ---
