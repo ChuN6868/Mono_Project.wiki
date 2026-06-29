@@ -10,6 +10,9 @@ WebApps（FE）・WebApps（BE）・PostgreSQL（DB）構成において、DBへ
 
 Azureポータル → 「仮想ネットワーク」→ 作成
 
+<img width="346" height="223" alt="image" src="https://github.com/user-attachments/assets/14d0a232-8429-4441-9055-3dad53557c97" />
+
+
 | 項目 | 例 |
 |---|---|
 | アドレス空間 | `10.0.0.0/16` |
