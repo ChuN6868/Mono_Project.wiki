@@ -126,7 +126,7 @@ functions/
                     <resourceGroup>${functionResourceGroup}</resourceGroup>
                     <region>${functionAppRegion}</region>
                     <runtime>
-                        <os>windows</os>
+                        <os>linux</os>
                         <javaVersion>21</javaVersion>
                     </runtime>
                     <appSettings>
