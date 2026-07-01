@@ -199,5 +199,12 @@ Androidアプリの開発環境
 
 1. `curl -s "https://get.sdkman.io" | zsh `を実行し、SDKMANをインストール
 2. `source ~/.sdkman/bin/sdkman-init.sh`を実行し、更新する
+3. `sdk help`を実行し、インストール完了したか確認する
+4. `sdk install gradle 8.3`のようにバージョンを指定してGradleをインストールする
+5. `sdk use gradle 8.3`で使用するバージョンを切り替える
+6. `gradle -v`でGradleがインストールされたか確認する
 
-  
+
+## Sourcetreeインストール
+
+## A5SQLインストール
