@@ -193,6 +193,11 @@ Androidアプリの開発環境
   - ターミナルを再起動し、`adb`を実行し、下記の表示がされることを確認する
   - <img width="540" height="60" alt="image" src="https://github.com/user-attachments/assets/e09fcf73-869e-4c2f-9814-71f700d736e8" />
   
+## Gradleインストール
 
+指定バージョンをインストールしたいため、SDKMANを使用する。
+
+1. `curl -s "https://get.sdkman.io" | zsh `を実行し、SDKMANをインストール
+2. `source ~/.sdkman/bin/sdkman-init.sh`を実行し、更新する
 
   
