@@ -430,3 +430,140 @@ stages:
                     package: $(Pipeline.Workspace)/$(ARTIFACT_NAME)/ROOT.war
                     runtimeStack: TOMCAT|10.1-java21
 ```
+
+#### AzureFunctions用のymlファイル
+
+```yml
+# ============================================================
+# Azure Functions (Java) → Azure Functions デプロイパイプライン
+#
+# 技術スタック準拠バージョン:
+#   OpenJDK                     : v21  (LTS / 運用実績重視)
+#   Maven                       : v3.9.x (最新版 後方互換性強)
+#   Azure Functions Maven Plugin: v1.36.0
+#
+# 事前準備:
+#   1. Azure DevOps の Project Settings > Service connections で
+#      Azure Resource Manager の接続を作成し、その名前を
+#      AZURE_SERVICE_CONNECTION に設定する
+#   2. 以下のパイプライン変数を設定する
+#      - AZURE_SERVICE_CONNECTION : サービス接続名
+#      - FUNCTION_APP_NAME        : デプロイ先の Function App 名
+#      - RESOURCE_GROUP_NAME      : Function App が属するリソースグループ名
+#
+# 補足:
+#   1. Build と Deploy を1つの deployment job にまとめると、Cache@2 タスクが
+#      "Unable to find pipeline caching scopes" で失敗する既知の不具合がある
+#      (https://github.com/microsoft/azure-pipelines-tasks/issues/11869)。
+#      そのため backend パイプラインと同様に Build(通常job) / Deploy(deployment job)
+#      の2ステージに分割している。
+#   2. デプロイ先の Function App が Flex Consumption プラン（Linux専用）のため
+#      AzureFunctionApp@2 タスクで appType: functionAppLinux /
+#      isFlexConsumption: true を指定している。
+#      Flex Consumption でない場合はこの2つの指定を外し、
+#      appType を functionApp に戻すこと。
+# ============================================================
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - functions/**
+
+pr: none
+
+variables:
+  JAVA_VERSION: '21'
+  MAVEN_CACHE_FOLDER: $(Pipeline.Workspace)/.m2/repository
+  ARTIFACT_NAME: functions-drop
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  # ----------------------------------------------------------
+  # ステージ1: ビルド
+  # ----------------------------------------------------------
+  - stage: Build
+    displayName: Build (Maven)
+    jobs:
+      - job: BuildJob
+        displayName: Maven package
+        steps:
+          - task: JavaToolInstaller@0
+            displayName: Java $(JAVA_VERSION) をセットアップ
+            inputs:
+              versionSpec: $(JAVA_VERSION)
+              jdkArchitectureOption: x64
+              jdkSourceOption: PreInstalled
+
+          - task: Cache@2
+            displayName: Maven キャッシュを復元
+            inputs:
+              key: 'maven | "$(Agent.OS)" | functions/pom.xml'
+              restoreKeys: |
+                maven | "$(Agent.OS)"
+                maven
+              path: $(MAVEN_CACHE_FOLDER)
+
+          - task: Maven@4
+            displayName: mvn clean package (azure-functions:package)
+            inputs:
+              mavenPomFile: functions/pom.xml
+              goals: clean package
+              options: >
+                -DskipTests
+                -Dmaven.repo.local=$(MAVEN_CACHE_FOLDER)
+                -DfunctionAppName=$(FUNCTION_APP_NAME)
+                -DfunctionResourceGroup=$(RESOURCE_GROUP_NAME)
+              publishJUnitResults: false
+
+          - task: ArchiveFiles@2
+            displayName: デプロイ用ZIPを作成
+            inputs:
+              rootFolderOrFile: functions/target/azure-functions/$(FUNCTION_APP_NAME)
+              includeRootFolder: false
+              archiveType: zip
+              archiveFile: $(Build.ArtifactStagingDirectory)/functions.zip
+
+          - task: PublishBuildArtifacts@1
+            displayName: ビルド成果物を発行
+            inputs:
+              PathtoPublish: $(Build.ArtifactStagingDirectory)
+              ArtifactName: $(ARTIFACT_NAME)
+              publishLocation: Container
+
+  # ----------------------------------------------------------
+  # ステージ2: デプロイ
+  # ----------------------------------------------------------
+  - stage: Deploy
+    displayName: Deploy to Azure Functions
+    dependsOn: Build
+    condition: succeeded()
+    jobs:
+      - deployment: DeployJob
+        displayName: Deploy ZIP
+        environment: production-functions
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: DownloadBuildArtifacts@1
+                  displayName: 成果物をダウンロード
+                  inputs:
+                    buildType: current
+                    artifactName: $(ARTIFACT_NAME)
+                    downloadPath: $(Pipeline.Workspace)
+
+                - task: AzureFunctionApp@2
+                  displayName: Azure Functions へデプロイ
+                  inputs:
+                    azureSubscription: $(AZURE_SERVICE_CONNECTION)
+                    appType: functionAppLinux
+                    isFlexConsumption: true
+                    appName: $(FUNCTION_APP_NAME)
+                    resourceGroupName: $(RESOURCE_GROUP_NAME)
+                    package: $(Pipeline.Workspace)/$(ARTIFACT_NAME)/functions.zip
+```
