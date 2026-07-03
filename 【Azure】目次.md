@@ -211,6 +211,11 @@ App Service Planという課金体系（Free, Basic, Standard, Premium, Isolated
 
 ## Azure Functions
 
+- 基本情報
+  - プラン
+    - 無料枠あり（[リンク]()）
+  - トリガーの種類（[リンク]()）
+
 従量課金プラン（Consumption Plan）に無料枠が含まれています。
 
 毎月の無料枠
