@@ -213,30 +213,8 @@ App Service Planという課金体系（Free, Basic, Standard, Premium, Isolated
 
 - 基本情報
   - プラン
-    - 無料枠あり（[リンク]()）
+    - 無料枠あり（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BB%E9%96%A2%E6%95%B0%E3%82%A2%E3%83%97%E3%83%AA%E3%80%91%E7%84%A1%E6%96%99%E6%9E%A0)）
   - トリガーの種類（[リンク]()）
-
-従量課金プラン（Consumption Plan）に無料枠が含まれています。
-
-毎月の無料枠
-項目 | 無料枠
--- | --
-実行回数 | 100万回/月
-リソース消費 | 40万 GB-秒/月
-
-無料枠を超えた場合の料金
-項目 | 料金
--- | --
-実行回数 | $0.20 / 100万回
-リソース消費 | $0.000016 / GB-秒
-
-- 注意点
-  - 従量課金プラン（Consumption Plan）を選んだ場合のみ
-  - Premium プランや Dedicated プランには無料枠はありません
-  - コールドスタート（初回起動の遅延）がある
-  - 実行時間の上限はデフォルト5分（最大10分）
-
-検証用途や軽量なAPIであれば、無料枠内で十分収まるケースが多いです。
 
 - 作成方法
   - AzurePortal上からの作成（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BB%E9%96%A2%E6%95%B0%E3%82%A2%E3%83%97%E3%83%AA%E3%80%91AzurePortal%E3%81%A7%E3%81%AEAzureFunctions%E3%81%AE%E4%BD%9C%E6%88%90)）
