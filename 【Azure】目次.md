@@ -214,7 +214,7 @@ App Service Planという課金体系（Free, Basic, Standard, Premium, Isolated
 - 基本情報
   - プラン
     - 無料枠あり（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BB%E9%96%A2%E6%95%B0%E3%82%A2%E3%83%97%E3%83%AA%E3%80%91%E7%84%A1%E6%96%99%E6%9E%A0)）
-  - トリガーの種類（[リンク]()）
+  - トリガーの種類（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BB%E9%96%A2%E6%95%B0%E3%82%A2%E3%83%97%E3%83%AA%E3%80%91%E3%83%88%E3%83%AA%E3%82%AC%E3%83%BC%E3%81%AE%E7%A8%AE%E9%A1%9E)）
 
 - 作成方法
   - AzurePortal上からの作成（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BB%E9%96%A2%E6%95%B0%E3%82%A2%E3%83%97%E3%83%AA%E3%80%91AzurePortal%E3%81%A7%E3%81%AEAzureFunctions%E3%81%AE%E4%BD%9C%E6%88%90)）
