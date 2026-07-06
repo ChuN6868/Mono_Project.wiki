@@ -15,5 +15,6 @@ TimmerTriggerは、スケジュール管理のために、AzureStorageが必要�
     - クラウド契約やコストなしで、Azure Storageに依存する処理をローカル開発中に動作確認できる。
   - 導入方法
     - VScode拡張機能（一番手軽。今回はこれ）
+      - <img width="700" height="162" alt="image" src="https://github.com/user-attachments/assets/c15103dc-644c-4605-8194-7dd58b859fb7" />
     - `npx azurite`（Node.jsがあれば一時実行可）
     - Docker（mcr.microsoft.com/azure-storage/azuriteイメージ）
