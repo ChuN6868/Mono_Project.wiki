@@ -1,5 +1,19 @@
 # 概要
 
-特定の時刻になった際に、テーブルにデータを追加する関数を実装する。
+特定の時刻になった際に、テーブルにデータを追加する関数を実装する。<br>
+ローカルでのAzureStorage再現はVScode拡張機能のAzuriteを使用する。
 
 ## 実装手順
+
+### 事前準備
+
+TimmerTriggerは、スケジュール管理のために、AzureStorageが必要となり、ローカル環境で実行する場合でも代替品を用意する必要がある。
+
+- Azurite
+  - 概要
+    - Microsoft製の、Azure Storage（Blob/Queue/Table）をローカルPC上で再現するエミュレータ。
+    - クラウド契約やコストなしで、Azure Storageに依存する処理をローカル開発中に動作確認できる。
+  - 導入方法
+    - VScode拡張機能（一番手軽）
+    - `npx azurite`（Node.jsがあれば一時実行可）
+    - Docker（mcr.microsoft.com/azure-storage/azuriteイメージ）
