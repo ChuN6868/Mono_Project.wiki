@@ -89,8 +89,8 @@ Azure DevOps のmcpサーバーを利用して接続できるか確認して
 | 環境変数 | 値 | 説明 |
 |---|---|---|
 | `AZURE_DEVOPS_URL` | `https://dev.azure.com` | Azure DevOps のベース URL |
-| `AZURE_DEVOPS_COLLECTION` | `PGINNOV8` | 組織名 |
-| `AZURE_DEVOPS_PROJECT` | `k3` | デフォルトプロジェクト名 |
+| `AZURE_DEVOPS_COLLECTION` | `Hogehoge` | 組織名 |
+| `AZURE_DEVOPS_PROJECT` | `hogedemo` | デフォルトプロジェクト名 |
 | `AZURE_DEVOPS_PAT` | (環境変数で設定) | 各自の PAT |
 
 ## トラブルシューティング
