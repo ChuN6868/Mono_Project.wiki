@@ -1,38 +1,21 @@
 # Azure DevOps MCP セットアップ手順書
 
-  
-
 ## 概要
-
-  
 
 Claude Code から Azure DevOps に接続するための MCP サーバー設定手順です。
 
 プロジェクト情報（ワークアイテム、リポジトリ、ビルド等）を Claude Code 上から参照できるようになります。
 
-  
-
 ## 前提条件
 
-  
-
 - Node.js 18 以上がインストールされていること
-
 - Azure DevOps の Personal Access Token (PAT) を発行済みであること
-
-  
 
 ## 手順
 
-  
-
 ### 1. Personal Access Token (PAT) の発行
 
-  
-
 PAT が未発行の場合、以下の手順で発行してください。
-
-  
 
 1. Azure DevOps にアクセス
 2. ユーザーと歯車のアイコンをクリックし、「Personal Access Tokens」を選択
@@ -96,8 +79,8 @@ Azure DevOps のmcpサーバーを利用して接続できるか確認して
         ],
         "env": {
             "AZURE_DEVOPS_URL": "https://dev.azure.com",
-            "AZURE_DEVOPS_COLLECTION": "PGINNOV8",
-            "AZURE_DEVOPS_PROJECT": "k3",
+            "AZURE_DEVOPS_COLLECTION": "<DevOpsの組織名>",
+            "AZURE_DEVOPS_PROJECT": "<DevOpsのプロジェクト名>",
             "AZURE_DEVOPS_PAT": "${AZURE_DEVOPS_PAT}"
         }
     }
