@@ -21,6 +21,11 @@ Proプランを月額で購入するパターンを例にする
 
 ## MCPサーバー追加手順
 
+### 概要
+
+- 実装方法
+  - Postgresサンプル（[リンク]()）
+
 - Miroの追加
 
 1. PowerShellなどで`npm install -g @anthropic-ai/claude-code`を実行
