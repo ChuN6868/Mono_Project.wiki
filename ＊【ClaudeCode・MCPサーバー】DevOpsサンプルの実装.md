@@ -2,8 +2,7 @@
 
 # 概要
 
-Claude Code から Azure DevOps に接続するための MCP サーバー設定手順です。
-
+Claude Code から Azure DevOps に接続するための MCP サーバー設定手順です。<br>
 プロジェクト情報（ワークアイテム、リポジトリ、ビルド等）を Claude Code 上から参照できるようになります。
 
 ## 前提条件
