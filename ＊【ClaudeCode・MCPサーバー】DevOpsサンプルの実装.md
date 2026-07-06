@@ -88,7 +88,6 @@ Azure DevOps のmcpサーバーを利用して接続できるか確認して
 
 ```json
 {
-
     "azure-devops": {
         "command": "npx",
         "args": [
