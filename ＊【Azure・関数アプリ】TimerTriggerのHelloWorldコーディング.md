@@ -23,6 +23,8 @@ TimmerTriggerは、スケジュール管理のために、AzureStorageが必要�
 
 ### コーディング
 
+別途DB接続の設定が必要だが、それは[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BB%E9%96%A2%E6%95%B0%E3%82%A2%E3%83%97%E3%83%AA%E3%80%91DB%E3%81%A8%E3%81%AE%E6%8E%A5%E7%B6%9A)を参照
+
 - `functions\src\main\java\com\demo\functions\WorkRequestCreateFunction.java`の中身を作成する
 ```
 package com.demo.functions;
