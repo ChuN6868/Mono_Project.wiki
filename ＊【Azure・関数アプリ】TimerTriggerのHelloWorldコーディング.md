@@ -14,6 +14,6 @@ TimmerTriggerは、スケジュール管理のために、AzureStorageが必要�
     - Microsoft製の、Azure Storage（Blob/Queue/Table）をローカルPC上で再現するエミュレータ。
     - クラウド契約やコストなしで、Azure Storageに依存する処理をローカル開発中に動作確認できる。
   - 導入方法
-    - VScode拡張機能（一番手軽）
+    - VScode拡張機能（一番手軽。今回はこれ）
     - `npx azurite`（Node.jsがあれば一時実行可）
     - Docker（mcr.microsoft.com/azure-storage/azuriteイメージ）
