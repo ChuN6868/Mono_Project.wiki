@@ -23,8 +23,85 @@ TimmerTriggerは、スケジュール管理のために、AzureStorageが必要�
 
 ### コーディング
 
+- `functions\src\main\java\com\demo\functions\WorkRequestCreateFunction.java`の中身を作成する
+```
+package com.demo.functions;
+
+import com.microsoft.azure.functions.ExecutionContext;
+import com.microsoft.azure.functions.annotation.FunctionName;
+import com.microsoft.azure.functions.annotation.TimerTrigger;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+public class WorkRequestCreateFunction {
+
+    // status_mst: 1=未着手 として新規作成する
+    private static final int DEFAULT_STATUS_ID = 1;
+    private static final DateTimeFormatter TITLE_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+
+    @FunctionName("WorkRequestCreate")
+    public void run(
+            @TimerTrigger(name = "timerInfo", schedule = "0 */10 * * * *") String timerInfo,
+            final ExecutionContext context) {
+
+        context.getLogger().info("WorkRequestCreate function triggered.");
+
+        try (Connection connection = getConnection()) {
+            insertWorkRequest(connection, context);
+        } catch (SQLException e) {
+            context.getLogger().severe("work_request作成に失敗しました: " + e.getMessage());
+            throw new RuntimeException(e);
+        }
+    }
+
+    private Connection getConnection() throws SQLException {
+        String url = System.getenv("SPRING_DATASOURCE_URL");
+        String user = System.getenv("SPRING_DATASOURCE_USERNAME");
+        String password = System.getenv("SPRING_DATASOURCE_PASSWORD");
+        return DriverManager.getConnection(url, user, password);
+    }
+
+    private void insertWorkRequest(Connection connection, ExecutionContext context) throws SQLException {
+        String title = LocalDateTime.now().format(TITLE_FORMATTER);
+
+        // work_request_idはIDENTITY/serialではないため、現在の最大値+1を採番する
+        String sql = "INSERT INTO work_request "
+                + "(work_request_id, status_id, work_request_title, work_request_deadline, created_at, work_request_summary, updated_at) "
+                + "SELECT COALESCE(MAX(work_request_id), 0) + 1, ?, ?, NULL, CURRENT_TIMESTAMP, NULL, CURRENT_TIMESTAMP "
+                + "FROM work_request";
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, DEFAULT_STATUS_ID);
+            statement.setString(2, title);
+            statement.executeUpdate();
+        }
+
+        context.getLogger().info("work_requestを作成しました: " + title);
+    }
+}
+```
+
+- `.gitignore`の中身を作成する
+  - Azurite関連でローカルで作成されるものを排除する
+```
+# Azurite (ローカルストレージエミュレータ) の生成物
+__blobstorage__/
+__queuestorage__/
+__azurite_db_blob__.json
+__azurite_db_blob_extent__.json
+__azurite_db_queue__.json
+__azurite_db_queue_extent__.json
+__azurite_db_table__.json
+```
 
 ### 起動
 
 1. Azuriteの起動
     - Ctrl + Shift + Pでコマンドパレットを開き、`Azurite:Start`を選択すると起動される
+2. ローカルでAzureFunctionを起動させる
+3. VScode上のログ等で実行されるたびに表示される
