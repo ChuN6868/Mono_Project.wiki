@@ -216,3 +216,5 @@ public class HelloWorldFunction2 {
     }
 }
 ```
+
+4. ローカルのFunctionsのサーバーを起動し、アクセスして動作するか確認する
