@@ -1,0 +1,25 @@
+[ClaudeCode目次]()
+
+# 概要
+
+このMCPはPostgresの読み取りのみ可能なもので書き込みは不可。書き込みが可能なものは別途存在する。
+
+## 実装方法
+
+1. ルートフォルダ配下に`.mcp.json`を作成
+    - `postgresql://<ユーザー名>:<パスワード>@localhost:5432/<DB名>`で記述する
+    - 一部を環境変数にしたい場合は、`${}`で囲んで、Windows環境変数などに登録する
+```
+{
+  "mcpServers": {
+        "postgres": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@modelcontextprotocol/server-postgres",
+                "postgresql://postgres:${DEMO_DB_PASSWORD}@localhost:5432/demo"
+            ]
+        }
+  }
+}
+```
