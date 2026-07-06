@@ -18,3 +18,11 @@ TimmerTriggerは、スケジュール管理のために、AzureStorageが必要�
       - <img width="700" height="162" alt="image" src="https://github.com/user-attachments/assets/c15103dc-644c-4605-8194-7dd58b859fb7" />
     - `npx azurite`（Node.jsがあれば一時実行可）
     - Docker（mcr.microsoft.com/azure-storage/azuriteイメージ）
+
+### コーディング
+
+
+### 起動
+
+1. Azuriteの起動
+    - Ctrl + Shift + Pでコマンドパレットを開き、`Azurite:Start`を選択すると起動される
