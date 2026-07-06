@@ -106,7 +106,6 @@ Azure DevOps のmcpサーバーを利用して接続できるか確認して
 ```
 
 | 環境変数 | 値 | 説明 |
-
 |---|---|---|
 | `AZURE_DEVOPS_URL` | `https://dev.azure.com` | Azure DevOps のベース URL |
 | `AZURE_DEVOPS_COLLECTION` | `PGINNOV8` | 組織名 |
@@ -117,7 +116,6 @@ Azure DevOps のmcpサーバーを利用して接続できるか確認して
 
 
 | 症状 | 原因 | 対処 |
-
 |---|---|---|
 | `AZURE_DEVOPS_PAT is required` | 環境変数が未設定または未反映 | 手順2を実施し、VSCode を再起動 |
 | `Failed to find api location` | URL 設定が不正 | `.mcp.json` の `AZURE_DEVOPS_URL` と `AZURE_DEVOPS_COLLECTION` を確認 |
