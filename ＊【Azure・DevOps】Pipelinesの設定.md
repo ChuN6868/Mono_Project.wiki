@@ -457,11 +457,26 @@ stages:
 #      (https://github.com/microsoft/azure-pipelines-tasks/issues/11869)。
 #      そのため backend パイプラインと同様に Build(通常job) / Deploy(deployment job)
 #      の2ステージに分割している。
-#   2. デプロイ先の Function App が Flex Consumption プラン（Linux専用）のため
-#      AzureFunctionApp@2 タスクで appType: functionAppLinux /
-#      isFlexConsumption: true を指定している。
-#      Flex Consumption でない場合はこの2つの指定を外し、
-#      appType を functionApp に戻すこと。
+#   2. デプロイ先の Function App が Flex Consumption プラン（Linux専用）のため、
+#      デプロイには AzureFunctionApp@2 ではなく AzureCLI@2 +
+#      `az functionapp deployment source config-zip` を使用している。
+#      - AzureFunctionApp@2 (isFlexConsumption: true) は、実際にはコンテンツを
+#        反映せず接続確認だけで成功扱いになる既知の不具合がある
+#        (https://github.com/microsoft/azure-pipelines-tasks/issues/21032,
+#         https://github.com/microsoft/azure-pipelines-tasks/issues/21051)
+#      - `az functionapp deploy --type zip` は Flex Consumption では
+#        「Status Code: 415」で失敗する。Flex Consumption 向けにMicrosoft公式が
+#        案内しているのは `az functionapp deployment source config-zip` のため、
+#        そちらを使用すること。
+#        (https://learn.microsoft.com/azure/azure-functions/flex-consumption-how-to)
+#      Flex Consumption でない場合は、通常の AzureFunctionApp@2
+#      (appType: functionApp) に戻して問題ない。
+#   3. デプロイ前に `WEBSITE_RUN_FROM_PACKAGE` アプリ設定を削除している。
+#      この設定はFlex ConsumptionのSKUではサポートされておらず、残っていると
+#      "InvalidAppSettingsException" でZIPデプロイが失敗する。
+#      （初回のHelloWorldデプロイ時にVS Code拡張/Core Toolsなどが自動付与した
+#      ものと推測される。手動でPortalから削除しても良いが、再発防止のため
+#      毎回のデプロイ前に削除するステップとして組み込んでいる）
 # ============================================================
 
 trigger:
@@ -557,13 +572,38 @@ stages:
                     artifactName: $(ARTIFACT_NAME)
                     downloadPath: $(Pipeline.Workspace)
 
-                - task: AzureFunctionApp@2
-                  displayName: Azure Functions へデプロイ
+                - task: AzureCLI@2
+                  displayName: Flex Consumption非対応の WEBSITE_RUN_FROM_PACKAGE を削除
                   inputs:
                     azureSubscription: $(AZURE_SERVICE_CONNECTION)
-                    appType: functionAppLinux
-                    isFlexConsumption: true
-                    appName: $(FUNCTION_APP_NAME)
-                    resourceGroupName: $(RESOURCE_GROUP_NAME)
-                    package: $(Pipeline.Workspace)/$(ARTIFACT_NAME)/functions.zip
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      az functionapp config appsettings delete \
+                        --resource-group $(RESOURCE_GROUP_NAME) \
+                        --name $(FUNCTION_APP_NAME) \
+                        --setting-names WEBSITE_RUN_FROM_PACKAGE || true
+
+                - task: AzureCLI@2
+                  displayName: Azure Functions へデプロイ (az functionapp deployment source config-zip)
+                  inputs:
+                    azureSubscription: $(AZURE_SERVICE_CONNECTION)
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      echo "=== az cli version (upgrade前) ==="
+                      az version
+
+                      # config-zipがFlex ConsumptionでWEBSITE_RUN_FROM_PACKAGEを誤って
+                      # 要求する既知のリグレッションがCLIの特定バージョンで報告されているため、
+                      # デプロイ前に最新版へ上げて切り分ける
+                      az upgrade --yes --only-show-errors || echo "az upgrade に失敗しましたが処理を続行します"
+
+                      echo "=== az cli version (upgrade後) ==="
+                      az version
+
+                      az functionapp deployment source config-zip \
+                        --resource-group $(RESOURCE_GROUP_NAME) \
+                        --name $(FUNCTION_APP_NAME) \
+                        --src $(Pipeline.Workspace)/$(ARTIFACT_NAME)/functions.zip
 ```
