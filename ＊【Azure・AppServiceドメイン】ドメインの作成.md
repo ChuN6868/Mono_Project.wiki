@@ -31,7 +31,7 @@ TLD | 用途イメージ | 年額
 2. 基本タブ
     - サブスク、リソースグループを選択
     - 希望のドメイン名(例: example.com)を入力して空きを確認
-<img width="1206" height="859" alt="image" src="https://github.com/user-attachments/assets/eb7d47ae-0f5b-4429-8801-4a97d2cadd74" />
+<img width="600" height="420" alt="image" src="https://github.com/user-attachments/assets/eb7d47ae-0f5b-4429-8801-4a97d2cadd74" />
 
 3. 連絡先情報(WHOIS登録用)を入力。「プライバシー保護」は無料で有効化できるのでオン推奨
 4. 自動更新の有無を選択して購入(.com で年額 約12 USD)
