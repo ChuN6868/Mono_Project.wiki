@@ -2,4 +2,4 @@
 
 ## フォト
 
-- pngファイルの画素数を変更（[リンク]()）
+- pngファイルの画素数を変更（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Windows%E3%83%BB%E3%83%95%E3%82%A9%E3%83%88%E3%80%91png%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E7%94%BB%E7%B4%A0%E6%95%B0%E3%82%92%E5%A4%89%E6%9B%B4)）
