@@ -276,6 +276,6 @@ Azureの顔認証を行うサービス
 
 Azure内で、ドメインを取得することが可能
 
-- ドメインの作成（[リンク]()）
+- ドメインの作成（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBAppService%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%80%91%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%81%AE%E4%BD%9C%E6%88%90)）
   - ドメインの取得
   - 作成したドメインをWebAppsに紐づけ
