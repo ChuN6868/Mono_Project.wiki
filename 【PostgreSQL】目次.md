@@ -107,4 +107,4 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO ap
 
 ソート順などを適応する際に、何を基準にソートするか設定する箇所
 
-- 照合順序の基本情報（[リンク]()）
+- 照合順序の基本情報（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90PostgreSQL%E3%83%BB%E7%85%A7%E5%90%88%E9%A0%86%E5%BA%8F%E3%80%91%E5%9F%BA%E6%9C%AC%E6%83%85%E5%A0%B1)）
