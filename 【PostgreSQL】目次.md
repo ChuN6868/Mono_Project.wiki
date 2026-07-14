@@ -107,6 +107,8 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO ap
 
 ソート順などを適応する際に、何を基準にソートするか設定する箇所
 
+- 照合順序の基本情報（[リンク]()）
+
 AzurePortalでの確認手順
 1. AzurePortalのPostgresリソース > 設定 > データベース > 追加
     - <img width="437" height="268" alt="image" src="https://github.com/user-attachments/assets/de8b9222-96ed-4b26-9889-5b9d82768ca4" />
