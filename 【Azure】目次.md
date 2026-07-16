@@ -285,7 +285,17 @@ Azureの顔認証を行うサービス
 
 ## AI
 
-- それっぽい例をもとにしたAI使用例（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBAI%E3%80%91%E3%83%AA%E3%82%BD%E3%83%BC%E3%82%B9%E4%BD%BF%E7%94%A8%E4%BE%8B)）
+- リソースの種類
+  - AzureOpenAI
+  - AzureDocumentIntelligence
+    - ドキュメントの読み取り
+  - AzureAISearch
+    - SharePointなどの中に配置されたデータファイルをナレッジとしてAIで取得したい時使用
+  - MicrosoftFaundry
+    - 今どきはAIに関するナレッジはこのリソース一つで解決できる
+
+- 構築例
+  - それっぽい例をもとにしたAI使用例（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBAI%E3%80%91%E3%83%AA%E3%82%BD%E3%83%BC%E3%82%B9%E4%BD%BF%E7%94%A8%E4%BE%8B)）
 
 
 ## App Service ドメイン
