@@ -287,6 +287,7 @@ Azureの顔認証を行うサービス
 
 - リソースの種類
   - AzureOpenAI
+    - OpenAIのGPT系モデル（文章生成・対話・要約・画像理解など）を、Azureのセキュリティ・認証・リージョン管理の枠組みでAPI経由で使えるようにする
   - AzureDocumentIntelligence
     - ドキュメントの読み取り
   - AzureAISearch
