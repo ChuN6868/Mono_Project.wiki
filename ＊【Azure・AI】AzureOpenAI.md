@@ -36,3 +36,18 @@ Azure OpenAIを使用するには、リソース作成後にモデル（例：gp
 2. ヘッダーの「新しいFoundry」をOffにする
 <img width="185" height="41" alt="image" src="https://github.com/user-attachments/assets/1dfcb20d-57ad-4548-8f53-18dcb9fd7c60" />
 
+3. 作成したリソースが表示されているのでクリックする
+4. 左メニューから、共有リソース > デプロイ、を選択する
+5. モデルのデプロイ > 基本モデルをデプロイする、を選択する
+<img width="524" height="200" alt="image" src="https://github.com/user-attachments/assets/330dc6bc-4413-4d99-affa-4d9fe7f75dd6" />
+
+6. モデルを選択して、確認ボタンを押下
+    - 単なるAzureOpenAIリソースだけでは、ClaudeCode系のモデルは選択できない
+      - Foundryプラットフォーム経由でのみ選択できるらしい
+    - モデルの種類によって当然、数十倍～数百倍の単価差がある
+      - GPT-5-nanoが最安
+7. デプロイ設定の入力
+    - デプロイ名
+      - ここで付けた名前が、後でコードから呼び出す際の識別子となる
+    - デプロイの種類
+      - a
