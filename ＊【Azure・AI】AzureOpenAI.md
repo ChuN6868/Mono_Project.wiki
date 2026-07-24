@@ -62,8 +62,99 @@ Azure OpenAIを使用するには、リソース作成後にモデル（例：gp
 2. 「プレイグラウンドで開く」をクリック
 3. チャット欄で会話する
 
-## バックエンドアプリからのアクセス
+## バックエンドアプリ（SpringBoot）からのアクセス
 
 FEからアクセスすることはセキュリティの都合上ほぼない
 
-1. a
+1. `pom.xml`に下記を追加（propertiesに1行追加、dependencyManagementを新規作成、dependenciesに一つ追加）
+
+```xml
+	<properties>
+		<java.version>17</java.version>
+		<spring-ai.version>1.0.0</spring-ai.version> ←今回追加分
+	</properties>
+	<dependencyManagement> ←今回追加分
+		<dependencies>
+			<dependency>
+				<groupId>org.springframework.ai</groupId>
+				<artifactId>spring-ai-bom</artifactId>
+				<version>${spring-ai.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+	<dependencies>
+		<dependency> ←今回追加分
+			<groupId>org.springframework.ai</groupId>
+			<artifactId>spring-ai-starter-model-azure-openai</artifactId>
+		</dependency>
+		<その他dependency>
+                        ~~~
+		<その他/dependency>
+	</dependencies>
+```
+
+2. `application.properties`に下記を追加
+
+```properties
+# Azure OpenAI（キー・エンドポイント・デプロイ名は環境変数から読み込む。直接書かないこと）
+spring.ai.azure.openai.api-key=${AZURE_OPENAI_API_KEY}
+spring.ai.azure.openai.endpoint=${AZURE_OPENAI_ENDPOINT}
+spring.ai.azure.openai.chat.options.deployment-name=${AZURE_OPENAI_DEPLOYMENT_NAME}
+# gpt-5-nano等の一部モデルはtemperatureのデフォルト値(1)以外を受け付けないため明示指定
+spring.ai.azure.openai.chat.options.temperature=1.0
+```
+
+3. ControllerおよびServiceファイルを作成
+
+- controller.java
+
+```java
+package com.chun.backend_spring.feature.openai;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class OpenAiController {
+
+    private final OpenAiService openAiService;
+
+    public OpenAiController(OpenAiService openAiService) {
+        this.openAiService = openAiService;
+    }
+
+    @GetMapping("/api/ask")
+    public String ask(@RequestParam String question) {
+        return openAiService.ask(question);
+    }
+}
+```
+
+- service.java
+
+```java
+package com.chun.backend_spring.feature.openai;
+
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.stereotype.Service;
+
+@Service
+public class OpenAiService {
+
+    private final ChatClient chatClient;
+
+    public OpenAiService(ChatClient.Builder chatClientBuilder) {
+        this.chatClient = chatClientBuilder.build();
+    }
+
+    public String ask(String question) {
+        return chatClient.prompt()
+                .user(question)
+                .call()
+                .content();
+    }
+}
+```
