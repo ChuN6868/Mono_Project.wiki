@@ -158,3 +158,13 @@ public class OpenAiService {
     }
 }
 ```
+
+4. 環境変数に下記３つを追加
+
+- AZURE_OPENAI_API_KEY
+- AZURE_OPENAI_ENDPOINT
+  - この箇所は、`https://<リソース名>.openai.azure.com/`までで登録すること
+  - コピペするともう少し長いがそれは無視すること
+- AZURE_OPENAI_DEPLOYMENT_NAME
+
+<img width="856" height="513" alt="image" src="https://github.com/user-attachments/assets/5727b629-4a08-4eba-b5d6-acf4999cd4d6" />
