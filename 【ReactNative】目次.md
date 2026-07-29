@@ -52,7 +52,7 @@ npx expo start --tunnel
 
 ## エミュレータ
 
-- Xcode（[リンク]()）
+- Xcode（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90ReactNative%E3%83%BB%E3%82%A8%E3%83%9F%E3%83%A5%E3%83%AC%E3%83%BC%E3%82%BF%E3%80%91Xcode%E3%81%A7%E3%81%AE%E3%83%87%E3%83%90%E3%83%83%E3%82%B0)）
 - AndroidStudio
 - expo go
 
