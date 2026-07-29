@@ -4,6 +4,8 @@
 
 1. Xcodeでプロジェクトを開く
     - ios/FoodInventoryApp.xcworkspace をダブルクリックで開く(.xcodeprojではなく.xcworkspace)
+    - FoodInventoryApp(プロジェクトルートフォルダ)/ios/FoodInventoryApp.xcworkspace にある
+    - Finderで開く場合は、Finderの「移動」メニューから色々なフォルダを開くことができる
 
 2. Metroバンドラーを起動
     - ターミナルでプロジェクトルートに移動し実行:
