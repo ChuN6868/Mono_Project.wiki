@@ -52,6 +52,7 @@ npx expo start --tunnel
 
 ## エミュレータ
 
+- Xcode（[リンク]()）
 - AndroidStudio
 - expo go
 
