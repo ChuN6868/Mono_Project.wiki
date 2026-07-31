@@ -38,6 +38,14 @@ npx expo start --tunnel
 // iPhoneのカメラで読み取って起動するとアプリを起動できる
 ```
 
+### 純正のReactNativeのプロジェクト作成
+
+```cmd
+// プロジェクトの作成
+npx @react-native-community/cli init <プロジェクト名>
+
+```
+
 ### データ保存
 
 スマホアプリのデータの保存には下記の３タイプがある
