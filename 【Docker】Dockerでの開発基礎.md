@@ -15,7 +15,7 @@ $ docker-compose up
   * その後、「Windowsの機能の有効化または無効化」で下記にチェックをして再起動
     * Hyper-V
     * 仮想マシンプラットフォーム
-    * Windows Subsystem for Linux
+    * Windows Subsystem for Linux（Linux用Windowsサブシステム、と言う名前かも）
 3. Docker Compose
   * 大抵の場合Docker Desktopに組み込まれている
 
