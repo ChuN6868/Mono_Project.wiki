@@ -42,7 +42,10 @@ npx expo start --tunnel
 
 ```cmd
 // プロジェクトの作成
+// プロジェクト名にハイフンは使えない
 npx @react-native-community/cli init <プロジェクト名>
+
+// @react-native-community/cli というパッケージが無ければ
 
 ```
 
