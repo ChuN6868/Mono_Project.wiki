@@ -16,6 +16,7 @@ $ docker-compose up
     * Hyper-V
     * 仮想マシンプラットフォーム
     * Windows Subsystem for Linux（Linux用Windowsサブシステム、と言う名前かも）
+  * 再起動後、DockerDesktopを起動するとWSLのインストールが求められるのでインストール（案内が出るのでEnter）
 3. Docker Compose
   * 大抵の場合Docker Desktopに組み込まれている
 
