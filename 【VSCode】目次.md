@@ -20,6 +20,8 @@
 2. 「既定のプロファイルの選択」を押下
 3. 任意のシェルを選択
 
+※PowerShellを選択し、MicrosoftStoreから最新版をダウンロードしておけば予測入力ができる（[参考](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Windows%E3%80%91%E7%9B%AE%E6%AC%A1#power-shell)）
+
 ## その他
 
 - VSCodeが不調時の対応（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90VSCode%E3%80%91%E4%B8%8D%E8%AA%BF%E6%99%82%E3%81%AE%E5%AF%BE%E5%BF%9C)）
