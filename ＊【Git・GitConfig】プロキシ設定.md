@@ -12,7 +12,7 @@
 範囲 | 対象 | 保存先ファイル（Windows） | 設定方法
 -- | -- | -- | --
 system | PC上の全ユーザー | `C:\Program Files\Git\etc\gitconfig` | `git config --system ...`
-global | 現在のユーザーの全リポジトリ | `C:\Users<ユーザー名>.gitconfig` | `git config --global ...`
+global | 現在のユーザーの全リポジトリ | `C:\Users\<ユーザー名>\.gitconfig` | `git config --global ...`
 local | 現在のリポジトリだけ | `<リポジトリ>.git\config` | `git config ...`
 worktree | 特定の作業ツリー | `<リポジトリ>.git\config.worktree` など | `git config --worktree ...`
 
