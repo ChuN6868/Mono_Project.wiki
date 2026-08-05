@@ -13,4 +13,4 @@
 
 ## 手順
 
-1. https://dev.azure.com、もしくはAzurePortal側からDevOpsにアクセスする
+1. DevOpsの[URL](https://dev.azure.com)、もしくはAzurePortal側からDevOpsにアクセスする
