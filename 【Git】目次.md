@@ -7,7 +7,7 @@
 
 ## Git Config
 
-- プロキシ設定（[リンク]()）
+- プロキシ設定（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Git%E3%83%BBGitConfig%E3%80%91%E3%83%97%E3%83%AD%E3%82%AD%E3%82%B7%E8%A8%AD%E5%AE%9A)）
 
 ## コミット
 
