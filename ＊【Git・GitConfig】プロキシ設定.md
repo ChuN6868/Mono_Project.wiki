@@ -9,12 +9,12 @@
   - `git config`の設定範囲は主に以下の4段階で、設定が重複した場合は、より範囲の狭い設定が優先される。
   - 全リポジトリに一括で適用でき、かつ他ユーザーにも影響しないことから、`global`が一般的に採用される。
 
-範囲 | 対象 | 一般的な用途
--- | -- | --
-system | PC上の全ユーザー | 管理者が全員に共通設定
-global | 現在のユーザーの全リポジトリ | 個人の標準設定
-local | 現在のリポジトリ | 特定プロジェクトだけの設定
-worktree | 特定の作業ツリー | 複数worktree利用時の特殊用途
+範囲 | 対象 | 保存先ファイル（Windows） | 設定方法
+-- | -- | -- | --
+system | PC上の全ユーザー | `C:\Program Files\Git\etc\gitconfig` | `git config --system ...`
+global | 現在のユーザーの全リポジトリ | `C:\Users<ユーザー名>.gitconfig` | `git config --global ...`
+local | 現在のリポジトリだけ | `<リポジトリ>.git\config` | `git config ...`
+worktree | 特定の作業ツリー | `<リポジトリ>.git\config.worktree` など | `git config --worktree ...`
 
 ## 設定手順
 
