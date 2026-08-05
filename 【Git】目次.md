@@ -7,6 +7,17 @@
 
 ## Git Config
 
+- 設定範囲
+  - `git config`の設定範囲は主に以下の4段階で、設定が重複した場合は、より範囲の狭い設定が優先される。
+  - 全リポジトリに一括で適用でき、かつ他ユーザーにも影響しないことから、`global`が一般的に採用される。
+
+範囲 | 対象 | 保存先ファイル（Windows） | 設定方法
+-- | -- | -- | --
+system | PC上の全ユーザー | `C:\Program Files\Git\etc\gitconfig` | `git config --system ...`
+global | 現在のユーザーの全リポジトリ | `C:\Users\<ユーザー名>\.gitconfig` | `git config --global ...`
+local | 現在のリポジトリだけ | `<リポジトリ>.git\config` | `git config ...`
+worktree | 特定の作業ツリー | `<リポジトリ>.git\config.worktree` など | `git config --worktree ...`
+
 - プロキシ設定（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Git%E3%83%BBGitConfig%E3%80%91%E3%83%97%E3%83%AD%E3%82%AD%E3%82%B7%E8%A8%AD%E5%AE%9A)）
 
 ## コミット
