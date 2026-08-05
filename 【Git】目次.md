@@ -19,7 +19,7 @@ local | 現在のリポジトリだけ | `<リポジトリ>.git\config` | `git c
 worktree | 特定の作業ツリー | `<リポジトリ>.git\config.worktree` など | `git config --worktree ...`
 
 - プロキシ設定（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Git%E3%83%BBGitConfig%E3%80%91%E3%83%97%E3%83%AD%E3%82%AD%E3%82%B7%E8%A8%AD%E5%AE%9A)）
-- ユーザー情報（[リンク]()）
+- ユーザー情報（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Git%E3%83%BBGitConfig%E3%80%91%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E6%83%85%E5%A0%B1)）
 
 ## コミット
 
