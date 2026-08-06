@@ -45,7 +45,11 @@ npx expo start --tunnel
 // プロジェクト名にハイフンは使えない
 npx @react-native-community/cli init <プロジェクト名>
 
-// @react-native-community/cli というパッケージが無ければ
+// npxが、@react-native-community/cli というパッケージをglobalとプロジェクト内で探し、無ければ一時的にキャッシュにCLIをダウンロードする
+// →yで良い
+
+// CocoaPods（iOS用の依存関係管理ツール）のインストール確認がされる
+// →Xcodeが入っているならy、入っていなくてAndroid用ならn
 
 ```
 
