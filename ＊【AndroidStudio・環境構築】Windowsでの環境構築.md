@@ -4,3 +4,14 @@
 
 # 概要
 
+## 手順
+
+1. 公式サイトへアクセスし、ダウンロードボタンを押下（[リンク](https://developer.android.com/studio?hl=ja)）
+2. exeファイルを開いてボタンポチポチで設定をしていく
+    - Choose Components画面
+      - Android Studioはチェック
+      - Android Virtual Deviceはエミュレーターを使うならチェック
+    - Install Location
+      - 規定値のままでよい
+    - Start Menu Folder
+      - 規定値のままでよい
