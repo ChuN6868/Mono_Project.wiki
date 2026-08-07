@@ -4,7 +4,7 @@
 
 # 概要
 
-## 手順
+## インストール手順
 
 1. 公式サイトへアクセスし、ダウンロードボタンを押下（[リンク](https://developer.android.com/studio?hl=ja)）
 2. exeファイルを開いてボタンポチポチで設定をしていく
@@ -15,3 +15,16 @@
       - 規定値のままでよい
     - Start Menu Folder
       - 規定値のままでよい
+
+## 初回設定手順
+
+3. インストールしたAndroid Studioアプリを開く
+4. 何か出るので、「Don't send」を選択
+5. Install Type
+    - Customを選択
+6. SDK Components Setup
+    - そのままNext
+7. Verify Settings
+    - 内容に問題がなければNext
+8. License Agreement
+    - Acceptを選択してNext
