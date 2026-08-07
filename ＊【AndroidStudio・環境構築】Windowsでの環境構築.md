@@ -27,4 +27,5 @@
 7. Verify Settings
     - 内容に問題がなければNext
 8. License Agreement
-    - Acceptを選択してNext
+    - Acceptを選択してNext（ダウンロードが開始）
+9. 完了したら、「Finish」を押下
