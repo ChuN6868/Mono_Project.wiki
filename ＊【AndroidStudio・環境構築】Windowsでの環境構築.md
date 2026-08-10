@@ -29,3 +29,11 @@
 8. License Agreement
     - Acceptを選択してNext（ダウンロードが開始）
 9. 完了したら、「Finish」を押下
+
+## 環境変数の設定
+
+10. 環境変数を開き、下記のパスを通す
+    - 変数：
+      - ANDROID_HOME
+    - 値：
+      - C:\Users\<ユーザー名>\AppData\Local\Android\Sdk
