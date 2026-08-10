@@ -53,6 +53,17 @@ npx @react-native-community/cli init <プロジェクト名>
 
 ```
 
+### Expoと純正の違い
+
+観点 | create-expo-app | RN Community CLI init
+-- | -- | --
+ネイティブフォルダ (android/ios) | なし(prebuildで後生成) | 最初から生成
+ルーティング | expo-router 同梱 (src/app/) | 未同梱、App.tsx単体
+エントリーポイント | expo-router/entry | index.js → App.tsx
+設定の中心 | app.json | android/・ios/内の各種設定ファイル
+ビルド方法 | expo start / EAS Build | Gradle / Xcode を直接使用
+追加ファイル | AGENTS.md, .claude/(AIエージェント向け) | なし
+
 ### データ保存
 
 スマホアプリのデータの保存には下記の３タイプがある
