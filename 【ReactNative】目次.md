@@ -12,9 +12,13 @@
 
 →今回はReactNative＋Expoの組み合わせを前提とする
 
-## Expo
+## Expoと純正のReactiNativeでできることの違い
 
 - Expoで実装できる範囲（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90ReactNative%E3%83%BBExpo%E3%80%91%E5%AE%9F%E8%A3%85%E3%81%A7%E3%81%8D%E3%82%8B%E7%AF%84%E5%9B%B2)）
+
+## 開発の仕組み
+
+- Metroサーバーとは（未作成）
 
 ## 環境構築
 
