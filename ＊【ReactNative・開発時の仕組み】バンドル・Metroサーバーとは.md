@@ -44,3 +44,19 @@ iOSアプリのビルドにはXcodeが必要となってしまうためWindows�
 
 同じ条件（Windows × iPhone）でも、Expo Goを使用するとiOSアプリのデバッグをすることができる。<br>
 これは、「Expo Go」というすでにビルドされたアプリをAppleStoreから用意することができているため、ExpoGoがバンドルを受け取り、実行できるからである。
+
+## コマンドとの対応
+
+- Metroサーバーの起動
+  - Expoの場合：
+    - `npx expo start`：Expo GO/Development Build向けにMetroを起動
+    - `npx expo start --go`：Expo Goで使う前提でMetroを起動
+    - `npx expo start --dev-client`：Development Build向けにMetroを起動
+    - `npx expo start --android`：Metro起動＋Androidエミュレーターで開く
+    - `npx expo start --ios`：Metro起動＋iOSシミュレーターで開く（Mac必要）
+    - `npx expo run:android`：Androidアプリをビルド後、Metroも起動
+    - `npx expo run:ios`：iOSアプリをビルド後、Metroも起動（Mac必要）
+  - ReactNativeCLIの場合：
+    - `npx react-native start`：Metroだけを単独で起動
+    - `npx react-native run-android`：Androidアプリをビルド後、Metroも起動
+    - `npx react-native run-ios`：iOSアプリをビルド後、Metroも起動（Mac必要）
