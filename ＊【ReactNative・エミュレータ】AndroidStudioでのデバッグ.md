@@ -19,4 +19,10 @@
 
 ### React Nativeアプリを実行
 
+#### 純正React Nativeの場合
+
 8. プロジェクトのルートフォルダで`npx react-native run-android`を実行する
+
+#### Expoの場合
+
+8. プロジェクトのルートフォルダで`npx expo start`を実行し、その後「a」ボタンを押下してAndroidでExpoを起動する
