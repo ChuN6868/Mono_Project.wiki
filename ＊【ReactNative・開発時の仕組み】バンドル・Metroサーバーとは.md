@@ -68,7 +68,7 @@ iOSアプリのビルドにはXcodeが必要となってしまうためWindows�
     - `npx expo start --dev-client`：Development Build向けにMetroを起動
     - `npx expo start --android`：Metro起動＋Androidエミュレーターで開く
     - `npx expo start --ios`：Metro起動＋iOSシミュレーターで開く（Mac必要）
-    - `npx expo run:android`：Androidアプリをビルド後、Metroも起動
+    - `npx expo run:android`：`android/`がなければ`prebuild`で生成し、GradleでAPKをビルド後、エミュレーターにインストールし、アプリを起動し、Metroも起動
     - `npx expo run:ios`：iOSアプリをビルド後、Metroも起動（Mac必要）
   - ReactNativeCLIの場合：
     - `npx react-native start`：Metroだけを単独で起動
