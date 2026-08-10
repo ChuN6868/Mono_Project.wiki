@@ -19,6 +19,20 @@
 
 ローカルのPC上で動作するものであり、JavaScriptやTypeScriptをバンドル（まとめる）し、それを開発用スマホアプリに送信するサーバー。
 
+### ビルドとは
+
+`ios/`・`android/`のソースコードから実行可能なアプリ（IPA／APK／AAB）に変換する作業のこと
+
+- 開発ビルドと本番ビルドで意味合いが少し異なるので注意
+  - 開発ビルド（Debug build）
+    - バンドルを内部に含めず、起動時にMetroから受け取る
+    - 開発中はコードを何回も書き換えるため、そのたびにアプリを作り直すのは非効率であるためバンドルをMetroから受け取る仕組みにしてある
+    - デバッグ用に使用
+  - 本番ビルド（Release build）
+    - バンドルを内部に含め、Metro不要でアプリ単体で動作する
+    - 本番アプリは単体で動作する必要があるため、Metroに接続せずとも動作するようにしてある
+    - ストア（iOS・Android）提出・配布用に使用
+
 ## デバッグ時のフロー
 
 デバッグするためには、下記3点が必要
@@ -60,3 +74,12 @@ iOSアプリのビルドにはXcodeが必要となってしまうためWindows�
     - `npx react-native start`：Metroだけを単独で起動
     - `npx react-native run-android`：Androidアプリをビルド後、Metroも起動
     - `npx react-native run-ios`：iOSアプリをビルド後、Metroも起動（Mac必要）
+
+- ネイティブプロジェクトの生成
+  - Expoの場合：
+    - `expo prebuild`：`ios/`・`android/`を生成・更新する
+    - `expo prebuild --clean`：既存の`ios/`・`android/`を削除して再生成する
+  - ReactNativeCLIの場合：
+    - 初回のプロジェクト作成時に生成されているため、該当なし
+
+- 
