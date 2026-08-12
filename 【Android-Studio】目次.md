@@ -17,7 +17,7 @@ Android StudioはこのAndroid SDKをGUIで一元管理できるものとなっ�
 -- | --
 Platform Tools | adb コマンドなど、PCとAndroid端末をやり取りする道具
 Build Tools | アプリをビルド(コンパイル)する道具
-Platforms(例: Android 16用) | 各Androidバージョン向けのAPI・ライブラリ
+Platforms(例: Android 16用) | 各Androidバージョン向けのAPI・ライブラリ（APIレベルと関連性がある）
 Emulator | PC上で仮想的にAndroidスマホを動かす機能
 NDK | C++などネイティブコードをコンパイルする道具
 
