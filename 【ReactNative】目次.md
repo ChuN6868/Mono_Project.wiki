@@ -143,11 +143,21 @@ AIを用いた結合テストの自動化についていつか調査
   - AndroidStudio付属なので、iOSの時は使えないのがデメリット
     - WindowsでもMacでもAndroidの操作をする分には問題なく動作する（らしい）
   - 画面情報をテキストベースではなく、スクショから読み取るため、デフォルトだと操作の一つ一つが非常に遅い
+    - 改善案１（uiautomator dump）
+      - 今開いているスマホ画面の情報をテキスト情報（.xml）としてエミュレータ内に一旦取得する
+        - `adb shell uiautomator dump`
+      - その後、それをpullコマンドでPC内に落とす
+        - `adb pull /sdcard/window_dump.xml ./window_dump.xml`
+      - 上記の操作を画面ごとに実行して読み込むようにプロンプトを作成すればxmlの情報で位置情報の精度が上がる
+      - ※ただ、画面ごとにこの処理をするのでは結局速さが速くなるのか不明
+    - 改善案２（mobile-mcp）
+      - 下記に別途記載
 - Maestro
   - モバイル専用のE2Eテストフレームワーク（単体のCLIツール）
   - WindowsでもMacでも動作するらしい
-- Mobile MCP
+- Mobile MCP（[リンク]()）
   - AI構造化ツールを提供する専用サーバープロセス
+  - Webアプリでいう、Playwright MCPのように使えるらしい
 
 項目 | adb直接操作(今回実演した方法) | Maestro | Mobile MCP(mobile-mcp等)
 -- | -- | -- | --
