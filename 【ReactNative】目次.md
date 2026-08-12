@@ -61,6 +61,7 @@ npx @react-native-community/cli init <プロジェクト名>
 // CocoaPods（iOS用の依存関係管理ツール）のインストール確認がされる
 // →Xcodeが入っているならy、入っていなくてAndroid用ならn
 
+// プロジェクト作成後にsrc/フォルダは存在しないため、必要に応じて作成していく
 ```
 
 ### Expoと純正の違い
