@@ -7,7 +7,9 @@
 
 ## 前提条件
 
-- 未調査
+- Node.js v20以上
+- Android Platform Tools(adb)
+- (iOSの場合)Xcode Command Line Tools
 
 ## 実装方法
 
