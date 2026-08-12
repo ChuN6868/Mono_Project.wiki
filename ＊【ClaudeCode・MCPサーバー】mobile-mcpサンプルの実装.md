@@ -15,17 +15,11 @@
 
 ```json
 {
-    "mcpServers": {
-        "playwr": {
-            "command": "npx",
-            "args": [
-                "@playwright/mcp@latest",
-                "--browser",
-                "msedge",
-                "--viewport-size",
-                "1280,720"
-            ]
-        }
+  "mcpServers": {
+    "mobile-mcp": {
+      "command": "npx",
+      "args": ["-y", "@mobilenext/mobile-mcp@latest"]
     }
+  }
 }
 ```
