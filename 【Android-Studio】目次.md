@@ -22,3 +22,18 @@ Emulator | PC上で仮想的にAndroidスマホを動かす機能
 NDK | C++などネイティブコードをコンパイルする道具
 
 Android SDKの中身に、ビルドツールやエミュレーターなどが含まれており、Android Studioはこれらのインストールやバージョン管理をGUIで分かりやすくしたものにすぎない（Android StudioがSDKそのものではない）
+
+## 画面操作
+
+### インストール済みSDK Platformsバージョン（APIレベル）の確認
+
+1. 「More Actions」>「SDK Manager」を開く
+2. 開くと、サイドバーの「Languages & Frameworks」>「Android SDK」が開かれているはず
+3. タブの中の「SDK Platforms」が選択されているはずなので、この画面から確認可能（チェックが入っていればインストール済み）
+
+### インストール済みNDKのバージョン確認
+
+1. 「More Actions」>「SDK Manager」を開く
+2. 開くと、サイドバーの「Languages & Frameworks」>「Android SDK」が開かれているはず
+3. タブを「SDK Tools」に切り替え、画面右下の「Show Package Details」にチェックを入れる（詳細が見れるようになる）
+4. 下の方にスクロールするとNDKの記載があり、この画面から確認可能（チェックが入っていればインストール済み）
