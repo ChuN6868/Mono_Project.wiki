@@ -155,7 +155,7 @@ AIを用いた結合テストの自動化についていつか調査
 - Maestro
   - モバイル専用のE2Eテストフレームワーク（単体のCLIツール）
   - WindowsでもMacでも動作するらしい
-- Mobile MCP（[リンク]()）
+- Mobile MCP（[参照](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90ClaudeCode%E3%80%91%E7%9B%AE%E6%AC%A1#mcp%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E8%BF%BD%E5%8A%A0%E6%89%8B%E9%A0%86)）
   - AI構造化ツールを提供する専用サーバープロセス
   - Webアプリでいう、Playwright MCPのように使えるらしい
 
