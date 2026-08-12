@@ -141,7 +141,8 @@ AIを用いた結合テストの自動化についていつか調査
     - AndroidStudioのエミュレーターでは動作した実績あり
     - Android実機でも動作するとのAI回答あり
   - AndroidStudio付属なので、iOSの時は使えないのがデメリット
-    - WindowsでもMacでもAndroidの操作をする分には問題なく動作する（らしい）
+    - WindowsでもMacでもAndroidの操作をする分には問題なく動作する
+  - Androidエミュレーター全般に言えるが、日本語入力に対応していないため、別途「ADBKeyBoard」をエミュレーターにインストールする必要がある（実機も同様）
   - 画面情報をテキストベースではなく、スクショから読み取るため、デフォルトだと操作の一つ一つが非常に遅い
     - 改善案１（uiautomator dump）
       - 今開いているスマホ画面の情報をテキスト情報（.xml）としてエミュレータ内に一旦取得する
@@ -158,6 +159,7 @@ AIを用いた結合テストの自動化についていつか調査
 - Mobile MCP（[参照](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90ClaudeCode%E3%80%91%E7%9B%AE%E6%AC%A1#mcp%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E8%BF%BD%E5%8A%A0%E6%89%8B%E9%A0%86)）
   - AI構造化ツールを提供する専用サーバープロセス
   - Webアプリでいう、Playwright MCPのように使えるらしい
+  - Androidエミュレーター全般に言えるが、日本語入力に対応していないため、別途「ADBKeyBoard」をエミュレーターにインストールする必要がある（実機も同様）
 
 項目 | adb直接操作(今回実演した方法) | Maestro | Mobile MCP(mobile-mcp等)
 -- | -- | -- | --
