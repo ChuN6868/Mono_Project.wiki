@@ -140,7 +140,8 @@ AIを用いた結合テストの自動化についていつか調査
   - ブラウザのPlaywrightMCPに近い挙動で、AIに具体的な作業を指示すると画面操作もスクショも自動でやってくれる
     - AndroidStudioのエミュレーターでは動作した実績あり
     - Android実機でも動作するとのAI回答あり
-  - 当然、Windows環境にしかないので、Macの時は使えないのが大きなデメリット
+  - AndroidStudio付属なので、iOSの時は使えないのがデメリット
+    - WindowsでもMacでもAndroidの操作をする分には問題なく動作する（らしい）
 - Maestro
   - モバイル専用のE2Eテストフレームワーク（単体のCLIツール）
   - WindowsでもMacでも動作するらしい
