@@ -278,3 +278,21 @@ eas build -p android
 - 参考
   - APIレベルは、ReactNativeのバージョンに紐づいて上がるため、下記のReactNativeのバージョンアップグレード方法が参考になる
     - [リンク](https://react-native-community.github.io/upgrade-helper/)
+
+## 補足
+
+### ADBKeyBoardの導入手順
+
+- ステップ1: ADBKeyboard.apk をダウンロード
+  - GitHub(senzhk/ADBKeyBoard)のリリースページから .apk ファイルを取得し、作業しているPC(Mac)にダウンロードします。
+- ステップ2: エミュレーター/実機へインストール
+  - adb install ADBKeyboard.apk
+  - ※インストール先はPCではなくエミュレーター(または実機)側です(前回説明した通り)。
+- ステップ3: IME(キーボード)として有効化
+  - adb shell ime enable com.android.adbkeyboard/.AdbIME
+- ステップ4: デフォルトの入力方式として設定
+  - adb shell ime set com.android.adbkeyboard/.AdbIME
+- ステップ5: 日本語テキストを送信
+  - adb shell am broadcast -a ADB_INPUT_TEXT --es msg 'こんにちは'
+- ステップ6: 動作確認
+  - エミュレーターの「設定」→「システム」→「言語と入力」を開き、ADBKeyBoardが一覧に追加されていることを確認できます(インストール自体の確認)。
