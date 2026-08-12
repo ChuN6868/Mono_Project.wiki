@@ -283,6 +283,8 @@ eas build -p android
 
 ### ADBKeyBoardの導入手順
 
+実際にはClaudeCodeにインストールを全部やってもらったので下記の操作はしていない
+
 - ステップ1: ADBKeyboard.apk をダウンロード
   - GitHub(senzhk/ADBKeyBoard)のリリースページから .apk ファイルを取得し、作業しているPC(Mac)にダウンロードします。
 - ステップ2: エミュレーター/実機へインストール
