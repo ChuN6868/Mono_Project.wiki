@@ -218,6 +218,7 @@ eas build -p android
 
 4. android/ フォルダを再生成する
     - `npx expo prebuild --clean`を実行し、app.json の設定内容が反映された新しい `android/app/build.gradle` を作り直す
+      - 反映されたかどうかは、`android/gradle.properties`のファイルの下の方を見れば更新後のバージョンが記載されている
 
 5. ビルドして動作確認
     - `npx expo run:android`
