@@ -222,3 +222,7 @@ eas build -p android
 6. (該当する場合)使用ライブラリのバージョンも確認
     - react-native や expo 自体が古いと、新しいAPIレベルに対応していないことがあります。
     - その場合は先に npx expo install --fix などでSDK自体をアップグレードする必要が出てきます。
+
+#### 純正ReactNativeの手順
+
+`app.json`(Expo設定)の仕組みがそもそも無いので、その場合は素直に `android/app/build.gradle` や `android/build.gradle` を直接編集して `compileSdk` / `targetSdkVersion` / `minSdkVersion` を書き換える、で問題ありません(このプロジェクトのように prebuild で上書きされる心配がないため)。
