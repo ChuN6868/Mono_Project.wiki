@@ -167,3 +167,58 @@ eas build -p android
 ```
 
 ## リリース
+
+いつか調査
+
+## バージョンアップ
+
+スマホアプリは定期的なバージョンアップが求められる（Apple StoreやMicrosort Storeから）
+
+### Android
+
+`android/`配下のファイルで設定値があるが、Expoの場合と純正ReactNativeの場合で更新方法が異なる。
+
+#### Expoの手順
+
+`android/`フォルダは`expo prebuild`が自動生成するものであり、何かの拍子で`npx expo prebuild --clean`が走ると、手で書き換えた内容は消えて、`node_modules/react-native`由来のデフォルト値に巻き戻される。<br>なので恒久的な変更は app.json(Expo設定)側に書く必要がある。
+
+1. expo-build-properties プラグインを導入する
+    - `npx expo install expo-build-properties`を実行
+      - Expoの公式プラグインで、Android/iOSのネイティブビルド設定をapp.json経由で上書きできるようにするもの
+
+2. app.json の plugins にAPIレベルを追記する
+
+```
+"plugins": [
+  "expo-router",
+  [
+    "expo-splash-screen",
+    { "backgroundColor": "#208AEF", "image": "./assets/images/splash-icon.png", "imageWidth": 76 }
+  ],
+  [
+    "expo-build-properties",
+    {
+      "android": {
+        "compileSdkVersion": 36,
+        "targetSdkVersion": 36,
+        "minSdkVersion": 24
+      }
+    }
+  ]
+]
+上げたい値だけをここに指定します。
+```
+
+3. 必要なSDK Platformをインストール
+    - 新しいAPIレベルのSDK PlatformがAndroid Studio SDK Managerに無ければ、事前にインストール。
+
+4. android/ フォルダを再生成する
+    - `npx expo prebuild --clean`を実行し、app.json の設定内容が反映された新しい `android/app/build.gradle` を作り直す
+
+5. ビルドして動作確認
+    - `npx expo run:android`
+      - 新しいAPIレベルで非推奨・削除されたAPIを使っていないか、ビルドエラー/警告をチェック
+      - 実機・エミュレーターでの動作確認(特に権限まわりや通知など、APIレベルごとに挙動が変わりやすい箇所)
+6. (該当する場合)使用ライブラリのバージョンも確認
+    - react-native や expo 自体が古いと、新しいAPIレベルに対応していないことがあります。
+    - その場合は先に npx expo install --fix などでSDK自体をアップグレードする必要が出てきます。
