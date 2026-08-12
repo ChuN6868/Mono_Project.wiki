@@ -135,6 +135,13 @@ npx @react-native-community/cli init <プロジェクト名>
 
 AIを用いた結合テストの自動化についていつか調査
 
+- adb
+  - Android SDK付属の標準CLIツール（PlatformTools）
+- Maestro
+  - モバイル専用のE2Eテストフレームワーク（単体のCLIツール）
+- Mobile MCP
+  - AI構造化ツールを提供する専用サーバープロセス
+
 ## ビルド
 
 スマホアプリは公開するためにビルドする必要がある。
