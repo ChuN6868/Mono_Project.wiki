@@ -229,4 +229,8 @@ eas build -p android
 
 #### 純正ReactNativeの手順
 
-`app.json`(Expo設定)の仕組みがそもそも無いので、その場合は素直に `android/app/build.gradle` や `android/build.gradle` を直接編集して `compileSdk` / `targetSdkVersion` / `minSdkVersion` を書き換える、で問題ありません(このプロジェクトのように prebuild で上書きされる心配がないため)。
+`app.json`(Expo設定)の仕組みがそもそも無いので、その場合は素直に `android/app/build.gradle` や `android/build.gradle` を直接編集して `compileSdk` / `targetSdkVersion` / `minSdkVersion` を書き換える、で問題ありません(このプロジェクトのように prebuild で上書きされる心配がないため)。<br>
+
+- 参考
+  - APIレベルは、ReactNativeのバージョンに紐づいて上がるため、下記のReactNativeのバージョンアップグレード方法が参考になる
+    - [リンク](https://react-native-community.github.io/upgrade-helper/)
