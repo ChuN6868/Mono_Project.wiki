@@ -13,7 +13,9 @@
 | Angular CLI      | 20.3.8（ltsではない） | 
 | Angular Material | Angular CLIにメジャーバージョンは揃える必要あり |
 
-Angular CLIの各バージョンで、サポートされているNodeのバージョンが決まっているため対応させること
+Angular CLIの各バージョンごとに、サポートされているNodeのバージョンが決まっているため対応させること<br>
+- angularとnodeのバージョンの互換性は下記ホームページにて確認できる  
+  - https://angular.jp/reference/versions
 
 ## Angular CLIについて
 
@@ -60,8 +62,6 @@ npm install -g @angular/cli
 ng version
 // 最新のangular/cliが表示される
 ```
-また、angularとnodeのバージョンの互換性は下記ホームページにて確認できる  
-https://angular.jp/reference/versions
 
 ## Angularプロジェクト作成
 ```cmd
