@@ -1,3 +1,7 @@
+[Angular目次](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Angular%E3%80%91%E7%9B%AE%E6%AC%A1)
+
+---
+
 # 単体テストの並列化
 AIの普及により、テストコードの行数が増えていく傾向にある。<br>
 CI等で再帰的にテストコードを実行すると実行時間も考慮する必要が出てくる。<br>
