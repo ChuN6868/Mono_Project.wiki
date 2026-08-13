@@ -67,7 +67,8 @@ npm install -g @angular/cli
 
 ng new <プロジェクト名> --standalone
 // --standaloneフラグを付けることで、従来のAppModuleを使わずに、コンポーネント単体で動かすモダン構成になる
-// この構成はAngular v17以降の推奨構成
+// このstandalone構成はAngular v17以降の推奨構成
+// →Angular v19からはデフォルトでstandaloneがtrueらしいので、このオプションは書いても書かなくてもどっちでもOK
 // 今回はプロジェクト名は「FE-Angular」
 // スタイルシートはCSS、Server-Side RenderingはNoを選択
 // angularのバージョンが20系だとその他になんとかzoneや使用するAIを聞かれたが一旦No
