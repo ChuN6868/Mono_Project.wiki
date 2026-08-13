@@ -1,3 +1,7 @@
+[Angular目次](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Angular%E3%80%91%E7%9B%AE%E6%AC%A1)
+
+---
+
 非同期処理の場合は適切にasyncやawaitを使う必要が出てくる。
 
 どんなメソッドだと非同期処理になるのか？
