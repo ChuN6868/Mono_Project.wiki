@@ -2,6 +2,8 @@
 
 それぞれの目次へのリンクをここでまとめる
 
+---
+
 ## OS系
 
 ### Windows
@@ -17,6 +19,9 @@
 
 ### VSCode
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90VSCode%E3%80%91%E7%9B%AE%E6%AC%A1)
+
+### AndroidStudio
+[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Android-Studio%E3%80%91%E7%9B%AE%E6%AC%A1)
 
 ### Azure
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Azure%E3%80%91%E7%9B%AE%E6%AC%A1)
@@ -43,6 +48,8 @@
 ### React Native
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90ReactNative%E3%80%91%E7%9B%AE%E6%AC%A1)
 
+---
+
 ## DB系
 
 ### PostgreSQL
@@ -51,20 +58,29 @@
 ### A5SQL
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90A5SQL%E3%80%91%E7%9B%AE%E6%AC%A1)
 
-## Prisma
+### Prisma
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Prisma%E3%80%91%E7%9B%AE%E6%AC%A1)
 
-## プロジェクト立ち上げ
+---
+
+## プロジェクト系
+
+### プロジェクト立ち上げ
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E7%AB%8B%E3%81%A1%E4%B8%8A%E3%81%92%E3%80%91%E7%9B%AE%E6%AC%A1)
 
-## ClaudeCode
+---
+
+## AI系
+
+### ClaudeCode
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90ClaudeCode%E3%80%91%E7%9B%AE%E6%AC%A1)
 
-## AndroidStudio
-[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Android-Studio%E3%80%91%E7%9B%AE%E6%AC%A1)
+---
 
 ## スライド
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89%E3%80%91%E7%9B%AE%E6%AC%A1)
+
+---
 
 ## 目次未作成項目一覧
 
