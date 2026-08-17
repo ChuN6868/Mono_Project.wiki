@@ -7,6 +7,12 @@
 
 MSDN（Microsoft Developer Network）というもので調べるのが良いらしい
 
+## AzurePortalかAzureCLIか
+
+- Azureの操作は、GUIで操作する「AzurePortal」か、CLIで操作する「AzurePortal」の二択
+  - 基本的にはAzurePortalだけ触って操作できれば問題ないが、操作をスクリプト化したいなどの話であればAzureCLIの導入も検討
+    - AzureCLIのインストール（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBCLI%E3%80%91AzureCLI%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)）
+
 ## Entra ID
 
 - Entra IDの基本（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBEntra-ID%E3%80%91EntraID%E3%81%AE%E5%9F%BA%E6%9C%AC)）
