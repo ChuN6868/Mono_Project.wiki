@@ -7,11 +7,23 @@
 ## OS系
 
 ### Windows
-
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Windows%E3%80%91%E7%9B%AE%E6%AC%A1)
 
 ### Mac
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/【Mac】目次)
+
+---
+
+## インフラ系
+
+### Azure
+[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Azure%E3%80%91%E7%9B%AE%E6%AC%A1)
+
+### AWS
+[未作成]()
+
+### Docker
+[リンク]()
 
 ---
 
@@ -23,12 +35,10 @@
 ### AndroidStudio
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Android-Studio%E3%80%91%E7%9B%AE%E6%AC%A1)
 
-### Azure（DevOpsもここに含む）
-
+### Azure DevOps
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Azure%E3%80%91%E7%9B%AE%E6%AC%A1)
 
 ### GitHub
-
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90GitHub%E3%80%91%E7%9B%AE%E6%AC%A1)
 
 ### Microsoftアカウント
