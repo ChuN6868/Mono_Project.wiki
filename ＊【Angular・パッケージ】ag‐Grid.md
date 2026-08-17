@@ -1,5 +1,8 @@
 # 概要
-angularやreactなど幅広いフレームワークで使用可能なテーブル作成用のライブラリ
+
+- JavaScriptを使用していれば導入可能なテーブル作成用のライブラリ
+- Angularでも、Reactでも、Vueでも、素のJavaScriptでもどれでも使用可能
+  - ここではAngular用の導入手順をまとめる
 
 ## インストール方法
 package.jsonおよびpackage.lock.jsonに記載されれば完了
