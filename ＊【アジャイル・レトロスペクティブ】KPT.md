@@ -1,8 +1,13 @@
-# レトロスペクティブ
+[アジャイル目次](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90%E3%82%A2%E3%82%B8%E3%83%A3%E3%82%A4%E3%83%AB%E3%80%91%E7%9B%AE%E6%AC%A1)
+
+---
+
+# 概要
+
 ここに記載している内容はすべて主観なので正式なドキュメントではない
 
 ## KPTによる方法
-Keep, Problem, Tryを用いて次のActionを決める手法。<br>
+Keep, Problem, Tryを用いて次のActionを決める手法
 
 ### 良いと思われる方法
 1. KeepとProblemを全員で書きだす
