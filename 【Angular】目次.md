@@ -4,11 +4,6 @@
 - フォルダ構成のベストプラクティス（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Angular%E3%83%BB%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%80%91%E3%83%95%E3%82%A9%E3%83%AB%E3%83%80%E6%A7%8B%E6%88%90%E3%81%AE%E3%83%99%E3%82%B9%E3%83%88%E3%83%97%E3%83%A9%E3%82%AF%E3%83%86%E3%82%A3%E3%82%B9)）
 - ng generateコマンドの使い方（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Angular%E3%83%BB%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%80%91ng-generate%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89)）
 
-## Angular Material
-
-- Angular Materialの使用方法（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Angular%E3%83%BBAngularMaterial%E3%80%91%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95)）
-- Angular MaterialのCSSスタイルを上書き（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Angular%E3%83%BBAngularMaterial%E3%80%91Angular-Material%E3%81%AE%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%82%92%E4%B8%8A%E6%9B%B8%E3%81%8D)）
-
 ## guard
 
 - 実装方法（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Angular%E3%83%BBguard%E3%80%91%E5%AE%9F%E8%A3%85%E6%96%B9%E6%B3%95)）
@@ -38,6 +33,9 @@ npmはNode Package Managerの略称であり、`npm install`系のコマンド�
   - PWAは、Webアプリなのにスマホアプリみたいに見えて・使えるようにする仕組み
   - `ng add @angular/pwa`だけでかなり自動でPWA化できる（かなり楽）
 - ag-Grid（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Angular%E3%83%BB%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E3%80%91ag%E2%80%90Grid)）
+- Angular Material
+  - Angular Materialの使用方法（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Angular%E3%83%BBAngularMaterial%E3%80%91%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95)）
+  - Angular MaterialのCSSスタイルを上書き（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Angular%E3%83%BBAngularMaterial%E3%80%91Angular-Material%E3%81%AE%E3%82%B9%E3%82%BF%E3%82%A4%E3%83%AB%E3%82%92%E4%B8%8A%E6%9B%B8%E3%81%8D)）
 
 ## 実装例
 
