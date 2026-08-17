@@ -15,10 +15,10 @@ https://www.figma.com/ja-jp/pricing/?fuid=1265206735708042946
 <img width="590" height="140" alt="image" src="https://github.com/user-attachments/assets/a87e7fd2-5a05-4c8e-8245-1bf507c688d0" />
 
 2. プロンプトに対して、参考となる画像やコメントを入力する
-<img width="900" height="350" alt="image" src="https://github.com/user-attachments/assets/9924f808-d844-43ce-8e29-1db490665c38" />
+<img width="800" height="350" alt="image" src="https://github.com/user-attachments/assets/9924f808-d844-43ce-8e29-1db490665c38" />
 
 3. Figmaデザインが生成される
-<img width="900" height="350" alt="image" src="https://github.com/user-attachments/assets/75766909-8038-4168-9d38-c203634ac5eb" />
+<img width="800" height="350" alt="image" src="https://github.com/user-attachments/assets/75766909-8038-4168-9d38-c203634ac5eb" />
 
 4. 右上に、「デザインをコピー」のアイコンがあるのでそちらを押下
 5. Figmaデザインの作成画面で張り付けると表示される（devモードだと張れないので注意）
