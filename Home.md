@@ -11,17 +11,23 @@
 ### Mac
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/【Mac】目次)
 
-## VSCode
+---
+
+## ソフトウェア系
+
+### VSCode
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90VSCode%E3%80%91%E7%9B%AE%E6%AC%A1)
 
-## Azure
+### Azure
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Azure%E3%80%91%E7%9B%AE%E6%AC%A1)
 
-## Microsoftアカウント
+### Microsoftアカウント
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Microsoft%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%80%91%E7%9B%AE%E6%AC%A1)
 
-## Git
+### Git
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Git%E3%80%91%E7%9B%AE%E6%AC%A1)
+
+---
 
 ## プログラミング言語系
 
