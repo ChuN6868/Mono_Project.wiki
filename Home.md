@@ -1,8 +1,15 @@
 # Home
 
-## Windows
+それぞれの目次へのリンクをここでまとめる
+
+## OS系
+
+### Windows
 
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Windows%E3%80%91%E7%9B%AE%E6%AC%A1)
+
+### Mac
+[リンク](https://github.com/ChuN6868/Mono_Project/wiki/【Mac】目次)
 
 ## VSCode
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90VSCode%E3%80%91%E7%9B%AE%E6%AC%A1)
@@ -16,22 +23,26 @@
 ## Git
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Git%E3%80%91%E7%9B%AE%E6%AC%A1)
 
-## Angular
+## プログラミング言語系
+
+### Angular
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Angular%E3%80%91%E7%9B%AE%E6%AC%A1)
 
-## React
+### React
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90React%E3%80%91%E7%9B%AE%E6%AC%A1)
 
-## Spring Boot
+### Spring Boot
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Spring-boot%E3%80%91%E7%9B%AE%E6%AC%A1)
 
-## React Native
+### React Native
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90ReactNative%E3%80%91%E7%9B%AE%E6%AC%A1)
 
-## PostgreSQL
+## DB系
+
+### PostgreSQL
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90PostgreSQL%E3%80%91%E7%9B%AE%E6%AC%A1)
 
-## A5SQL
+### A5SQL
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90A5SQL%E3%80%91%E7%9B%AE%E6%AC%A1)
 
 ## Prisma
@@ -39,9 +50,6 @@
 
 ## プロジェクト立ち上げ
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E7%AB%8B%E3%81%A1%E4%B8%8A%E3%81%92%E3%80%91%E7%9B%AE%E6%AC%A1)
-
-## Mac
-[リンク](https://github.com/ChuN6868/Mono_Project/wiki/【Mac】目次)
 
 ## ClaudeCode
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90ClaudeCode%E3%80%91%E7%9B%AE%E6%AC%A1)
