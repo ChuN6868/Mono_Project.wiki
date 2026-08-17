@@ -111,5 +111,5 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT USAGE, SELECT ON SEQUENCES TO ap
 
 ## SQL
 
-- テーブルのリセット（[リンク]()）
+- テーブルのリセット（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90PostgreSQL%E3%83%BBSQL%E3%80%91%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E3%81%AE%E3%83%AA%E3%82%BB%E3%83%83%E3%83%88)）
   - テーブルデータの全消去とシーケンスのリセット
