@@ -11,4 +11,4 @@
 
 ## その他
 
-- APIキーの取得（[リンク]()）
+- APIキーの取得（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Figma%E3%83%BB%E3%81%9D%E3%81%AE%E4%BB%96%E3%80%91API%E3%82%AD%E3%83%BC%E3%81%AE%E5%8F%96%E5%BE%97)）
