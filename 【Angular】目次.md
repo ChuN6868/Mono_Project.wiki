@@ -28,14 +28,16 @@ ngOnDestroy | 破棄時（1回） | subscribeの解除（unsubscribe）、タイ
 
 ## getterプロパティ
 
-## Angularパッケージまとめ
+## パッケージ
 
-`npm install`系のコマンドでpackage.jsonに書き込むもので、おすすめを書きだす
+npmはNode Package Managerの略称であり、`npm install`系のコマンドでインストールできる単位がパッケージである。<br>
+インストールされたパッケージはpackage.jsonに書き込まれる。<br>
+ここではパッケージのおすすめをまとめる。
 
-### PWA（Progressive Web App）
-PWAは、Webアプリなのにスマホアプリみたいに見えて・使えるようにする仕組み
-
-* ng add @angular/pwa だけでかなり自動でPWA化できる（かなり楽）
+- PWA（Progressive Web App）
+  - PWAは、Webアプリなのにスマホアプリみたいに見えて・使えるようにする仕組み
+  - `ng add @angular/pwa`だけでかなり自動でPWA化できる（かなり楽）
+- ag-Grid（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Angular%E3%83%BB%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E3%80%91ag%E2%80%90Grid)）
 
 ## 実装例
 
