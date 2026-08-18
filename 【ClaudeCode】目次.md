@@ -29,7 +29,7 @@ Proプランを月額で購入するパターンを例にする
   - Playwrightサンプル（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90ClaudeCode%E3%83%BBMCP%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E3%80%91Playwright%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB%E3%81%AE%E5%AE%9F%E8%A3%85)）
   - mobile-mcpのサンプル（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90ClaudeCode%E3%83%BBMCP%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E3%80%91mobile-mcp%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB%E3%81%AE%E5%AE%9F%E8%A3%85)）
 
-- Miroの追加
+- Miroの追加（まだ正常に動作したことない）
 
 1. PowerShellなどで`npm install -g @anthropic-ai/claude-code`を実行
 2. `claude`を実行
