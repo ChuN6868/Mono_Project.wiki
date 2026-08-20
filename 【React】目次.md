@@ -1,6 +1,6 @@
 # 概要
 
-SPAで動作するフロントエンド用のフレームワーク
+SPA（Single Page Application）で動作するフロントエンド用のフレームワーク
 
 ## 環境構築(create-viteを使用した場合→jsxの拡張子になる)
 
