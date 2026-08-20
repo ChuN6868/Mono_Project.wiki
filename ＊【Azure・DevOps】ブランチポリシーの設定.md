@@ -1,14 +1,18 @@
-# DevOpsやGitHubが持つ機能
+# 概要
+
+- mainブランチへの直プッシュを禁止して、mainブランチを保護するのが一般的に必要な設定である
+- 今回はDevOpsでの設定方法だが、GitHubでも同じような設定があるはず
 
 ## 直接mainブランチへのpush禁止
-設定方法は不明だが、DevOps上で設定をすることができる。  
-もしpushしてもエラーが出る。
+
+もしmainブランチに直接pushしても、エラーが出るようにDevOps上で設定をすることができる。
 
 ## mainブランチの削除禁止
 super userなどはmainブランチも消すことが出来てしまう。  
 ただ、これはsuper userであっても消せないようにするのが望ましい。
 
 ## DevOpsでのブランチポリシー設定
+
 1. DevOps左下の歯車アイコンをクリック
 2. Repos > Repositories を選択
 3. All Repositoriesから対象のリポジトリを選択
@@ -28,4 +32,4 @@ super userなどはmainブランチも消すことが出来てしまう。
 
 ## DevOpsでのブランチセキュリティ設定
 上記ブランチポリシー設定の右タブにある
-<img width="1433" height="488" alt="image" src="https://github.com/user-attachments/assets/09035bd2-f66b-4541-9a45-7e14553b7374" />
+<img width="700" height="240" alt="image" src="https://github.com/user-attachments/assets/09035bd2-f66b-4541-9a45-7e14553b7374" />
