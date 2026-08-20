@@ -95,6 +95,9 @@
 ### ドキュメント作成
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E4%BD%9C%E6%88%90%E3%80%91%E7%9B%AE%E6%AC%A1)
 
+### コンサル
+[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90%E3%82%B3%E3%83%B3%E3%82%B5%E3%83%AB%E3%80%91%E7%9B%AE%E6%AC%A1)
+
 ---
 
 ## AI系
