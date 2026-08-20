@@ -37,6 +37,8 @@ MSDN（Microsoft Developer Network）というもので調べるのが良いら�
 - Boardsの設定（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBDevOps%E3%80%91Boards%E3%81%AE%E8%A8%AD%E5%AE%9A)）
 - Reposの設定（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBDevOps%E3%80%91Repos%E3%81%AE%E8%A8%AD%E5%AE%9A)）
 - Pipelinesの設定（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBDevOps%E3%80%91Pipelines%E3%81%AE%E8%A8%AD%E5%AE%9A)）
+- ブランチポリシーの設定（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Azure%E3%83%BBDevOps%E3%80%91%E3%83%96%E3%83%A9%E3%83%B3%E3%83%81%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC%E3%81%AE%E8%A8%AD%E5%AE%9A)）
+  - mainブランチへの直プッシュの禁止設定
 
 ## パイプライン
 
