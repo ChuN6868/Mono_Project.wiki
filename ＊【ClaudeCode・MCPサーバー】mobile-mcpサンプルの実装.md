@@ -63,5 +63,6 @@ mobile-mcpを使用できるか、動作確認をして。
   - 対処方法
     - 代わりに、devicekit-androidというツールをAndroid端末にインストールした
       - 提供元は、Mobile Next HQ, Inc.という会社であり、実在する会社ではある（[Github組織](https://github.com/mobile-next)）
-      - まだスターの数も少なく、業務利用できるほど安心かどうかは言い切れない
+      - この会社は、mobile-mcpの提供元でもある
+      - ただし、devicekit-android自体のスターの数はまだ少なく、業務利用できるほど安心かどうかは言い切れない
     - これはクリップボード経由で入力を行う機能も持っているため入力できるらしい
