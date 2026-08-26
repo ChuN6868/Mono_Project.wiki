@@ -67,7 +67,9 @@ npx react-native start
       - 一番上の青いプロジェクトアイコンをクリック（プロジェクト名のフォルダ）
       - 「Signing & Capabilities」というタブをクリック
       - 「Automatically manage signing」というチェックボックスにチェックを入れる（デフォルトで入っていることが多い）
-      - 「Team」というドロップダウンメニューがあるので、AppleIDを登録＆選択
+      - 「Team」というドロップダウンメニューがあるので、AppleIDを登録
+        - AppleIDでのサインイン後は、Teamプルダウンで該当のものを選択する
+      - Bundle Identifierの値は世界で一意である必要があるため、`com.hogehoge.foodinventoryapp`のように自分のドメインに変更する
 4. ビルド&実行
     - ▶️ボタン、または Cmd + R
     - 初回はビルドに数分かかります
