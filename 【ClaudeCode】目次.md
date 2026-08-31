@@ -7,7 +7,10 @@ Proプランを月額で購入するパターンを例にする
 1. ClaudeCodeの公式サイトにアクセスする（[リンク](https://claude.com/ja/product/claude-code)）
 2. 下にスクロールし、Proプランの「Claudeを試す」をクリックする
     - <img width="350" height="150" alt="image" src="https://github.com/user-attachments/assets/10f7298f-e86b-47a8-99dc-1bf532de3366" />
-3. a
+3. ログイン済みの場合、左下のユーザーアイコンから、「設定」を開く
+4. 「請求」タブを開き、「プランをアップグレード」を開く
+5. 月間、年間の選択と、プランの選択をする
+6. クレカ情報、ユーザー情報、請求先名などを入力し購読する
 
 ## 必要な設定
 
