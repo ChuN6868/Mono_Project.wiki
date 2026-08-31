@@ -41,6 +41,10 @@
 ### GitHub
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90GitHub%E3%80%91%E7%9B%AE%E6%AC%A1)
 
+### Gitea
+未作成
+- Githubのようなサービスを自分たちの環境に構築して使えるものらしい
+
 ### Microsoftアカウント
 [リンク](https://github.com/ChuN6868/Mono_Project/wiki/%E3%80%90Microsoft%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%80%91%E7%9B%AE%E6%AC%A1)
 
