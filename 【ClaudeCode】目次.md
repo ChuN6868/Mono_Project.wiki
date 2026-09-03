@@ -53,10 +53,6 @@ Proプランを月額で購入するパターンを例にする
 - 理想
   - 作業は全てAIが行い、SKILLでの制御によってAIの中で作業がどんどん回り、人間が実施するのは意思決定のみになること
 
-## ClaudeCodeとGitHubCopilotの違い
-
-<img width="710" height="600" alt="image" src="https://github.com/user-attachments/assets/6a029c73-896e-4778-887d-35869e94112e" />
-
 ## サブエージェントについて
 
 - 基本情報
@@ -79,3 +75,7 @@ Proプランを月額で購入するパターンを例にする
 
 クラウド？かバックグラウンド？かで動作する、作業を自動スケジューリングして動作してくれる機能があるらしい。<br>
 例として、1日の始めに昨日の受信メールを確認し、返信が必要なメールを洗い出してもらったり。
+
+## ClaudeCodeとGitHubCopilotの違い
+
+<img width="710" height="600" alt="image" src="https://github.com/user-attachments/assets/6a029c73-896e-4778-887d-35869e94112e" />
