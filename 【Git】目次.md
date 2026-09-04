@@ -28,6 +28,7 @@ worktree | 特定の作業ツリー | `<リポジトリ>.git\config.worktree` �
 
 - `git clone https://github.com/xxxx/リポジトリ名.git`
   - cloneしてくるコマンド
+  - ちなみに、cloneじゃなくてzipファイルのダウンロードで取得すると`.git`フォルダがついてこないのでgit管理できない
 - `git pull origin main`
   - mainブランチで実行するコマンドで、ローカルのmainブランチを最新の状態に更新する
 - `git checkout -b feature/#1`
