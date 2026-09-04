@@ -23,6 +23,8 @@ worktree | 特定の作業ツリー | `<リポジトリ>.git\config.worktree` �
 
 ## 基本的なコマンド
 
+### cloneからpushまでの一連のコマンド
+
 - `git clone https://github.com/xxxx/リポジトリ名.git`
   - cloneしてくるコマンド
 - `git pull origin main`
@@ -40,8 +42,22 @@ worktree | 特定の作業ツリー | `<リポジトリ>.git\config.worktree` �
   - `-m`のオプションでメッセージを添付でき、基本はメッセージも添付する
 - `git push -u origin main`
   - commitされた差分をリモートブランチに反映させる
-- `git remote set-url origin https://github.com/xxxx/新しいリポジトリ名.git`
-  - remoteブランチのURLだけを変えたい場合に使用
+
+### 初期の構築段階で使用
+
+- `git init`
+  - まだローカルのプロジェクトがgit管理されていない場合に実行し、`.git`ディレクトリを作成してgit管理する
+- `git branch -M 変更後ブランチ名`
+  - 現在のブランチ名を他の名前に上書きするコマンド
+  - `-M`の場合は他に同名のブランチがあってもそれを削除して、現在のブランチ名を強制的に上書きできる
+  - `-m`の場合は他に同名のブランチがあった場合は、エラーもしくは確認が表示される
+  - よく使われるのは初期の初期でmasterブランチをmainブランチに変更するときである
+    - `git branch -M main`
+- `git remote add origin https://github.com/xxxx/作成済みのリポジトリ名.git`
+  - すでにローカルにあるプロジェクトを新規でremoteリポジトリにつなぎたい場合に使用
+  - まだローカルのプロジェクトがgit管理されていない場合は、`git init`で`.git`ディレクトリを先に作成する必要がある
+- `git remote set-url origin https://github.com/xxxx/別のリポジトリ名.git`
+  - remoteブランチのURLを既存の別のremoteブランチに変えたい場合に使用
 
 ## コミット
 
