@@ -21,6 +21,28 @@ worktree | 特定の作業ツリー | `<リポジトリ>.git\config.worktree` �
 - プロキシ設定（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Git%E3%83%BBGitConfig%E3%80%91%E3%83%97%E3%83%AD%E3%82%AD%E3%82%B7%E8%A8%AD%E5%AE%9A)）
 - ユーザー情報（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Git%E3%83%BBGitConfig%E3%80%91%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E6%83%85%E5%A0%B1)）
 
+## 基本的なコマンド
+
+- `git clone https://github.com/xxxx/リポジトリ名.git`
+  - cloneしてくるコマンド
+- `git pull origin main`
+  - mainブランチで実行するコマンドで、ローカルのmainブランチを最新の状態に更新する
+- `git checkout -b feature/#1`
+  - 現在のブランチを複製し、新規のブランチを作成するコマンド
+  - 既存の別ブランチに移動する場合は、`-b`オプションを付けないで実行する
+- `git status`
+  - 差分のあったファイルを、コミット状態も混みで一覧表示してくれる
+- `git add .`
+  - 実行しているフォルダ配下のすべての差分をaddしてくれる
+  - ファイル名も指定すればそのファイルだけaddできる
+- `git commit -m "my first commit"`
+  - addされた差分をcommitできる
+  - `-m`のオプションでメッセージを添付でき、基本はメッセージも添付する
+- `git push -u origin main`
+  - commitされた差分をリモートブランチに反映させる
+- `git remote set-url origin https://github.com/xxxx/新しいリポジトリ名.git`
+  - remoteブランチのURLだけを変えたい場合に使用
+
 ## コミット
 
 - 特定のコミットまで戻る方法（[リンク](https://github.com/ChuN6868/Mono_Project/wiki/%EF%BC%8A%E3%80%90Git%E3%83%BB%E3%82%B3%E3%83%9F%E3%83%83%E3%83%88%E3%80%91%E7%89%B9%E5%AE%9A%E3%81%AE%E3%82%B3%E3%83%9F%E3%83%83%E3%83%88%E3%81%BE%E3%81%A7%E6%88%BB%E3%82%8B)）
