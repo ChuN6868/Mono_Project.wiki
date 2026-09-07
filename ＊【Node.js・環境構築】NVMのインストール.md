@@ -10,7 +10,8 @@
 ```
 ↓↓↓インストールは以下URLから↓↓↓
 https://github.com/coreybutler/nvm-windows/releases
-// 下の方にスクロールするとexeファイルがあるのでそれをダウンロードして実行
+// 下の方にスクロールするとAssetsの中にexeファイルがあるのでそれをダウンロードして実行
+// 一般的なインテルやAMD製のCPUを使用しているならamd64のsetup.exeファイルを選ぶ
 
 ↓↓↓nvmが入ったか確認↓↓↓
 nvm version
