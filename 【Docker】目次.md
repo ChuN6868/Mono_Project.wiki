@@ -17,14 +17,14 @@ $ docker-compose up
   * 仮想環境のためにwslをインストール
     * Powershellで’wsl’と実行
   * その後、「Windowsの機能の有効化または無効化」で下記にチェックをして再起動
-    * Hyper-V
+    * Hyper-V（無くても動いた）
     * 仮想マシンプラットフォーム
     * Windows Subsystem for Linux（Linux用Windowsサブシステム、と言う名前かも）
+  * ubuntuのインストール
+    * コマンドを使ったり、MicrosoftStoreからインストール
   * 公式からDocker Desktopをインストール
     * https://www.docker.com/ja-jp/products/docker-desktop/
     * 使用状況などが共有されてしまうためShare anonymous installer usage dataはチェックを外しておく
-  * ubuntuのインストール
-    * コマンドを使ったり、MicrosoftStoreからインストール
 3. Docker Compose
   * 大抵の場合Docker Desktopに組み込まれている
 
