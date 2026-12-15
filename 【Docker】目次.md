@@ -15,6 +15,8 @@ $ docker-compose up
   * 適当に調べてインストール
 2. Docker
   * 公式からDocker Desktopをインストール
+    * https://www.docker.com/ja-jp/products/docker-desktop/
+    * 使用状況などが共有されてしまうためShare anonymous installer usage dataはチェックを外しておく
   * その後、「Windowsの機能の有効化または無効化」で下記にチェックをして再起動
     * Hyper-V
     * 仮想マシンプラットフォーム
